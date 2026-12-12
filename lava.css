@@ -1,0 +1,209 @@
+/* RASCUNHO "LAVA" (12/12/2026, rodada 2): a estrutura EXATA do modelo templatemo 540, nas cores e
+   fontes do Oravio. Prints sempre inteiros e com respiro (sem overflow:hidden em imagem). */
+:root{--lv-g1:#2fcf9c;--lv-g2:#0f8f69;--lv-mancha:rgba(24,185,138,.07)}
+@media (prefers-color-scheme:dark){:root{--lv-g1:#2de0ac;--lv-g2:#0d6b50;--lv-mancha:rgba(45,224,172,.06)}}
+body{overflow-x:hidden}
+img{max-width:100%;height:auto}
+.lv-pilula{display:inline-flex;align-items:center;justify-content:center;min-height:4.8rem;padding:0 2.8rem;border-radius:99rem;font-weight:700;font-size:1.4rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--on-green);background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2));transition:scale .15s ease-out,filter .15s}
+.lv-pilula:hover{filter:brightness(1.05)}
+.lv-pilula:active{scale:.96}
+@media (prefers-color-scheme:dark){.lv-pilula{color:#0b100e}}
+
+/* ---------- topo ---------- */
+.lv-topo{position:absolute;inset:0 0 auto;z-index:20}
+.lv-topo-dentro{display:flex;align-items:center;justify-content:space-between;min-height:8.8rem}
+.lv-topo .marca{display:inline-flex;align-items:center;gap:.8rem;color:var(--text);text-decoration:none}
+.lv-menu{display:flex;align-items:center;gap:3.2rem}
+.lv-menu a{font-size:1.3rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--text)}
+.lv-menu a.ativo{color:var(--green-text)}
+.lv-menu .lv-aba{background:var(--superficie);color:var(--text);padding:1.2rem 1.8rem;border-radius:.6rem}
+@media (min-width:900px){.lv-menu a:not(.ativo):not(.lv-aba){color:var(--on-green)}.lv-menu a.ativo{color:var(--text)}}
+@media (max-width:899px){.lv-menu a:not(.lv-aba){display:none}}
+@media (min-width:900px) and (prefers-color-scheme:dark){.lv-menu a:not(.ativo):not(.lv-aba){color:#0b100e}}
+
+/* ---------- 1. herói ---------- */
+.lv-heroi{position:relative;isolation:isolate;overflow-x:clip;min-height:min(92rem,100svh);display:flex;align-items:center;padding:12rem 0 8rem}
+.lv-forma{position:absolute;z-index:-1;top:0;right:0;width:56vw;height:100%;min-height:72rem}
+.lv-heroi-grade{display:grid;gap:4rem;align-items:center;width:100%}
+@media (min-width:900px){.lv-heroi-grade{grid-template-columns:1fr 1fr;gap:4rem}}
+.lv-heroi h1{font-size:clamp(4.4rem,6.4vw,7.6rem);line-height:1.02;letter-spacing:-.03em;max-width:11ch}
+.lv-heroi h1 em,.lv-cabeca em,.lv-sobre em{font-style:italic;color:var(--green-text)}
+.lv-heroi-texto p{margin-top:2.4rem;font-size:1.8rem;line-height:1.6;color:var(--muted);max-width:40ch}
+.lv-heroi-texto .lv-pilula{margin-top:3.2rem}
+.lv-heroi-texto .lv-garantia{margin-top:1.4rem;font-size:1.4rem}
+.lv-heroi-fone{justify-self:center;width:min(62rem,100%);margin:-4rem -4rem -10rem 0}
+.lv-heroi-fone img{display:block;width:100%;filter:drop-shadow(0 3rem 4rem rgba(6,40,30,.28))}
+@media (max-width:899px){
+  .lv-forma{width:100%;height:62%;top:auto;bottom:0;min-height:0}
+  .lv-heroi{padding-top:11rem}
+  .lv-heroi-fone{width:min(44rem,100%);margin:0 auto}
+}
+
+/* ---------- 2. três cartões ---------- */
+.lv-cartoes{padding:12rem 0}
+.lv-trio{display:grid;gap:3rem}
+@media (min-width:800px){.lv-trio{grid-template-columns:repeat(3,1fr)}}
+.lv-cartao{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--superficie);border:1px solid var(--line-suave);border-radius:.8rem;padding:4.8rem 3.2rem 4.4rem;box-shadow:0 1.6rem 4rem -2.4rem rgba(19,36,32,.18)}
+.lv-num{position:absolute;top:2.4rem;left:2.4rem;font-family:var(--font-titulo);font-weight:700;font-size:8rem;line-height:1;color:var(--green);opacity:.12;font-variant-numeric:tabular-nums}
+.lv-ico{position:relative;width:7.2rem;height:7.2rem;color:var(--green-text)}
+.lv-cartao h3{position:relative;margin-top:3.2rem;font-size:2rem}
+.lv-cartao p{position:relative;margin-top:1.4rem;color:var(--muted);font-size:1.6rem;line-height:1.6;max-width:26ch}
+.lv-pilula-p{position:relative;margin-top:3.2rem;min-height:4.4rem;font-size:1.25rem}
+
+/* ---------- 3. o meio ---------- */
+.lv-fortes{position:relative;padding:10rem 0 14rem;overflow-x:clip}
+.lv-mancha{position:absolute;z-index:-1;pointer-events:none;background:var(--lv-mancha)}
+.lv-mancha-esq{left:0;top:0;width:52vw;height:100%;border-radius:0 60% 50% 0/0 45% 55% 0}
+.lv-fortes-grade{display:grid;gap:6rem;align-items:center}
+@media (min-width:900px){.lv-fortes-grade{grid-template-columns:1fr 1fr;gap:6rem}}
+.lv-circulo-palco{position:relative;display:grid;place-items:center;padding:2rem 0}
+.lv-circulo{position:absolute;width:min(48rem,86%);aspect-ratio:1;border-radius:50%;background:linear-gradient(150deg,var(--lv-g1),var(--lv-g2));translate:6% 4%}
+.lv-circulo-palco picture{position:relative;width:min(48rem,100%)}
+.lv-circulo-palco img{display:block;width:100%;filter:drop-shadow(0 2.4rem 3.2rem rgba(6,40,30,.25));transition:opacity .2s}
+.lv-lista{list-style:none;display:grid;gap:4.8rem}
+.lv-lista li{display:grid;grid-template-columns:7.2rem 1fr;gap:2.8rem;align-items:start;cursor:default}
+.lv-quadro{display:grid;place-items:center;width:7.2rem;height:7.2rem;border-radius:.8rem;color:#fff;background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2))}
+.lv-quadro svg{width:3.4rem;height:3.4rem}
+.lv-lista h3{font-size:2.1rem}
+.lv-lista p{margin-top:.8rem;color:var(--muted);font-size:1.6rem;line-height:1.6;max-width:42ch}
+
+/* ---------- 4. para quem é ---------- */
+.lv-ramos{position:relative;padding:8rem 0 14rem}
+.lv-mancha-dir{right:0;top:-10rem;width:34vw;height:70%;border-radius:60% 0 0 50%/50% 0 0 60%}
+.lv-cabeca{text-align:center;max-width:72rem;margin:0 auto}
+.lv-cabeca h2{font-size:clamp(3rem,4.4vw,4.4rem)}
+.lv-cabeca p{margin-top:1.6rem;color:var(--muted);font-size:1.7rem}
+.lv-carrossel{position:relative;margin-top:7.2rem;display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center}
+.lv-trilho{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:calc(50% - 2rem);column-gap:4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:4.8rem 0 2rem 4.8rem;scrollbar-width:none}
+.lv-trilho::-webkit-scrollbar{display:none}
+@media (max-width:799px){.lv-trilho{grid-auto-columns:86%}.lv-carrossel{grid-template-columns:1fr}.lv-setas{justify-self:end}}
+.lv-ramo{position:relative;scroll-snap-align:start;color:#fff;background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2));padding:5.6rem 3.6rem 3.6rem;text-align:center}
+.lv-avatar{position:absolute;left:-4.8rem;top:-4.8rem;width:9.6rem;height:9.6rem;border-radius:50%;display:grid;place-items:center;background:var(--superficie);color:var(--green-text);border:.5rem solid var(--bg)}
+.lv-avatar svg{width:4rem;height:4rem}
+.lv-ramo h3{font-size:2rem}
+.lv-ramo p{margin-top:1.4rem;font-style:italic;font-size:1.6rem;line-height:1.6;opacity:.95}
+.lv-ramo small{display:block;margin-top:1.8rem;font-size:1.3rem;opacity:.8}
+@media (prefers-color-scheme:dark){.lv-ramo{color:#0b100e}.lv-quadro{color:#0b100e}}
+.lv-setas{display:grid;grid-template-columns:auto auto;gap:0}
+.lv-seta{width:6.4rem;height:6.4rem;border:0;border-radius:.6rem;display:grid;place-items:center;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2));transition:scale .15s ease-out}
+.lv-seta:active{scale:.94}
+.lv-seta:last-child{translate:-1.2rem 4.4rem}
+.lv-seta svg{width:2.4rem;height:2.4rem}
+
+/* ---------- 5. faixa diagonal ---------- */
+.lv-faixa{position:relative;color:#fff;background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2));clip-path:polygon(0 22rem,100% 0,100% 100%,0 100%);padding:24rem 0 0;margin-top:4rem}
+@media (prefers-color-scheme:dark){.lv-faixa{color:#0b100e}}
+.lv-faixa-grade{display:grid;gap:6rem;align-items:center;padding-bottom:10rem}
+@media (min-width:900px){.lv-faixa-grade{grid-template-columns:1fr 1fr;gap:6rem}}
+.lv-sobre h2{font-size:clamp(3.2rem,4.4vw,4.8rem);color:inherit}
+.lv-sobre em{color:inherit;opacity:.85}
+.lv-sobre p{margin-top:2rem;font-size:1.7rem;line-height:1.65;max-width:44ch}
+.lv-redes{display:flex;gap:1.6rem;margin-top:3.2rem}
+.lv-redes a{width:4.4rem;height:4.4rem;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;color:inherit;opacity:.9}
+.lv-redes svg{width:2rem;height:2rem}
+.lv-rodape{border-top:1px solid color-mix(in oklch,currentColor 30%,transparent);padding-top:3.2rem;padding-bottom:4rem;text-align:center;font-size:1.4rem}
+.lv-rodape a{color:inherit}
+/* os mesmos links do rodapé das outras páginas: planos, ajuda e as páginas de cada ofício */
+.lv-rodape nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2rem;margin-top:1.2rem}
+.lv-rodape nav a{padding:.8rem 0;text-underline-offset:.3em}
+
+/* ajustes: nada cortado no carrossel (a rolagem para no recuo do círculo; o 3º cartão fica todo fora) e celular maior */
+.lv-trilho{scroll-padding-left:4.8rem;column-gap:6rem;grid-auto-columns:calc(50% - 3rem)}
+@media (max-width:799px){.lv-trilho{grid-auto-columns:calc(100% - 1rem)}}
+@media (max-width:899px){.lv-forma{height:50%}}
+
+/* ---------- rodada 3 (ajustes do Figma, convite e efeitos) ---------- */
+/* nome vertical, branco, saindo pela borda direita como no Figma; é enfeite (aria-hidden), não print */
+.lv-nome{position:absolute;z-index:-1;top:9rem;right:-1.8rem;height:min(72rem,50vw);width:auto;aspect-ratio:62.823/250.181;color:#fff;opacity:.95;pointer-events:none}
+
+@media (max-width:899px){.lv-nome{display:none}}
+/* aparelho do herói menor e no meio da forma, deixando a faixa do nome livre */
+@media (min-width:900px){.lv-heroi-fone{width:min(54rem,92%);margin:-2rem 12rem -6rem 0}}
+.lv-circulo-palco picture{display:block}
+
+/* etiqueta discreta do plano */
+.lv-pro{display:inline-block;vertical-align:.25em;margin-left:.6rem;padding:.2rem .8rem;border-radius:99rem;font-family:var(--font-sans);font-size:1.1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-text);border:1px solid currentColor;opacity:.8}
+/* ponto forte ativo: quadro cheio; os outros, claros. Dá para tocar e focar pelo teclado */
+.lv-lista li{cursor:pointer;border-radius:.8rem;outline-offset:.8rem}
+.lv-lista li .lv-quadro{transition:background-color .2s,color .2s,scale .2s cubic-bezier(.22,1,.36,1)}
+.lv-lista li:not(.ativo) .lv-quadro{background:var(--lv-mancha-forte);color:var(--green-text)}
+.lv-lista li.ativo .lv-quadro{scale:1.06}
+:root{--lv-mancha-forte:rgba(24,185,138,.14)}
+@media (prefers-color-scheme:dark){:root{--lv-mancha-forte:rgba(45,224,172,.14)}}
+
+/* convite: experimentar em destaque; o plano pago aparece só como upgrade, em letra pequena */
+.lv-convite{background:var(--superficie);color:var(--text);padding:4.8rem 4.4rem;box-shadow:0 2rem 5rem -2rem rgba(6,40,30,.35)}
+.lv-convite h3{font-family:var(--font-titulo);font-size:clamp(2.8rem,3vw,3.4rem);line-height:1.1}
+.lv-convite h3 em{font-style:italic;color:var(--green-text)}
+.lv-convite>p{margin-top:1.2rem;color:var(--muted);font-size:1.6rem;line-height:1.6}
+.lv-convite ul{list-style:none;margin-top:2.4rem;display:grid;gap:1.2rem;font-size:1.6rem}
+.lv-convite li{display:flex;gap:1.2rem;align-items:baseline}
+.lv-convite li::before{content:"";flex:none;width:1rem;height:.55rem;border-left:2px solid var(--green-text);border-bottom:2px solid var(--green-text);rotate:-45deg;translate:0 -.3rem}
+.lv-convite .lv-pilula-c{margin-top:3.2rem;width:100%}
+.lv-depois{margin-top:1.6rem;font-size:1.35rem;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.lv-depois a{color:var(--green-text);font-weight:600}
+@media (max-width:520px){.lv-convite{padding:3.2rem 2.4rem}}
+
+/* ícone grande do Oravio no espaço vazio da faixa, como no Figma: ao lado das redes, nunca sobre o texto */
+.lv-sobre{display:grid;grid-template-columns:1fr auto;column-gap:3.2rem;align-items:start}
+.lv-sobre>h2,.lv-sobre>p{grid-column:1/-1}
+.lv-selo{width:12rem;height:auto;margin-top:3.2rem;color:#fff;opacity:.95}
+
+@media (min-width:900px){.lv-selo{width:17rem}}
+
+/* ---------- efeitos: só com movimento liberado ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* aparelhos flutuando devagar, fora de compasso entre si */
+  .lv-abas{animation:lv-flutua 5s ease-in-out infinite alternate}
+  .lv-circulo-palco picture{animation:lv-flutua 6s ease-in-out -2.5s infinite alternate}
+  @keyframes lv-flutua{from{translate:0 0}to{translate:0 -1.8rem}}
+  /* entrada do herói: texto em cascata, nome subindo */
+  .lv-heroi-texto>*{animation:lv-entra .8s cubic-bezier(.22,1,.36,1) both}
+  .lv-heroi-texto>:nth-child(2){animation-delay:.08s}
+  .lv-heroi-texto>:nth-child(3){animation-delay:.16s}
+  .lv-heroi-texto>:nth-child(4){animation-delay:.22s}
+  @keyframes lv-entra{from{opacity:0;translate:0 1.6rem}}
+  .lv-nome{animation:lv-nome 1.2s cubic-bezier(.22,1,.36,1) .25s both}
+  @keyframes lv-nome{from{opacity:0;translate:0 8rem}}
+  /* troca de tela do celular do meio */
+  .lv-circulo-palco img{transition:opacity .15s ease-out}
+}
+/* cartões: chegam em sequência e sobem um pouco no hover (só com mouse). Uma lista só de transições,
+   senão a do hover apaga a da revelação (e vice-versa) */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .lv-cartao,.js-reveal .lv-cartao.revelar{transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1),translate .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+  .js-reveal .lv-cartao.revelar:nth-child(2){transition-delay:.08s,.08s,0s,0s}
+  .js-reveal .lv-cartao.revelar:nth-child(3){transition-delay:.16s,.16s,0s,0s}
+  .lv-cartao:hover{translate:0 -.6rem;box-shadow:0 2.4rem 5rem -2.4rem rgba(19,36,32,.28)}
+}
+
+/* topo com fundo ao rolar (pedido no comentário "está sem fundo"), como o menu do modelo. Sem JS, fica absoluto */
+.topo-fixo .lv-topo{position:fixed;transition:background-color .25s ease-out,box-shadow .25s ease-out}
+.topo-fixo .lv-topo-dentro{transition:min-height .25s ease-out}
+.lv-topo.rolou{background:var(--bg);box-shadow:0 1px 0 var(--line-suave),0 1.2rem 3rem -2rem rgba(19,36,32,.25)}
+.lv-topo.rolou .lv-topo-dentro{min-height:7.2rem}
+.lv-topo.rolou .lv-menu a:not(.lv-aba){color:var(--text)}
+.lv-topo.rolou .lv-menu a.ativo{color:var(--green-text)}
+.lv-topo.rolou .lv-aba{background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2));color:var(--on-green)}
+@media (prefers-color-scheme:dark){.lv-topo.rolou .lv-aba{color:#0b100e}}
+@media (max-width:899px){.lv-topo:not(.rolou) .lv-aba{box-shadow:0 0 0 1px var(--line-suave)}}
+.lv-topo:not(.rolou){background:transparent}
+/* com o topo preso, o link do menu para a seção abaixo dele, não atrás */
+.topo-fixo section[id]{scroll-margin-top:7.2rem}
+
+/* topo: celular maior (texto da tela legível) e passando pelas abas, em cruzamento */
+.lv-abas{display:grid}
+.lv-aba-tela{grid-area:1/1;display:block;transition:opacity .6s ease-in-out}
+.lv-aba-tela:not(.atual){opacity:0}
+.lv-heroi-fone{width:min(52rem,116%);margin:-2rem -8% -6rem}
+@media (min-width:900px){.lv-heroi-fone{width:min(76rem,124%);margin:-8rem 4rem -12rem -10rem}}
+
+/* no escuro, o nome e a cara são gravados com a tinta escura de tudo o que fica sobre o verde
+   (a mesma da .lv-faixa): o claro gritava e o verde-escuro translúcido sumia */
+@media (prefers-color-scheme:dark){.lv-nome,.lv-selo{color:#0b100e;opacity:1}}
+
+/* celular do meio imponente: maior que o círculo, saindo dele; texto da tela legível */
+@media (min-width:900px){.lv-fortes-grade{grid-template-columns:1.15fr 1fr}}
+.lv-circulo{width:min(60rem,92%)}
+.lv-circulo-palco picture{width:min(74rem,128%);margin:-8rem -10% -10rem}
+@media (max-width:899px){.lv-circulo-palco picture{width:min(54rem,118%);margin:-4rem -9% -6rem}}
