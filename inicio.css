@@ -36,9 +36,7 @@
   --font-sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,sans-serif;
   --font-titulo:'Source Serif 4',Georgia,var(--font-sans);
   --maxw:112rem;
-  /* O celular da demonstração é MATERIAL, não tema: o mesmo aro de metal verde-prata e o mesmo
-     vidro preto do aparelho 3D dos passos, nos dois temas. Só a sombra no chão muda. */
-  --fone-metal:linear-gradient(140deg,#eef3f1 0%,#b4c4bd 24%,#e3ebe7 50%,#9cafa6 76%,#dbe4e0 100%);
+  /* O celular da demonstração: vidro preto nos dois temas (a moldura é a sombra da tela, ver .tela). */
   --fone-vidro:#070a09; --fone-camera:#020303; --fone-lente:#1c2622;
   --fone-chao:rgba(19,36,32,.3);
   /* o material do botão verde (ver .btn-primario): luz de cima, base um tom abaixo, sombra curta */
@@ -158,30 +156,19 @@ button{font:inherit;color:inherit}
 .ramo:active{scale:.96}
 .ramo[aria-pressed="true"]{background:var(--seg-ativo);color:var(--text);box-shadow:0 .1rem .3rem rgba(19,36,32,.12)}
 
-/* O CELULAR É O APARELHO 3D DOS VÍDEOS (desde 29/11/2026). Era um aro de CSS, fino e sem
-   espessura ("sem vida", disse o dono). Agora o corpo é uma foto do modelo three.js
-   (oravio: scripts/landing/heroi3d/video.mjs, `passo --grupo moldura`), de frente e com a lente
-   deslocada: a lateral, os botões e a base aparecem, e a tela continua um retângulo reto, igual à
-   dos passos. A tela daqui é HTML de verdade (dá para tocar) e senta sobre o vidro da foto:
-   --tela-x/--tela-y/--tela-l são os cantos medidos no render (demo-fone.json), em % da foto, e o
-   demo.js ("encaixar") só acerta a escala, porque o conteúdo é medido em rem e a foto em %.
-   A tela tem a proporção da do modelo (393 x 852) e o raio dele (44 pontos de 393). */
-.celular{--reflexo-1:.05;--reflexo-2:.08;--tela-x:13.064%;--tela-y:7.232%;--tela-l:73.872%;position:relative;width:min(calc(100% + 4rem),44rem);aspect-ratio:470/880;margin:0 0 0 50%;translate:-50% 0;background:url(demo-fone-claro.webp) center/100% 100% no-repeat}
-/* no escuro o mesmo reflexo pesava sobre a folha: lá ele é a metade */
-@media (prefers-color-scheme:dark){.celular{--reflexo-1:.018;--reflexo-2:.03;background-image:url(demo-fone-escuro.webp)}}
+/* O CELULAR (desde 11/12/2026): uma moldura preta fina e igual nos quatro lados, desenhada em CSS
+   (era uma foto 3D de metal que girava entre os ramos; saiu para a demonstração ocupar o centro e o
+   aparelho não competir com ela). A moldura é a sombra sem desfoque da própria tela (--fone-vidro),
+   então acompanha o raio e a escala dela. A tela é HTML de verdade (dá para tocar): fica no recorte
+   --tela-x/--tela-y e o demo.js só acerta a escala (--k), porque o conteúdo é medido em rem.
+   A tela tem a proporção do modelo (393 x 852) e o raio dele (44 pontos de 393). */
+.celular{--tela-x:13.064%;--tela-y:7.232%;--tela-l:73.872%;position:relative;width:min(calc(100% + 4rem),44rem);aspect-ratio:470/880;margin:0 0 0 50%;translate:-50% 0}
 @media (min-width:960px){.celular{width:40rem}}
 .celular::after{content:"";position:absolute;z-index:-1;left:16%;right:16%;bottom:2.5%;height:3rem;border-radius:50%;background:radial-gradient(closest-side,var(--fone-chao),transparent);filter:blur(.8rem)}
 /* A altura (o mesmo 393 x 852 do modelo) já guarda o pedido de quatro linhas: o campo cresce para
    cima, no vão entre a folha e ele, e o aparelho não estica enquanto o pedido aparece. Sem
    JavaScript a escala fica no valor de um celular comum (--k). */
-.tela{position:absolute;left:var(--tela-x);top:var(--tela-y);display:flex;flex-direction:column;width:32rem;height:69.37rem;border-radius:3.62rem;background:var(--surface);overflow:hidden;transform-origin:0 0;scale:var(--k,.94)}
-/* o reflexo do vidro: uma faixa fina e macia (larga, parece sujeira) */
-.tela::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;background:linear-gradient(112deg,transparent 52%,rgba(255,255,255,var(--reflexo-1)) 58%,rgba(255,255,255,var(--reflexo-2)) 60%,transparent 66%)}
-/* Com JavaScript (demo.js, "O aparelho 3D e o giro"): a tela sai do lugar do CSS e é levada ao vidro
-   por uma matrix3d, quadro a quadro; o corpo do aparelho passa a ser o <canvas> do giro. */
-.celular.giro-js .tela{left:0;top:0;scale:none}
-.celular.giro-pronto{background-image:none}
-.celular canvas.giro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tela{position:absolute;left:var(--tela-x);top:var(--tela-y);display:flex;flex-direction:column;width:32rem;height:69.37rem;border-radius:3.62rem;background:var(--surface);overflow:hidden;transform-origin:0 0;scale:var(--k,.94);box-shadow:0 0 0 .9rem var(--fone-vidro),0 0 0 1.1rem var(--line)}
 .tela::before{content:"";position:absolute;top:1.15rem;left:50%;width:1.1rem;height:1.1rem;margin-left:-.55rem;border-radius:50%;background:var(--fone-camera);box-shadow:inset 0 0 0 .2rem var(--fone-lente)}
 .tela-status{display:flex;justify-content:space-between;align-items:center;padding:.9rem 2.2rem .2rem 2.6rem;font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
 .tela-status svg{width:5.2rem;height:1.2rem}
