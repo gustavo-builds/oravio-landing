@@ -454,3 +454,20 @@ html:not(.js) .fim{display:block}
   .js-reveal .revelar.visto{opacity:1;transform:none}
 }
 @media print{.js-reveal .revelar{opacity:1;transform:none}}
+
+/* O que mais cabe no Oravio (11/12/2026): quatro recursos, cada um com recorte da tela real. */
+.recursos{list-style:none;display:grid;gap:2rem}
+.recurso{display:grid;gap:2rem;align-items:center;background:var(--superficie);border:1px solid var(--line);border-radius:1.2rem;padding:2.4rem}
+.recurso h3{font-size:2.2rem}
+.recurso-texto p{margin-top:1rem;color:var(--muted)}
+.recurso-texto .recurso-plano{margin-top:.4rem;font-weight:600;font-size:1.5rem}
+.recurso-gratis{color:var(--green-text)!important}
+.recurso-pago{color:var(--muted)}
+.recurso-texto .passo-link{display:inline-flex;margin-top:1.2rem}
+.recurso-tela img{display:block;width:100%;max-width:26rem;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:1.2rem}
+.recursos-nota{margin-top:2.4rem;font-size:1.6rem;color:var(--muted)}
+@media (min-width:761px){
+  .recursos{grid-template-columns:1fr 1fr}
+  .recurso{grid-template-columns:17rem 1fr;align-items:start}
+  .recurso-tela img{max-width:none}
+}
