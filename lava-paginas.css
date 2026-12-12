@@ -92,3 +92,16 @@ footer .brand [fill="#ffffff"]{fill:var(--lv-g2)}
 /* respiro dos marcadores nas páginas de planos e nos guias */
 .planos-band .planos-grade~.lv-marco{margin-top:7.2rem}
 .doc .lv-marco{margin:4rem 0 1.2rem}
+
+/* Rodapé neutro (12/12, pedido do dono): só a faixa final é verde. O rodapé fica no fundo base, com o
+   texto do tema, e o mascote/nome são os mesmos do topo (quadrado verde, rosto branco, "io" verde). */
+footer,.rodape{background:var(--bg);color:var(--text);border-top:0}
+.faixa-final+footer,.faixa-final+.rodape,footer,.rodape{border-top:0}
+footer .foot-brand p,footer .foot-col h4,footer .foot-bottom{color:var(--muted)}
+footer .foot-col a,.rodape a{color:var(--text)}
+footer .foot-col a:hover,.rodape a:hover{color:var(--green-text)}
+footer .foot-bottom{border-top-color:var(--line)}
+footer .brand{color:var(--text)}
+footer .brand [fill="#18b98a"]{fill:#18b98a}
+footer .brand [fill="#ffffff"]{fill:#fff}
+@media (prefers-color-scheme:dark){footer,.rodape{color:var(--text)}}
