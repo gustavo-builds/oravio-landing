@@ -1,0 +1,53 @@
+/* A cara da home v6 ("Lava", 12/12/2026) nas outras páginas, por cima do estilo.css (e do inicio.css
+   na página da ordem de serviço). Só troca a pele: topo, botões, o canto verde do título, o rodapé
+   verde e a luz que acompanha o cursor. O conteúdo e a ordem de cada página não mudam. */
+:root{--lv-g1:#2fcf9c;--lv-g2:#0f8f69}
+@media (prefers-color-scheme:dark){:root{--lv-g1:#2de0ac;--lv-g2:#0d6b50}}
+
+/* topo: links em caixa alta e firmes, como na home */
+.nav-links a,.topo-links a:not(.btn){font-size:1.3rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.nav-links a[aria-current="page"]{color:var(--green-text)}
+.topo-links a:not(.btn):hover{color:var(--green-text)}
+
+/* botões: pílula com o degradê da marca */
+.btn{border-radius:99rem}
+.btn-primary,.btn-primario{background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2));color:var(--on-green);border-color:transparent;text-transform:uppercase;letter-spacing:.06em;font-size:1.35rem;transition:scale .15s ease-out,filter .15s}
+.btn-primary:hover,.btn-primario:hover{filter:brightness(1.06)}
+.btn-primary:active,.btn-primario:active{scale:.97}
+.btn-ghost,.btn-contorno{text-transform:uppercase;letter-spacing:.06em;font-size:1.3rem}
+
+/* título da página: a forma verde da home no canto direito (só no computador, longe do texto) */
+.page-top{position:relative;isolation:isolate;overflow:hidden}
+.page-top .wrap{position:relative;z-index:1}
+@media (min-width:1000px){
+  .page-top{min-height:30rem;display:flex;align-items:center}
+  .page-top .wrap{width:100%}
+  .page-top .wrap>*{max-width:62rem}
+  .page-top::after{content:"";position:absolute;z-index:0;top:0;right:0;width:30vw;height:100%;
+    background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2));
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 820' preserveAspectRatio='none'%3E%3Cpath d='M120 0H800V700C740 760 660 790 560 760C470 732 420 650 330 640C240 630 170 690 90 640C20 596 40 500 80 430C130 342 60 300 70 210C74 130 96 64 120 0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 820' preserveAspectRatio='none'%3E%3Cpath d='M120 0H800V700C740 760 660 790 560 760C470 732 420 650 330 640C240 630 170 690 90 640C20 596 40 500 80 430C130 342 60 300 70 210C74 130 96 64 120 0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+}
+
+/* rodapé: a faixa verde do fim da home (texto claro no claro, tinta escura no escuro) */
+footer,.rodape{background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2));color:#fff;border-top:0}
+footer .foot-brand p,footer .foot-col h4,footer .foot-col a,footer .foot-bottom,.rodape a,footer .brand{color:inherit}
+footer .foot-col a:hover,.rodape a:hover{color:inherit;text-decoration:underline;text-underline-offset:.3em}
+footer .foot-bottom{border-top-color:color-mix(in oklch,currentColor 30%,transparent)}
+@media (prefers-color-scheme:dark){footer,.rodape{color:#0b100e}}
+
+/* luz que acompanha o cursor (lava-luz.js liga a classe só com mouse e sem "reduzir movimento") */
+.lv-luz{position:relative}
+.lv-luz::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(40rem circle at var(--mx,50%) var(--my,50%),rgba(24,185,138,.13),transparent 60%)}
+.lv-luz.luz-on::after{opacity:1}
+@media (prefers-color-scheme:dark){.lv-luz::after{background:radial-gradient(40rem circle at var(--mx,50%) var(--my,50%),rgba(45,224,172,.11),transparent 60%)}}
+
+/* no rodapé verde, o logotipo vira "gravado": o "io" verde sumia no verde. O quadrado fica na cor do
+   texto e as marcas dele no verde-escuro da forma. */
+footer .brand [fill="#18b98a"]{fill:currentColor}
+footer .brand [fill="#ffffff"]{fill:var(--lv-g2)}
+.rodape *{color:inherit}
+/* a faixa final das páginas e o rodapé viram uma faixa só, com uma linha fina entre os dois */
+.faixa-final{background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2))}
+.faixa-final+footer,.faixa-final+.rodape,footer,.rodape{border-top:1px solid color-mix(in oklch,currentColor 22%,transparent)}

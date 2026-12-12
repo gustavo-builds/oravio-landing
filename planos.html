@@ -10,9 +10,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b100e" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Planos do Oravio: Grátis (R$ 0), Oravio Pro (R$ 34,90/mês, tudo liberado) e Oravio Equipe (R$ 59,90/mês, até 3 pessoas). Também semestral e anual, no cartão ou no PIX. 7 dias grátis com tudo liberado, sem cartão e sem fidelidade.">
+<meta name="description" content="Planos do Oravio: Grátis (R$ 0), Oravio Pro (R$ 34,90/mês, tudo liberado) e Oravio Equipe (R$ 59,90/mês, até 3 pessoas). Também semestral e anual, no cartão ou no PIX. 7 dias grátis com tudo liberado e sem fidelidade.">
 <meta property="og:title" content="Planos e preços — Oravio">
-<meta property="og:description" content="Grátis, Oravio Pro (R$ 34,90/mês) e Oravio Equipe (R$ 59,90/mês). 7 dias grátis com tudo liberado, sem cartão e sem fidelidade.">
+<meta property="og:description" content="Grátis, Oravio Pro (R$ 34,90/mês) e Oravio Equipe (R$ 59,90/mês). 7 dias grátis com tudo liberado e sem fidelidade.">
 <meta property="og:url" content="https://oravio.com.br/planos.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -26,6 +26,7 @@
 <link rel="canonical" href="https://oravio.com.br/planos.html">
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="lava-paginas.css">
 <!-- Os preços também em dados estruturados: buscadores e assistentes de IA leem daqui
      sem depender do desenho da página. Mesmos números da vitrine abaixo. -->
 <script type="application/ld+json">
@@ -54,7 +55,7 @@
       "name": "O que acontece quando o teste acaba?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A conta passa sozinha para o plano Grátis. Nada é cobrado, porque o teste não pede cartão, e nada é apagado: seus orçamentos, clientes e catálogo continuam lá. Acima dos limites do Grátis, só fica bloqueado criar coisa nova. No Grátis você segue montando orçamentos à mão, sem limite; voz, texto, foto e o link para o cliente aceitar ficam nos planos pagos. Os links que você já mandou continuam abrindo."
+        "text": "A conta passa sozinha para o plano Grátis. Nada é cobrado, porque o teste não pede forma de pagamento, e nada é apagado: seus orçamentos, clientes e catálogo continuam lá. Acima dos limites do Grátis, só fica bloqueado criar coisa nova. No Grátis você segue montando orçamentos à mão, sem limite; voz, texto, foto e o link para o cliente aceitar ficam nos planos pagos. Os links que você já mandou continuam abrindo."
       }
     },
     {
@@ -123,7 +124,7 @@
 <section class="page-top">
   <div class="wrap">
     <h1>Planos e preços</h1>
-    <p>Toda conta começa com 7 dias grátis, com tudo liberado, sem cartão. Depois, você escolhe um plano ou continua no Grátis. Nada é apagado.</p>
+    <p>Toda conta começa com 7 dias grátis, com tudo liberado. Depois, você escolhe um plano ou continua no Grátis. Nada é apagado.</p>
   </div>
 </section>
 
@@ -131,7 +132,7 @@
      (oravio: src/components/secao-plano.tsx, PLANOS_PAGOS e PLANO_GRATIS). Mudou um
      preço ou limite lá, muda aqui no mesmo dia, e no JSON-LD do topo também.
 
-     Todos os botões levam ao CADASTRO, não ao pagamento: o teste não pede cartão, então
+     Todos os botões levam ao CADASTRO, não ao pagamento: o teste não pede forma de pagamento, então
      quem chega aqui sem conta começa testando. Quem já tem conta assina pelo link
      "Já usa o Oravio?", que entra no app e abre direto a tela de planos (/?planos=1),
      onde o Stripe cobra a empresa certa. Essa página é a vitrine; o caixa mora no app.
@@ -243,7 +244,7 @@
     <div class="faq">
       <details>
         <summary>O que acontece quando o teste acaba?<span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <div class="ans">A conta passa sozinha para o plano Grátis. Nada é cobrado, porque o teste não pede cartão, e nada é apagado: seus orçamentos, clientes e catálogo continuam lá. Acima dos limites do Grátis, só fica bloqueado criar coisa nova. No Grátis você segue montando orçamentos à mão, sem limite; voz, texto, foto e o link para o cliente aceitar ficam nos planos pagos. Os links que você já mandou continuam abrindo.</div>
+        <div class="ans">A conta passa sozinha para o plano Grátis. Nada é cobrado, porque o teste não pede forma de pagamento, e nada é apagado: seus orçamentos, clientes e catálogo continuam lá. Acima dos limites do Grátis, só fica bloqueado criar coisa nova. No Grátis você segue montando orçamentos à mão, sem limite; voz, texto, foto e o link para o cliente aceitar ficam nos planos pagos. Os links que você já mandou continuam abrindo.</div>
       </details>
       <details>
         <summary>O que conta como "orçamento com IA"?<span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -315,5 +316,6 @@
 <script src="origem.js" defer></script>
 <script src="medicao.js" defer></script>
 <script src="rastreio.js" defer></script>
+<script src="lava-luz.js" defer></script>
 </body>
 </html>
