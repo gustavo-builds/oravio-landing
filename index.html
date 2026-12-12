@@ -303,13 +303,6 @@
     car.addEventListener('focusout',function(){emCima=false;girar()});
     document.addEventListener('visibilitychange',girar);
   }
-  // luz que acompanha o cursor nos cartões, nos ramos, no convite e no herói (só com mouse e sem "reduzir movimento")
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches&&suave==='smooth'){
-    document.querySelectorAll('.lv-luz').forEach(function(el){
-      el.addEventListener('pointermove',function(e){var b=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-b.left)+'px');el.style.setProperty('--my',(e.clientY-b.top)+'px');el.classList.add('luz-on')});
-      el.addEventListener('pointerleave',function(){el.classList.remove('luz-on')});
-    });
-  }
   // revelação suave ao rolar (sem JS ou com menos movimento, tudo já nasce visível)
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var alvos=document.querySelectorAll('.lv-cartao,.lv-fortes-grade,.lv-cabeca,.lv-carrossel,.lv-faixa-grade');
