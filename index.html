@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Oravio — App de orçamento para prestadores de serviço</title>
+<title>Oravio — App de Orçamento Grátis em PDF, PIX e Fiado</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b100e" media="(prefers-color-scheme: dark)">
-<meta name="description" content="App de orçamento para pequenos negócios: conte o pedido e o Oravio monta o orçamento com a sua tabela de preços, em PDF com a sua marca, PIX e link para o cliente aceitar. Tem plano Grátis, sem cartão.">
+<meta name="description" content="Faça orçamentos em PDF com sua logo e QR Code PIX, controle preços com taxa de maquininha e anote no caderno de fiado. Comece grátis, sem cartão.">
 <meta property="og:title" content="Oravio — App de orçamento para prestadores de serviço">
 <meta property="og:description" content="O cliente perguntou quanto fica? Mande o orçamento pronto, na hora. Tem plano Grátis, sem cartão.">
 <meta property="og:url" content="https://oravio.com.br">
@@ -176,10 +176,8 @@
   </section>
 
   <!-- 2. COMO FUNCIONA: quatro passos, um argumento em cada, com telas reais do app. -->
-  <section class="secao secao-alt mesa" id="passos">
+  <section class="secao secao-alt" id="passos">
     <div class="wrap">
-      <!-- objetos da mesa (30/11/2026): enfeite, ver docs/landing.md, "Mesa de trabalho" -->
-      <div class="postit postit-amarelo" aria-hidden="true"><p>ligar Carla 14h</p><p>Júlia sáb. 9h</p><p>comprar filtro</p></div>
       <div class="secao-cabeca">
         <h2>Do pedido ao “aceito”, em quatro passos</h2>
         <p>Para qualquer negócio que trabalha com tabela de preços.</p>
@@ -227,34 +225,32 @@
        (A linha do tempo "hoje, 8º dia, depois" saiu no mesmo dia: repetia a frase e pesava a leitura.)
        Os números repetem PLANO_GRATIS e SO_NOS_PAGOS da vitrine do app (oravio:
        src/components/secao-plano.tsx) e a planos.html. Mudou lá, muda aqui no mesmo dia. -->
-  <section class="secao mesa" id="gratis">
+  <section class="secao" id="gratis">
     <div class="wrap">
-      <div class="postit postit-rosa" aria-hidden="true"><svg class="clipe" viewBox="0 0 24 60"><path d="M14 20V44a4.5 4.5 0 0 1-9 0V10a7.5 7.5 0 0 1 15 0V46a10 10 0 0 1-20 0V20" fill="none" stroke="#8d9693" stroke-width="2.6" stroke-linecap="round"/></svg><p>cobrar o Renato!!</p><p>(de novo)</p></div>
       <div class="secao-cabeca">
         <h2>Dá para usar sem pagar nada</h2>
-        <p>A conta nasce sem cartão, com 7 dias de tudo liberado. Depois, passa sozinha para o Grátis: nada é cobrado e nada é apagado.</p>
+        <p>O plano Grátis não tem prazo e não pede cartão. Toda conta nova ainda ganha 7 dias com tudo liberado para testar e depois passa sozinha para o Grátis: nada é cobrado e nada é apagado.</p>
       </div>
 
       <div class="comparar">
-        <div class="comparar-col">
+        <div class="comparar-col comparar-gratis">
           <h3>No Grátis <span class="preco">R$ 0 por mês</span></h3>
           <ul>
             <li>Orçamentos à mão, sem limite</li>
             <li>Tabela com até 30 itens</li>
-            <li>PDF com a sua logo e o selo do Oravio</li>
-            <li>QR do PIX no orçamento</li>
+            <li>PDF com a sua logo, QR do PIX e selo do Oravio</li>
             <li>Calculadora de preço</li>
+            <li>Caderno do fiado</li>
           </ul>
         </div>
         <div class="comparar-col comparar-pago">
           <h3>Nos planos pagos <span class="preco">a partir de R$ 34,90 por mês</span></h3>
           <ul>
-            <li>Orçamento por voz, texto e foto</li>
-            <li>Link para o cliente ver e aceitar</li>
+            <li>Orçamento por voz, texto e foto: 300 com IA e 60 leituras de foto por mês (Pro)</li>
+            <li>Link para o cliente ver e aceitar, com aviso no celular</li>
             <li>Tabela sem limite de itens</li>
             <li>PDF só com a sua marca</li>
-            <li>Aviso no celular quando o cliente abre</li>
-            <li>Ordem de serviço com fotos e assinatura</li>
+            <li>Ordem de serviço com fotos, assinatura e etiqueta QR</li>
           </ul>
         </div>
       </div>
@@ -267,9 +263,8 @@
   </section>
 
   <!-- 4. DÚVIDAS: só o que trava o cadastro. As outras ficam na Ajuda. -->
-  <section class="secao secao-alt mesa" id="duvidas">
+  <section class="secao secao-alt" id="duvidas">
     <div class="wrap">
-      <div class="postit postit-azul" aria-hidden="true"><p>e se faltar</p><p>internet??</p></div>
       <div class="secao-cabeca"><h2>Dúvidas comuns</h2></div>
       <div class="duvidas">
         <details>
@@ -305,9 +300,8 @@
   </section>
 
   <!-- 5. O CONVITE FINAL. -->
-  <section class="secao final mesa" id="final">
+  <section class="secao final" id="final">
     <div class="wrap">
-      <div class="postit postit-amarelo" aria-hidden="true"><span class="fita"></span><p><s>mandar orçamento</s></p><p>feito na hora :)</p></div>
       <h2>Seu próximo orçamento pode sair antes de o cliente ir embora</h2>
       <p>Crie a conta e mande o primeiro hoje. Sem cartão.</p>
       <div class="final-acoes">
@@ -338,6 +332,17 @@
   <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-primario btn-largo" tabindex="-1">Criar conta grátis, sem cartão</a>
 </div>
 
+<script>
+/* Revelação ao rolar: só abaixo da primeira tela, uma vez por seção. Sem script, ou com
+   "reduzir movimento", tudo já nasce visível (a classe js-reveal só entra aqui). */
+(function(){var d=document.documentElement;
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var alvos=document.querySelectorAll('main > section:not(.heroi)');if(!alvos.length)return;
+d.classList.add('js-reveal');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{threshold:.05,rootMargin:'0px 0px -6% 0px'});
+alvos.forEach(function(a){a.classList.add('revelar');io.observe(a)});
+})();
+</script>
 <script src="origem.js" defer></script>
 <script src="medicao.js" defer></script>
 <script src="rastreio.js" defer></script>
