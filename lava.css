@@ -266,13 +266,13 @@ img{max-width:100%;height:auto}
 .lv-mancha-esq{left:-12vw;top:8%;width:64vw;height:84%}
 .lv-mancha-dir{right:-10vw;top:0;width:50vw;height:80%}
 
-/* número do passo: etiqueta pequena e centrada acima do ícone (atrás dele, embaralhava com o desenho) */
-.lv-num{position:static;translate:none;order:-1;margin-bottom:2rem;padding:.4rem 1.2rem;border-radius:99rem;
-  font-family:inherit;font-size:1.3rem;font-weight:700;letter-spacing:.12em;line-height:1.4;color:var(--green-text);
-  background:var(--lv-mancha-forte);opacity:1}
-@media (prefers-color-scheme:dark){.lv-num{opacity:1}}
-.lv-num::before{content:"Passo "}
-.lv-cartao{padding-top:3.6rem}
+/* número do passo ao lado do ícone, do mesmo tamanho (atrás dele, os dois se embaralhavam) */
+.lv-par{display:flex;align-items:center;justify-content:center;gap:1.4rem}
+.lv-par .lv-num{position:static;translate:none;font-size:7.2rem;line-height:.8;opacity:.22}
+@media (prefers-color-scheme:dark){.lv-par .lv-num{opacity:.3}}
 
 /* menu do topo: o link que fica fora da forma verde usa a cor do texto (no escuro, a tinta escura sumia) */
 @media (min-width:900px){.lv-topo:not(.rolou) .lv-menu a.fora:not(.lv-aba){color:var(--text)}}
+
+/* nada passa da borda da tela: o halo da direita e o aparelho do topo vazavam alguns pixels */
+html{overflow-x:clip}

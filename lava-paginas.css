@@ -56,30 +56,22 @@ footer .brand [fill="#ffffff"]{fill:var(--lv-g2)}
    alto e na direita, como no herói */
 @media (min-width:1000px){.page-top::after{width:auto;height:100%;aspect-ratio:800/820;max-width:34vw}}
 
-/* Central de ajuda: pictogramas (12/12). Atalhos no topo, um ícone por pergunta,
-   um ícone grande gravado dentro da forma verde e outro acima do "Ainda com dúvida?". */
-.atalhos{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.6rem}
-.atalhos a{display:inline-flex;align-items:center;gap:.8rem;padding:.9rem 1.6rem .9rem 1.2rem;border-radius:99rem;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.4rem;font-weight:600;transition:border-color .15s,color .15s}
-.atalhos a svg{color:var(--green-text);flex:none}
-.atalhos a:hover{border-color:var(--green-text);color:var(--green-text)}
+/* Pictogramas das páginas internas (12/12), na regra do app (docs/marca-temas.md, "Verde é sinal, não
+   decoração"): ícone solto, do lucide, sem quadrado nem círculo atrás e sem pílula. Verde só onde já era
+   ação; o resto fica em muted, como os ícones das linhas no app. */
+.atalhos{display:flex;flex-wrap:wrap;gap:.4rem 2.8rem;margin-top:2.4rem}
+.atalhos a{display:inline-flex;align-items:center;gap:.8rem;padding:.8rem 0;color:var(--text);font-size:1.5rem;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.35em;transition:color .15s,text-decoration-color .15s}
+.atalhos a svg{flex:none;color:var(--muted)}
+.atalhos a:hover{color:var(--green-text);text-decoration-color:currentColor}
 .pt-picto{display:none}
 @media (min-width:1000px){
   .pt-picto{display:block;position:absolute;z-index:1;width:8.8rem;height:8.8rem;top:45%;right:calc(min(34vw,29rem)*.42);translate:50% -50%;color:#fff;opacity:.92}
 }
 @media (min-width:1000px) and (prefers-color-scheme:dark){.pt-picto{color:#0b100e;opacity:.85}}
-.faq summary{justify-content:flex-start}
-.faq summary .q-ic{flex:none;width:3.8rem;height:3.8rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;background:var(--green-fill);color:var(--green-text)}
-.faq summary .q-txt{flex:1}
-@media (prefers-color-scheme:dark){.faq summary .q-ic{background:rgba(45,224,172,.12)}}
-.contato-ic{display:inline-flex;align-items:center;justify-content:center;width:6.4rem;height:6.4rem;border-radius:50%;margin-bottom:1.6rem;background:rgba(255,255,255,.22);color:var(--on-green)}
-@media (prefers-color-scheme:dark){.contato-ic{background:rgba(11,16,14,.14)}}
-
-/* Pictogramas nas outras páginas (12/12): título do artigo com ícone e perguntas da ordem de serviço. */
-.doc h2.com-ic{display:flex;align-items:center;gap:1.2rem}
-.doc h2 .h-ic{flex:none;width:3.8rem;height:3.8rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;background:var(--green-fill);color:var(--green-text)}
-@media (prefers-color-scheme:dark){.doc h2 .h-ic{background:rgba(45,224,172,.12)}}
-.duvidas summary{justify-content:flex-start}
-.duvidas summary .q-ic{flex:none;width:3.8rem;height:3.8rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;background:var(--green-fill);color:var(--green-text)}
+.faq summary,.duvidas summary{justify-content:flex-start}
+.faq summary .q-ic,.duvidas summary .q-ic{flex:none;display:flex;color:var(--muted)}
 .duvidas summary .q-ic svg,.duvidas details[open] summary .q-ic svg{rotate:none;color:inherit}
-.duvidas summary .q-txt{flex:1}
-@media (prefers-color-scheme:dark){.duvidas summary .q-ic{background:rgba(45,224,172,.12)}}
+.faq summary .q-txt,.duvidas summary .q-txt{flex:1}
+.doc h2.com-ic{display:flex;align-items:center;gap:1.2rem}
+.doc h2 .h-ic{flex:none;display:flex;color:var(--muted)}
+.contato-ic{display:inline-flex;margin-bottom:1.2rem;color:inherit;opacity:.85}
