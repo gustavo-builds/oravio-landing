@@ -113,11 +113,14 @@
     </div>
   </section>
 
-  <!-- 2 · TRÊS CARTÕES numerados: os três passos (sequência real). -->
-  <section class="lv-cartoes" id="passos">
-    <div class="wrap lv-cabeca">
-      <h2>Do pedido ao orçamento<br><em>em três passos</em></h2>
-      <p>Sem formulário e sem planilha: você conta, confere e envia.</p>
+  <!-- 2 · TRÊS CARTÕES numerados: os três passos (sequência real). Seção 01, na superfície de contraste. -->
+  <section class="lv-cartoes lv-sup" id="passos">
+    <div class="wrap">
+      <div class="lv-cabeca">
+        <p class="lv-marco"><span>01</span> · Como funciona</p>
+        <h2>Do pedido ao orçamento<br><em>em três passos</em></h2>
+        <p>Sem formulário e sem planilha: você conta, confere e envia.</p>
+      </div>
     </div>
     <div class="wrap lv-trio">
       <article class="lv-cartao lv-luz">
@@ -150,20 +153,25 @@
     </div>
   </section>
 
-  <!-- 3 · O MEIO: celular inclinado num círculo verde e os três pontos fortes. -->
+  <!-- 3 · NA PRÁTICA (seção 02, fundo base): celular reto, de frente, num painel de borda fina; tocar num
+       dos três itens troca a tela. Sem círculo verde: o verde fica para os botões e o fechamento. -->
   <section class="lv-fortes" id="fortes">
-    <div class="lv-mancha lv-mancha-esq" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="lv-cabeca">
+        <p class="lv-marco"><span>02</span> · Na prática</p>
+        <h2>Do preço certo<br><em>ao serviço entregue</em></h2>
+      </div>
+    </div>
     <div class="wrap lv-fortes-grade">
-      <div class="lv-circulo-palco">
-        <div class="lv-circulo" aria-hidden="true"></div>
-        <div class="lv-meio-telas"><picture class="lv-meio-tela atual" data-tela="os-cliente"><source srcset="lava-meio-os-cliente-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-meio-os-cliente-claro.webp" width="1540" height="1936" alt="Celular mostrando o Oravio"></picture><picture class="lv-meio-tela" data-tela="calculadora" aria-hidden="true"><source srcset="lava-meio-calculadora-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-meio-calculadora-claro.webp" width="1540" height="1936" alt="" loading="lazy"></picture><picture class="lv-meio-tela" data-tela="link-aceitar" aria-hidden="true"><source srcset="lava-meio-link-aceitar-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-meio-link-aceitar-claro.webp" width="1540" height="1936" alt="" loading="lazy"></picture></div>
+      <div class="lv-painel">
+        <div class="lv-meio-telas"><picture class="lv-meio-tela atual" data-tela="os-cliente"><source srcset="lava-meio-reto-os-cliente-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-meio-reto-os-cliente-claro.webp" width="1034" height="1936" alt="Celular mostrando o Oravio"></picture><picture class="lv-meio-tela" data-tela="calculadora" aria-hidden="true"><source srcset="lava-meio-reto-calculadora-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-meio-reto-calculadora-claro.webp" width="1034" height="1936" alt="" loading="lazy"></picture><picture class="lv-meio-tela" data-tela="link-aceitar" aria-hidden="true"><source srcset="lava-meio-reto-link-aceitar-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-meio-reto-link-aceitar-claro.webp" width="1034" height="1936" alt="" loading="lazy"></picture></div>
       </div>
       <ul class="lv-lista">
         <li class="lv-luz" data-tela="calculadora" tabindex="0">
           <span class="lv-quadro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg></span>
           <div><h3>Calculadora de preço</h3><p>Diga quanto pagou e quanto quer ganhar. O Oravio mostra o preço certo e até onde dá para dar desconto sem perder.</p></div>
         </li>
-        <li class="lv-luz ativo" data-tela="os-cliente" tabindex="0">
+        <li class="lv-luz ativo" data-tela="os-cliente" tabindex="0" aria-current="true">
           <span class="lv-quadro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
           <div><h3>Ordem de serviço <span class="lv-pro">Pro</span></h3><p>Do aceite à entrega, o cliente acompanha tudo por um link. Fotos na entrada e assinatura na própria tela.</p></div>
         </li>
@@ -175,45 +183,38 @@
     </div>
   </section>
 
-  <!-- 4 · PARA QUEM É: no lugar dos depoimentos do modelo (o Oravio não tem depoimento real para mostrar,
-       e não se inventa). Mesmo desenho: título centrado, cartões verdes com o círculo pendurado e setas. -->
-  <section class="lv-ramos" id="ramos">
-    <div class="lv-mancha lv-mancha-dir" aria-hidden="true"></div>
+  <!-- 4 · PARA QUEM É (seção 03, superfície de contraste): no lugar dos depoimentos do modelo (o Oravio não
+       tem depoimento real para mostrar, e não se inventa). Grade à vista de cartões neutros, sem carrossel. -->
+  <section class="lv-ramos lv-sup" id="ramos">
     <div class="wrap">
       <div class="lv-cabeca">
+        <p class="lv-marco"><span>03</span> · Para quem é</p>
         <h2>Feito para quem<br><em>vive do próprio serviço</em></h2>
         <p>Oficina, salão, elétrica, assistência, ar-condicionado. Cada ramo cobra de um jeito, e o Oravio segue o seu.</p>
       </div>
-      <div class="lv-carrossel">
-        <ul class="lv-trilho" id="trilho">
-          <li class="lv-ramo lv-luz"><span class="lv-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><h3>Oficina mecânica</h3><p>Peça e mão de obra no mesmo orçamento, com o preço da sua casa.</p><small>Revisão, freio, suspensão</small></li>
-          <li class="lv-ramo lv-luz"><span class="lv-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span><h3>Salão e estética</h3><p>Pacote de serviços somado na hora, com o PIX no próprio PDF.</p><small>Corte, coloração, tratamento</small></li>
-          <li class="lv-ramo lv-luz"><span class="lv-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><h3>Eletricista</h3><p>Ponto, material e visita listados sem esquecer nada.</p><small>Instalação, quadro, reparo</small></li>
-          <li class="lv-ramo lv-luz"><span class="lv-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span><h3>Assistência técnica</h3><p>Fotos de entrada e etiqueta QR para cada aparelho no balcão.</p><small>Celular, notebook, eletro</small></li>
-          <li class="lv-ramo lv-luz"><span class="lv-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></svg></span><h3>Ar-condicionado</h3><p>Instalação, tubulação e suporte com o preço certo, ali no local.</p><small>Instalação, limpeza, carga</small></li>
-        </ul>
-        <div class="lv-setas">
-          <button type="button" class="lv-seta" id="seta-ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-          <button type="button" class="lv-seta" id="seta-prox" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        </div>
-      </div>
+      <ul class="lv-ramos-grade">
+        <li class="lv-ramo"><svg class="lv-ramo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><h3>Oficina mecânica</h3><p>Peça e mão de obra no mesmo orçamento, com o preço da sua casa.</p><small>Revisão, freio, suspensão</small></li>
+        <li class="lv-ramo"><svg class="lv-ramo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg><h3>Salão e estética</h3><p>Pacote de serviços somado na hora, com o PIX no próprio PDF.</p><small>Corte, coloração, tratamento</small></li>
+        <li class="lv-ramo"><svg class="lv-ramo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><h3>Eletricista</h3><p>Ponto, material e visita listados sem esquecer nada.</p><small>Instalação, quadro, reparo</small></li>
+        <li class="lv-ramo"><svg class="lv-ramo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><h3>Assistência técnica</h3><p>Fotos de entrada e etiqueta QR para cada aparelho no balcão.</p><small>Celular, notebook, eletro</small></li>
+        <li class="lv-ramo"><svg class="lv-ramo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></svg><h3>Ar-condicionado</h3><p>Instalação, tubulação e suporte com o preço certo, ali no local.</p><small>Instalação, limpeza, carga</small></li>
+      </ul>
     </div>
   </section>
 
   <!-- 5 · FAIXA DIAGONAL: bloco branco (o convite para experimentar, no lugar do formulário) e o sobre. O rodapé fica dentro dela. -->
   <section class="lv-faixa" id="final">
     <div class="wrap lv-faixa-grade">
-      <div class="lv-convite lv-luz">
-        <h3>Comece com <em>tudo liberado</em></h3>
-        <p>Nos primeiros 7 dias, você usa o Oravio inteiro, com os seus clientes de verdade.</p>
+      <div class="lv-convite">
+        <h3>Comece de graça, <em>sem prazo</em>.</h3>
+        <p>Orçamentos à mão sem limite, PDF com sua logo e PIX, calculadora e caderno do fiado por R$&nbsp;0 para sempre, sem cartão.</p>
         <ul>
-          <li>Orçamento por voz ou texto, com os seus preços</li>
-          <li>PDF com a sua logo e o PIX</li>
-          <li>Link de aceite e ordem de serviço</li>
-          <li>Calculadora de preço e caderno de fiado</li>
+          <li><span>Orçamentos à mão, calculadora e caderno do fiado <span class="lv-plano">(Grátis)</span></span></li>
+          <li><span>PDF com a sua logo e QR Code PIX <span class="lv-plano">(Grátis)</span></span></li>
+          <li><span>7 dias com tudo do Pro liberado para testar voz, foto e OS</span></li>
         </ul>
-        <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula lv-pilula-c">Experimente grátis</a>
-        <p class="lv-depois">Depois, segue no Grátis pelo tempo que quiser, sem perder nada. Quando a demanda crescer, o upgrade para o Pro sai por R$&nbsp;34,90 por mês. <a href="https://oravio.com.br/planos.html">Ver planos</a></p>
+        <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula lv-pilula-c">Criar conta grátis</a>
+        <p class="lv-depois">Depois dos 7 dias, segue no Grátis sem apagar nada. Upgrade opcional para o Pro por R$&nbsp;34,90/mês.</p>
       </div>
       <div class="lv-sobre">
         <h2>Sobre o <em>Oravio</em></h2>
@@ -248,15 +249,16 @@
 
 <script>
 (function(){
-  // o celular do meio troca de tela quando a pessoa aponta (ou foca) um ponto forte, com um cruzamento curto
+  // o celular do meio troca de tela quando a pessoa toca (ou foca pelo teclado) um dos três itens, com um cruzamento curto
   // A tela nova surge por cima da atual, que fica inteira por baixo até o fim; o aparelho não pisca.
   function trocar(de,para){if(de===para)return;de.classList.remove('atual');de.classList.add('antes');para.classList.add('atual');setTimeout(function(){de.classList.remove('antes')},700)}
   var itens=document.querySelectorAll('.lv-lista li'),meio=document.querySelectorAll('.lv-meio-tela');
   itens.forEach(function(li){
     function mostrar(){var alvo=document.querySelector('.lv-meio-tela[data-tela="'+li.dataset.tela+'"]'),agora=document.querySelector('.lv-meio-tela.atual');if(!alvo||alvo===agora)return;
-      itens.forEach(function(o){o.classList.toggle('ativo',o===li)});
+      itens.forEach(function(o){o.classList.toggle('ativo',o===li);if(o===li)o.setAttribute('aria-current','true');else o.removeAttribute('aria-current')});
       meio.forEach(function(m){m.setAttribute('aria-hidden',m===alvo?'false':'true')});trocar(agora,alvo)}
-    li.addEventListener('mouseenter',mostrar);li.addEventListener('click',mostrar);li.addEventListener('focus',mostrar);
+    li.addEventListener('click',mostrar);li.addEventListener('focus',mostrar);
+    li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();mostrar()}});
   });
   meio.forEach(function(m){var i=m.querySelector('img');if(i.loading==='lazy')i.loading='eager'});
   // topo preso no alto: transparente sobre o herói, com fundo assim que a página rola
@@ -273,39 +275,9 @@
     new IntersectionObserver(function(es){var v=es[0].isIntersecting&&!document.hidden;clearInterval(relogio);relogio=v?setInterval(proxima,3200):null}).observe(document.getElementById('abas'));
     document.addEventListener('visibilitychange',function(){if(document.hidden){clearInterval(relogio);relogio=null}else if(!relogio){relogio=setInterval(proxima,3200)}});
   }
-  // setas do carrossel: rolam um cartão por vez
-  var trilho=document.getElementById('trilho');
-  function passo(){var c=trilho.querySelector('.lv-ramo');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(trilho).columnGap||0):300}
-  // sem fim: no último cartão, "próximo" volta ao primeiro; no primeiro, "anterior" vai ao último
-  var suave=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-  function noFim(){return trilho.scrollLeft+trilho.clientWidth>=trilho.scrollWidth-4}
-  function noInicio(){return trilho.scrollLeft<=4}
-  // sem fim de verdade: uma cópia dos cartões vai para o fim (escondida dos leitores de tela). Quando
-  // a cópia do primeiro chega à esquerda, a rolagem salta sem animação para o original, que é igual.
-  var origs=Array.prototype.slice.call(trilho.children);
-  origs.forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a,button,[tabindex]').forEach(function(a){a.tabIndex=-1});trilho.appendChild(c)});
-  function volta(){return trilho.children[origs.length].getBoundingClientRect().left-trilho.children[0].getBoundingClientRect().left}
-  function ajustar(){var v=volta();if(trilho.scrollLeft>=v-2)trilho.scrollLeft-=v}
-  function avancar(){ajustar();trilho.scrollBy({left:passo(),behavior:suave})}
-  function recuar(){if(trilho.scrollLeft<=2)trilho.scrollLeft+=volta();trilho.scrollBy({left:-passo(),behavior:suave})}
-  var parou=null;trilho.addEventListener('scroll',function(){clearTimeout(parou);parou=setTimeout(ajustar,180)},{passive:true});
-  document.getElementById('seta-ant').addEventListener('click',function(){recuar();girar()});
-  document.getElementById('seta-prox').addEventListener('click',function(){avancar();girar()});
-  // anda sozinho a cada 5 s; para com o mouse ou o dedo em cima, com o foco do teclado, fora da tela,
-  // com a aba escondida e com "reduzir movimento". Clicar numa seta recomeça a contagem.
-  var car=document.querySelector('.lv-carrossel'),giro=null,emCima=false,naTela=false;
-  function girar(){clearInterval(giro);giro=(naTela&&!emCima&&!document.hidden)?setInterval(avancar,5000):null}
-  if(suave==='smooth'&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){naTela=es[0].isIntersecting;girar()}).observe(car);
-    car.addEventListener('pointerenter',function(){emCima=true;girar()});
-    car.addEventListener('pointerleave',function(){emCima=false;girar()});
-    car.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){emCima=true;girar()}});
-    car.addEventListener('focusout',function(){emCima=false;girar()});
-    document.addEventListener('visibilitychange',girar);
-  }
   // revelação suave ao rolar (sem JS ou com menos movimento, tudo já nasce visível)
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var alvos=document.querySelectorAll('.lv-cartao,.lv-fortes-grade,.lv-cabeca,.lv-carrossel,.lv-faixa-grade');
+  var alvos=document.querySelectorAll('.lv-cartao,.lv-fortes-grade,.lv-cabeca,.lv-ramos-grade,.lv-faixa-grade');
   document.documentElement.classList.add('js-reveal');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{threshold:.08});
   alvos.forEach(function(a){a.classList.add('revelar');io.observe(a)});
