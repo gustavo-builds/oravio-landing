@@ -266,9 +266,9 @@ img{max-width:100%;height:auto}
 .lv-mancha-esq{left:-12vw;top:8%;width:64vw;height:84%}
 .lv-mancha-dir{right:-10vw;top:0;width:50vw;height:80%}
 
-/* número do passo ao lado do ícone, do mesmo tamanho (atrás dele, os dois se embaralhavam) */
-.lv-par{display:flex;align-items:center;justify-content:center;gap:1.4rem}
-.lv-par .lv-num{position:static;translate:none;font-size:7.2rem;line-height:.8;opacity:.22}
+/* número do passo no canto de cima do cartão; o ícone fica sozinho no centro (pedido do dono, 12/12) */
+.lv-par{display:flex;justify-content:center}
+.lv-par .lv-num{position:absolute;top:2rem;left:2.4rem;translate:none;font-size:4.8rem;line-height:1;opacity:.22}
 @media (prefers-color-scheme:dark){.lv-par .lv-num{opacity:.3}}
 
 /* menu do topo: o link que fica fora da forma verde usa a cor do texto (no escuro, a tinta escura sumia) */
