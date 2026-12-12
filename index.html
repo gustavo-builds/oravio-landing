@@ -255,7 +255,11 @@
   meio.forEach(function(m){var i=m.querySelector('img');if(i.loading==='lazy')i.loading='eager'});
   // topo preso no alto: transparente sobre o herói, com fundo assim que a página rola
   var topo=document.querySelector('.lv-topo');document.documentElement.classList.add('topo-fixo');
-  function rolou(){topo.classList.toggle('rolou',scrollY>24)}rolou();addEventListener('scroll',rolou,{passive:true});
+  function rolou(){topo.classList.toggle('rolou',scrollY>24)}
+  // cada link do menu sabe se está em cima da forma verde ou fora dela (a forma estica com a tela)
+  var forma=document.querySelector('.lv-forma'),contorno=forma&&forma.querySelector('path:last-of-type');
+  function medirMenu(){if(!contorno||!contorno.isPointInFill)return;var f=forma.getBoundingClientRect();document.querySelectorAll('.lv-menu a').forEach(function(a){var b=a.getBoundingClientRect(),x=(b.left+b.width*.25-f.left)/f.width*800,y=(b.top+b.height/2-f.top)/f.height*820,p=new DOMPoint(x,y);a.classList.toggle('fora',!contorno.isPointInFill(p))})}
+  medirMenu();addEventListener('resize',medirMenu);addEventListener('load',medirMenu);if(document.fonts)document.fonts.ready.then(medirMenu);rolou();addEventListener('scroll',rolou,{passive:true});
   // o celular do topo passa pelas abas do app (Início, Orçamentos, Clientes, Catálogo); para fora da tela e com "reduzir movimento"
   var telas=document.querySelectorAll('.lv-aba-tela'),ia=0,relogio=null;
   function proxima(){var de=telas[ia];ia=(ia+1)%telas.length;trocar(de,telas[ia])}

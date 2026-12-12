@@ -257,3 +257,22 @@ img{max-width:100%;height:auto}
 .lv-num{left:50%;translate:-50% 0;top:2.8rem;font-size:9.6rem;opacity:.14}
 @media (prefers-color-scheme:dark){.lv-num{opacity:.2}}
 .lv-cartao .lv-ico{position:relative}
+
+/* === 12/12, segunda revisão do dono === */
+/* manchas de fundo: halo que some aos poucos, em vez de forma sólida com corte seco na borda da seção */
+:root{--lv-halo:rgba(24,185,138,.10)}
+@media (prefers-color-scheme:dark){:root{--lv-halo:rgba(45,224,172,.07)}}
+.lv-mancha{border-radius:0;background:radial-gradient(closest-side,var(--lv-halo),transparent)}
+.lv-mancha-esq{left:-12vw;top:8%;width:64vw;height:84%}
+.lv-mancha-dir{right:-10vw;top:0;width:50vw;height:80%}
+
+/* número do passo: etiqueta pequena e centrada acima do ícone (atrás dele, embaralhava com o desenho) */
+.lv-num{position:static;translate:none;order:-1;margin-bottom:2rem;padding:.4rem 1.2rem;border-radius:99rem;
+  font-family:inherit;font-size:1.3rem;font-weight:700;letter-spacing:.12em;line-height:1.4;color:var(--green-text);
+  background:var(--lv-mancha-forte);opacity:1}
+@media (prefers-color-scheme:dark){.lv-num{opacity:1}}
+.lv-num::before{content:"Passo "}
+.lv-cartao{padding-top:3.6rem}
+
+/* menu do topo: o link que fica fora da forma verde usa a cor do texto (no escuro, a tinta escura sumia) */
+@media (min-width:900px){.lv-topo:not(.rolou) .lv-menu a.fora:not(.lv-aba){color:var(--text)}}

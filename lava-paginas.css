@@ -51,3 +51,7 @@ footer .brand [fill="#ffffff"]{fill:var(--lv-g2)}
 /* a faixa final das páginas e o rodapé viram uma faixa só, com uma linha fina entre os dois */
 .faixa-final{background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2))}
 .faixa-final+footer,.faixa-final+.rodape,footer,.rodape{border-top:1px solid color-mix(in oklch,currentColor 22%,transparent)}
+
+/* a forma do título com a proporção da home (esticada, ela virava uma bolha achatada) e encostada no
+   alto e na direita, como no herói */
+@media (min-width:1000px){.page-top::after{width:auto;height:100%;aspect-ratio:800/820;max-width:34vw}}
