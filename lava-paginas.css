@@ -82,3 +82,13 @@ footer .brand [fill="#ffffff"]{fill:var(--lv-g2)}
 .faixa:not(.faixa-final) .faq details{background:var(--superficie)}
 .band.faixa:not(.page-top),.secao-alt{padding-block:12rem}
 @media (max-width:640px){.band.faixa:not(.page-top),.secao-alt{padding-block:8rem}}
+
+/* Modo escuro: o mascote do rodapé usa o mesmo do topo (quadrado verde, rosto branco). Antes ele virava
+   um quadrado escuro com rosto verde-escuro, que sumia no degradê. Só o mascote (1º svg); o nome continua gravado. */
+@media (prefers-color-scheme:dark){
+  footer .brand svg:first-child [fill="#18b98a"]{fill:#18b98a}
+  footer .brand svg:first-child [fill="#ffffff"]{fill:#fff}
+}
+/* respiro dos marcadores nas páginas de planos e nos guias */
+.planos-band .planos-grade~.lv-marco{margin-top:7.2rem}
+.doc .lv-marco{margin:4rem 0 1.2rem}
