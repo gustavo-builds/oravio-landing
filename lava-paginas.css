@@ -55,3 +55,21 @@ footer .brand [fill="#ffffff"]{fill:var(--lv-g2)}
 /* a forma do título com a proporção da home (esticada, ela virava uma bolha achatada) e encostada no
    alto e na direita, como no herói */
 @media (min-width:1000px){.page-top::after{width:auto;height:100%;aspect-ratio:800/820;max-width:34vw}}
+
+/* Central de ajuda: pictogramas (12/12). Atalhos no topo, um ícone por pergunta,
+   um ícone grande gravado dentro da forma verde e outro acima do "Ainda com dúvida?". */
+.atalhos{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.6rem}
+.atalhos a{display:inline-flex;align-items:center;gap:.8rem;padding:.9rem 1.6rem .9rem 1.2rem;border-radius:99rem;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.4rem;font-weight:600;transition:border-color .15s,color .15s}
+.atalhos a svg{color:var(--green-text);flex:none}
+.atalhos a:hover{border-color:var(--green-text);color:var(--green-text)}
+.pt-picto{display:none}
+@media (min-width:1000px){
+  .pt-picto{display:block;position:absolute;z-index:1;width:8.8rem;height:8.8rem;top:45%;right:calc(min(34vw,29rem)*.42);translate:50% -50%;color:#fff;opacity:.92}
+}
+@media (min-width:1000px) and (prefers-color-scheme:dark){.pt-picto{color:#0b100e;opacity:.85}}
+.faq summary{justify-content:flex-start}
+.faq summary .q-ic{flex:none;width:3.8rem;height:3.8rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;background:var(--green-fill);color:var(--green-text)}
+.faq summary .q-txt{flex:1}
+@media (prefers-color-scheme:dark){.faq summary .q-ic{background:rgba(45,224,172,.12)}}
+.contato-ic{display:inline-flex;align-items:center;justify-content:center;width:6.4rem;height:6.4rem;border-radius:50%;margin-bottom:1.6rem;background:rgba(255,255,255,.22);color:var(--on-green)}
+@media (prefers-color-scheme:dark){.contato-ic{background:rgba(11,16,14,.14)}}
