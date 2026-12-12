@@ -71,3 +71,14 @@ footer .brand [fill="#ffffff"]{fill:var(--lv-g2)}
 .doc h2.com-ic{display:flex;align-items:center;gap:1.2rem}
 .doc h2 .h-ic{flex:none;display:flex;color:var(--muted)}
 .contato-ic{display:inline-flex;margin-bottom:1.2rem;color:inherit;opacity:.85}
+
+/* 12/12, reorganização da home levada às internas: marcador de seção, fundos neutros alternados.
+   O hero fica no fundo base; as faixas alternadas usam --surface (neutro), não o verde-claro.
+   O verde fica só na faixa final e nos botões. */
+.lv-marco{margin:0 0 1.6rem;font-size:1.5rem;font-weight:600;color:var(--muted)}
+.lv-marco span{color:var(--text);font-variant-numeric:tabular-nums}
+.faixa:not(.faixa-final),.secao-alt{background:var(--surface)}
+.page-top.faixa{background:var(--bg)}
+.faixa:not(.faixa-final) .faq details{background:var(--superficie)}
+.band.faixa:not(.page-top),.secao-alt{padding-block:12rem}
+@media (max-width:640px){.band.faixa:not(.page-top),.secao-alt{padding-block:8rem}}
