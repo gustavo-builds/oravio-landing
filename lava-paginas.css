@@ -73,3 +73,13 @@ footer .brand [fill="#ffffff"]{fill:var(--lv-g2)}
 @media (prefers-color-scheme:dark){.faq summary .q-ic{background:rgba(45,224,172,.12)}}
 .contato-ic{display:inline-flex;align-items:center;justify-content:center;width:6.4rem;height:6.4rem;border-radius:50%;margin-bottom:1.6rem;background:rgba(255,255,255,.22);color:var(--on-green)}
 @media (prefers-color-scheme:dark){.contato-ic{background:rgba(11,16,14,.14)}}
+
+/* Pictogramas nas outras páginas (12/12): título do artigo com ícone e perguntas da ordem de serviço. */
+.doc h2.com-ic{display:flex;align-items:center;gap:1.2rem}
+.doc h2 .h-ic{flex:none;width:3.8rem;height:3.8rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;background:var(--green-fill);color:var(--green-text)}
+@media (prefers-color-scheme:dark){.doc h2 .h-ic{background:rgba(45,224,172,.12)}}
+.duvidas summary{justify-content:flex-start}
+.duvidas summary .q-ic{flex:none;width:3.8rem;height:3.8rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;background:var(--green-fill);color:var(--green-text)}
+.duvidas summary .q-ic svg,.duvidas details[open] summary .q-ic svg{rotate:none;color:inherit}
+.duvidas summary .q-txt{flex:1}
+@media (prefers-color-scheme:dark){.duvidas summary .q-ic{background:rgba(45,224,172,.12)}}
