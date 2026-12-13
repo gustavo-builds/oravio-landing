@@ -1,6 +1,6 @@
 /* ============================================================
    EXEMPLO DE ACEITE (10/11/2026): a página que o cliente recebe pelo WhatsApp, copiada do app
-   (src/app/o/[token]/page.tsx e aceitar-orcamento.tsx) com os dados fictícios da oficina.
+   (página de aceite) com os dados fictícios da oficina.
    Só a faixa de aviso do topo e o bloco "Do lado da oficina" não existem na página real.
 
    Tudo em rem (régua da landing). Cores dos tokens do estilo.css; o canhoto é papel claro nos

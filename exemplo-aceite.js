@@ -1,5 +1,5 @@
 /* O ACEITE DE EXEMPLO: troca as três telas do aceite (botão, pergunta, "aceito") como a página
-   real do app (aceitar-orcamento.tsx), mas sem gravar nada em lugar nenhum. Recarregar volta ao
+   real do app, mas sem gravar nada em lugar nenhum. Recarregar volta ao
    começo. Sem JavaScript, a página aparece inteira e o botão só não responde. */
 (function () {
   var estados = document.querySelectorAll('#aceite [data-estado]');

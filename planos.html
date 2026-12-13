@@ -129,8 +129,8 @@
   <svg class="pt-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
 </section>
 
-<!-- A VITRINE. Os números repetem a tabela `planos` do banco e a vitrine do app
-     (oravio: src/components/secao-plano.tsx, PLANOS_PAGOS e PLANO_GRATIS). Mudou um
+<!-- A VITRINE. Os números repetem a vitrine do app
+     (vitrine de planos). Mudou um
      preço ou limite lá, muda aqui no mesmo dia, e no JSON-LD do topo também.
 
      Todos os botões levam ao CADASTRO, não ao pagamento: o teste não pede forma de pagamento, então
@@ -155,8 +155,8 @@
         <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-ghost plano-btn">Criar conta grátis</a>
       </article>
 
-      <!-- Plano 046 do app (28/11/2026): um plano pago com tudo liberado (Pro) e a versão dele para
-           equipe. O Essencial foi apagado em 01/12/2026. Os ids no app continuam `profissional` e `equipe`. -->
+      <!-- Desde 28/11/2026: um plano pago com tudo liberado (Pro) e a versão dele para
+           equipe. O Essencial foi apagado em 01/12/2026. -->
       <article class="plano plano-destaque">
         <span class="plano-selo">Recomendado</span>
         <h2 class="plano-nome">Oravio Pro</h2>
@@ -191,7 +191,7 @@
           <li>Ordem de serviço com PDF, etiqueta, Fechar o dia e comandas</li>
         </ul>
         <!-- O teste grátis é sempre do Profissional, de 1 pessoa: a trava de pessoas é do banco
-             (oravio: plano_efetivo, migração 51). Sem esta nota, quem quer testar com a equipe
+             (regra do app). Sem esta nota, quem quer testar com a equipe
              descobre ao convidar o primeiro colega. As outras vagas abrem ao assinar o Equipe.
              Fica ACIMA do botão para os quatro botões seguirem alinhados no computador. -->
         <p class="plano-nota">O teste grátis é para 1 pessoa. As outras 2 entram quando você assina. Mais de 3 pessoas? Fale com a gente.</p>
@@ -199,10 +199,9 @@
       </article>
     </div>
 
-    <!-- Os dois blocos repetem SO_NOS_PAGOS e EM_TODOS da vitrine do app (oravio:
-         src/components/secao-plano.tsx; o porquê em docs/planos/018-gratis-vitrine.md).
+    <!-- Os dois blocos repetem os blocos "Só nos planos pagos" e "Em todos" da vitrine do app.
          "PDF com a sua marca" não entra no "Em todos": no Grátis o PDF leva o selo do Oravio.
-         Desde 22/11/2026 (app: docs/planos/039) o Grátis monta à mão sem limite e sem IA, e o
+         Desde 22/11/2026 (app) o Grátis monta à mão sem limite e sem IA, e o
          link para o cliente aceitar passou para "Nos planos pagos". -->
     <p class="lv-marco"><span>02</span> · O que inclui</p>
     <div class="planos-todos">
@@ -225,8 +224,7 @@
       </ul>
     </div>
 
-    <!-- Os ciclos e os preços repetem o app (oravio: src/lib/ciclos.ts e a tabela `precos`, migração 77,
-         docs/planos/025). Mudou lá, muda aqui no mesmo dia. -->
+    <!-- Os ciclos e os preços repetem o app. Mudou lá, muda aqui no mesmo dia. -->
     <p class="planos-garantia">Mensal, semestral (10% de desconto) ou anual (2 meses grátis). No cartão, que renova sozinho, ou no PIX, que paga o período de uma vez. Sem fidelidade e sem multa. Mudou de ideia? Peça o dinheiro de volta em até 7 dias da primeira cobrança.</p>
 
     <div class="doc-cta planos-ja">

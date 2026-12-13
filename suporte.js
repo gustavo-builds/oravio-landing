@@ -1,6 +1,5 @@
 /* O SUPORTE NO WHATSAPP: a cada toque, sorteia entre os dois contatos, como o botão
-   "Falar com o suporte" do app faz (oravio: src/lib/plano.ts, CONTATOS_DO_SUPORTE e
-   sortearSuporte). Mudou um número lá, muda aqui também.
+   "Falar com o suporte" do app faz (contatos do suporte). Mudou um número lá, muda aqui também.
 
    Sorteia no TOQUE, e não ao abrir a página: senão a mesma pessoa cairia sempre com o
    mesmo contato. O número do href é a reserva: sem JavaScript, o link continua abrindo.

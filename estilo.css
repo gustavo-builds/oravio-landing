@@ -1,6 +1,6 @@
 /* ============================================================
      ORAVIO — landing v4 (três passos)
-     Tokens do app (src/app/globals.css) · Sora nos títulos, fonte do sistema no texto
+     Tokens do app · Sora nos títulos, fonte do sistema no texto
      Emoção-alvo: ALÍVIO
        #18b98a = verde da MARCA (símbolo + "io")
        verde de AÇÃO: #18b98a no claro, #2de0ac no escuro
@@ -18,7 +18,7 @@
      de tema, então existe UM mecanismo só, o do sistema. O app é diferente (troca por
      classe `.dark`, porque lá a pessoa pode escolher o contrário do aparelho).
 
-     Os valores vêm do bloco claro/escuro de src/app/globals.css. Os nomes aqui são do
+     Os valores vêm do bloco claro/escuro do app. Os nomes aqui são do
      PAPEL na página, não do token do app:
        --bg           a página                       (app: --color-card no claro, --color-bg no escuro)
        --surface      cartão, balão, caixa           (--color-sidebar / --color-card)
@@ -27,7 +27,7 @@
      O claro é BRANCO e não o #e9edeb do app, de propósito: o verde de texto do app
      (#0b7d5c) mede 5,12:1 sobre branco e só 4,33:1 sobre #e9edeb — o app nunca o põe
      direto naquele cinza (lá o texto fica em cartão branco), a landing põe. Branco é
-     também o "claro" que o Instagram da marca já usa (docs/marketing-instagram.md).
+     também o "claro" que o Instagram da marca já usa.
 
      VERDE EM DOIS PAPÉIS: --green é PREENCHIMENTO (botão, selo, fio, ponto) e
      --green-text é TEXTO e ÍCONE. No escuro são o mesmo #2de0ac; no claro o verde de
@@ -142,8 +142,7 @@
      e só o recorte latino (cobre ç, ã, é e a pontuação). O texto corrido é a fonte do
      sistema, a mesma cadeia do app (--font-sans): San Francisco no iPhone, Roboto no
      Android. Licença da Sora (SIL OFL 1.1) em fonts/Sora-OFL.txt. */
-  /* Desde 10/11/2026 os títulos usam a Source Serif 4, a serifa do app (ver inicio.css e, no app,
-     docs/landing.md, "v5.1"). A Sora saiu do site. Licença em fonts/SourceSerif4-OFL.txt. */
+  /* Desde 10/11/2026 os títulos usam a Source Serif 4, a serifa do app (ver inicio.css). A Sora saiu do site. Licença em fonts/SourceSerif4-OFL.txt. */
   @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/source-serif-4-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   *{box-sizing:border-box;margin:0;padding:0}
   /* A RÉGUA DA PÁGINA. Todo tamanho aqui é `rem`, e 1rem = 10px — então
@@ -311,7 +310,7 @@
 
   /* A TELA: cada print é uma camada, uma em cima da outra, no lugar em que fica no app.
      --pt é um ponto da tela do app (393 de largura): as medidas da captura
-     (scripts/landing/captura.mjs, laco-medidas.json, no repositório do app) entram aqui do
+     (medidas da captura) entram aqui do
      jeito que saíram, e a camada cai no lugar em qualquer tamanho de aparelho. O contorno
      fica num ::after por cima de tudo: em cada camada, ele dobraria onde elas se sobrepõem. */
   .tela{--pt:calc(100cqw / 393);position:relative;container-type:inline-size;aspect-ratio:640/1387;border-radius:calc(var(--canto) - var(--aro));overflow:hidden;background:var(--app-bg)}
@@ -321,7 +320,7 @@
   /* O relógio da gravação sai do print (a captura o apaga) e conta aqui por cima. */
   /* Cada item é uma janela de 100 pontos sobre a Confira inteira, na altura da linha dele. */
   /* O dedo: um disco translúcido, como o "mostrar toques" do Android. */
-  /* O aviso tem o desenho da "boa notícia" da Início do app (components/inicio-mesa.tsx) e desce
+  /* O aviso tem o desenho da "boa notícia" da Início do app (do app) e desce
      como notificação. Tudo em --pt: é parte da tela, cresce e encolhe com ela. */
 
   /* Fora do aparelho: o balão da fala (ao lado, no computador; por cima do aparelho, acima
@@ -443,7 +442,7 @@
   .guia svg{display:block;width:100%;height:100%;overflow:visible}
 
   /* ====== Os três aparelhos (passos 1 a 3) ======
-     O MESMO aparelho 3D da abertura (scripts/landing/heroi3d/video.mjs, modo "passo"), parado, em
+     O MESMO aparelho 3D da abertura (modo "passo"), parado, em
      camadas transparentes do MESMO enquadramento: elas empilham no mesmo lugar, e o movimento é só
      opacidade, recorte e deslocamento (nada mexe no layout). Cada passo anima uma vez, na primeira
      passagem; nada fica repetindo em loop. A sombra no chão é daqui, não da imagem.
@@ -703,7 +702,7 @@
 .planos-garantia{color:var(--muted);font-size:1.45rem;max-width:64ch;margin:2.8rem 0 0;text-wrap:pretty}
 .planos-ja{max-width:76rem;margin-left:auto;margin-right:auto}
 .faq .ans a{color:var(--green-text);text-decoration:underline;text-underline-offset:.2em}
-/* Três cartões (plano 046 do app): no tablet, dois lado a lado deixavam o Equipe sozinho embaixo. */
+/* Três cartões (planos): no tablet, dois lado a lado deixavam o Equipe sozinho embaixo. */
 @media (max-width:860px){.planos-grade{grid-template-columns:1fr;gap:2.8rem}.plano-dia{min-height:0}}
 
 /* AVISO DE COOKIES (rastreio.js). Fixo no pé, fora do caminho do conteúdo. Recusar e Aceitar

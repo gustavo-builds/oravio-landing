@@ -52,7 +52,7 @@ footer .brand [fill="#ffffff"]{fill:var(--lv-g2)}
    alto e na direita, como no herói */
 @media (min-width:1000px){.page-top::after{width:auto;height:100%;aspect-ratio:800/820;max-width:34vw}}
 
-/* Pictogramas das páginas internas (12/12), na regra do app (docs/marca-temas.md, "Verde é sinal, não
+/* Pictogramas das páginas internas (12/12), na regra do app ("Verde é sinal, não
    decoração"): ícone solto, do lucide, sem quadrado nem círculo atrás e sem pílula. Verde só onde já era
    ação; o resto fica em muted, como os ícones das linhas no app. */
 .atalhos{display:flex;flex-wrap:wrap;gap:.4rem 2.8rem;margin-top:2.4rem}

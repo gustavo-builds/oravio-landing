@@ -1,12 +1,12 @@
 /* ORIGEM DO CADASTRO: repassa ao app a etiqueta `utm_source` que trouxe a pessoa até aqui.
 
    O app (app.oravio.com.br/cadastro?utm_source=<canal>) conta de qual canal veio cada conta
-   (no repositório do app: docs/origem-do-cadastro.md). Sem este arquivo, quem chegava na landing
+   Sem este arquivo, quem chegava na landing
    por um link com etiqueta e tocava em "Criar conta" caía no app sem ela e virava "sem etiqueta".
 
    Regras (as mesmas do app, para os dois lados contarem igual):
    - Lista fechada. Etiqueta fora dela é ignorada (o app também a ignoraria). Canal novo: mudar
-     aqui E no app (`ORIGENS` + migração do `check`).
+     aqui E no app (lista de origens).
    - Primeiro toque, guardado 7 dias: quem veio pelo Instagram, saiu e voltou digitando o
      endereço continua "instagram".
    - Sem etiqueta no link: página de artigo (`data-origem-padrao="artigo"` na tag deste script)
