@@ -48,7 +48,15 @@ img{max-width:100%;height:auto}
 .lv-ico{position:relative;width:7.2rem;height:7.2rem;color:var(--green-text)}
 .lv-cartao h3{position:relative;margin-top:3.2rem;font-size:2rem}
 .lv-cartao p{position:relative;margin-top:1.4rem;color:var(--muted);font-size:1.6rem;line-height:1.6;max-width:26ch}
-.lv-pilula-p{position:relative;margin-top:3.2rem;min-height:4.4rem;font-size:1.25rem}
+/* Link de apoio dos cartões do "Como funciona" (14/12/2026): sem preenchimento, para não competir com o botão sólido
+   de criar conta/testar (herói e fechamento). Verde de texto do tema (`--green-text`: #0a7656 no claro, #2de0ac no
+   escuro), nunca hex fixo, senão o escuro perde contraste. Seta no ::after (com texto alternativo vazio, para o leitor
+   de tela não ler "seta"); sublinhado sutil só no hover. Mantém 4,4rem de altura para o toque. */
+.lv-pilula-p{position:relative;margin-top:2.4rem;min-height:4.4rem;padding:0 .4rem;gap:.6rem;border-radius:.4rem;background:none;color:var(--green-text);font-size:1.5rem;font-weight:600;letter-spacing:0;text-transform:none;text-decoration:underline transparent;text-underline-offset:.4rem;text-decoration-thickness:1px;transition:text-decoration-color .15s,scale .15s}
+.lv-pilula-p::after{content:"→";content:"→"/"";transition:translate .15s ease-out}
+.lv-pilula-p:hover{filter:none;text-decoration-color:currentColor}
+.lv-pilula-p:hover::after{translate:.3rem 0}
+@media (prefers-color-scheme:dark){.lv-pilula-p{color:var(--green-text)}}
 
 /* ---------- 3. o meio ---------- */
 .lv-fortes{position:relative;padding:10rem 0 14rem;overflow-x:clip}

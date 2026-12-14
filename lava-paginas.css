@@ -15,6 +15,10 @@
 .btn-primary:hover,.btn-primario:hover{filter:brightness(1.06)}
 .btn-primary:active,.btn-primario:active{scale:.97}
 .btn-ghost,.btn-contorno{text-transform:uppercase;letter-spacing:.06em;font-size:1.3rem}
+/* botão escuro (plano Equipe): mesma voz dos outros dois, só muda a cor */
+.btn-escuro{border-color:transparent;text-transform:uppercase;letter-spacing:.06em;font-size:1.35rem;transition:scale .15s ease-out,filter .15s}
+.btn-escuro:hover{filter:brightness(1.12);transform:none;box-shadow:none}
+.btn-escuro:active{scale:.97}
 
 /* título da página: a forma verde da home no canto direito (só no computador, longe do texto) */
 .page-top{position:relative;isolation:isolate;overflow:hidden}
