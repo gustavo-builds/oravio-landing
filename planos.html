@@ -26,7 +26,7 @@
 <link rel="canonical" href="https://oravio.com.br/planos.html">
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
-<link rel="stylesheet" href="lava-paginas.css?v=20261212f">
+<link rel="stylesheet" href="lava-paginas.css?v=20261214a">
 <!-- Os preços também em dados estruturados: buscadores e assistentes de IA leem daqui
      sem depender do desenho da página. Mesmos números da vitrine abaixo. -->
 <script type="application/ld+json">
@@ -143,10 +143,12 @@
     <p class="lv-marco"><span>01</span> · Escolha o plano</p>
     <div class="planos-grade">
       <article class="plano">
-        <h2 class="plano-nome">Básico</h2>
-        <p class="plano-para">Para começar</p>
-        <p class="plano-preco"><span class="moeda">R$</span> 0</p>
-        <p class="plano-dia">Sem mensalidade</p>
+        <div class="plano-topo">
+          <div class="plano-cabeca"><h2 class="plano-nome">Básico</h2></div>
+          <p class="plano-para">Para começar</p>
+          <p class="plano-preco"><span class="moeda">R$</span> 0</p>
+          <p class="plano-dia">Sem mensalidade</p>
+        </div>
         <ul class="plano-lista">
           <li>Orçamentos à mão sem limite</li>
           <li>Catálogo com até 30 itens</li>
@@ -158,12 +160,13 @@
       <!-- Desde 28/11/2026: um plano pago com tudo liberado (Pro) e a versão dele para
            equipe. O Essencial foi apagado em 01/12/2026. -->
       <article class="plano plano-destaque">
-        <span class="plano-selo">Recomendado</span>
-        <h2 class="plano-nome">Oravio Pro</h2>
-        <p class="plano-para">Operação completa, para uma pessoa</p>
-        <p class="plano-preco"><span class="moeda">R$</span> 34,90<span class="mes">/mês</span></p>
-        <p class="plano-dia">Se paga no primeiro serviço fechado do mês</p>
-        <p class="plano-ciclos">ou R$ 29,08/mês no anual (R$ 349,00 por ano)</p>
+        <div class="plano-topo">
+          <div class="plano-cabeca"><h2 class="plano-nome">Oravio Pro</h2><span class="plano-selo">Mais escolhido</span></div>
+          <p class="plano-para">Operação completa, para uma pessoa</p>
+          <p class="plano-preco"><span class="moeda">R$</span> 34,90<span class="mes">/mês</span></p>
+          <p class="plano-dia">Se paga no primeiro serviço fechado do mês</p>
+          <p class="plano-ciclos">ou R$ 29,08/mês no anual (R$ 349,00 por ano)</p>
+        </div>
         <ul class="plano-lista">
           <li>Ordem de serviço completa com PDF, etiqueta QR e Fechar o dia</li>
           <li>Link de aceite para o cliente aprovar no celular</li>
@@ -176,11 +179,13 @@
       </article>
 
       <article class="plano">
-        <h2 class="plano-nome">Oravio Equipe</h2>
-        <p class="plano-para">Tudo do Pro, para até 3 pessoas</p>
-        <p class="plano-preco"><span class="moeda">R$</span> 59,90<span class="mes">/mês</span></p>
-        <p class="plano-dia">3 pessoas por R$ 19,97 cada</p>
-        <p class="plano-ciclos">ou R$ 49,92/mês no anual (R$ 599,00 por ano)</p>
+        <div class="plano-topo">
+          <div class="plano-cabeca"><h2 class="plano-nome">Oravio Equipe</h2></div>
+          <p class="plano-para">Tudo do Pro, para até 3 pessoas</p>
+          <p class="plano-preco"><span class="moeda">R$</span> 59,90<span class="mes">/mês</span></p>
+          <p class="plano-dia">3 pessoas por R$ 19,97 cada</p>
+          <p class="plano-ciclos">ou R$ 49,92/mês no anual (R$ 599,00 por ano)</p>
+        </div>
         <ul class="plano-lista">
           <li>Ordem de serviço e balcão dividido entre até 3 pessoas</li>
           <li>Link de aceite para o cliente aprovar no celular</li>
@@ -189,14 +194,15 @@
           <li>Catálogo sem limite e sem selo no PDF</li>
           <li>Lista de clientes para chamar de volta e renovação de prazo</li>
         </ul>
-        <!-- O teste é sempre do Pro, de 1 pessoa: a trava de pessoas é do banco
-             (regra do app). Sem esta nota, quem quer testar com a equipe
-             descobre ao convidar o primeiro colega. As outras vagas abrem ao assinar o Equipe.
-             Fica ACIMA do botão para os quatro botões seguirem alinhados no computador. -->
-        <p class="plano-nota">O teste é para 1 pessoa. As outras 2 entram quando você assina. Mais de 3 pessoas? Fale com a gente.</p>
-        <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-ghost plano-btn">Testar por 7 dias</a>
+        <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-escuro plano-btn">Testar por 7 dias</a>
       </article>
     </div>
+
+    <!-- O teste é sempre do Pro, de 1 pessoa: a trava de pessoas é do banco
+         (regra do app). Sem esta nota, quem quer testar com a equipe
+         descobre ao convidar o primeiro colega. As outras vagas abrem ao assinar o Equipe.
+         Fica fora do cartão (embaixo da grade) para os três cartões terem a mesma altura de topo. -->
+    <p class="plano-nota">O teste é para 1 pessoa. As outras 2 entram quando você assina. Mais de 3 pessoas? Fale com a gente.</p>
 
     <!-- Os dois blocos repetem os blocos "Só nos planos pagos" e "Em todos" da vitrine do app.
          "PDF com a sua marca" não entra no "Em todos": no Básico o PDF leva o selo do Oravio.
