@@ -64,7 +64,7 @@
 </script>
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="inicio.css">
-<link rel="stylesheet" href="lava.css?v=20261212b">
+<link rel="stylesheet" href="lava.css?v=20261214a">
 <!-- Com JavaScript, a revelação ao rolar e os movimentos entram em cena; sem ele, tudo já aparece. -->
 <script>document.documentElement.classList.add('js')</script>
 <!-- MEDIÇÃO DE VISITAS (Umami Cloud, sem cookies). -->
@@ -167,17 +167,17 @@
         <div class="lv-meio-telas"><picture class="lv-meio-tela atual" data-tela="os-cliente"><source srcset="lava-meio-reto-os-cliente-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-meio-reto-os-cliente-claro.webp" width="1034" height="1936" alt="Celular mostrando o Oravio"></picture><picture class="lv-meio-tela" data-tela="calculadora" aria-hidden="true"><source srcset="lava-meio-reto-calculadora-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-meio-reto-calculadora-claro.webp" width="1034" height="1936" alt="" loading="lazy"></picture><picture class="lv-meio-tela" data-tela="link-aceitar" aria-hidden="true"><source srcset="lava-meio-reto-link-aceitar-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-meio-reto-link-aceitar-claro.webp" width="1034" height="1936" alt="" loading="lazy"></picture></div>
       </div>
       <ul class="lv-lista">
-        <li class="lv-luz" data-tela="calculadora" tabindex="0">
-          <span class="lv-quadro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg></span>
-          <div><h3>Calculadora de preço</h3><p>Diga quanto pagou e quanto quer ganhar. O Oravio mostra o preço certo e até onde dá para dar desconto sem perder.</p></div>
+        <li class="lv-luz ativo" data-tela="os-cliente" tabindex="0" aria-current="true">
+          <span class="lv-quadro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+          <div><h3>Ordem de serviço <span class="lv-pro">Pro</span></h3><p>Aprovado, o orçamento vira OS com um toque. Foto na entrada, etiqueta QR, aviso ao cliente quando fica pronto e assinatura na entrega.</p></div>
         </li>
         <li class="lv-luz" data-tela="link-aceitar" tabindex="0">
           <span class="lv-quadro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
           <div><h3>Link de aceite <span class="lv-pro">Pro</span></h3><p>O cliente abre no celular e aprova com um toque. Você fica sabendo na hora, sem cobrar resposta.</p></div>
         </li>
-        <li class="lv-luz ativo" data-tela="os-cliente" tabindex="0" aria-current="true">
-          <span class="lv-quadro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-          <div><h3>Ordem de serviço <span class="lv-pro">Pro</span></h3><p>Aprovado, o orçamento vira OS com um toque. Foto na entrada, etiqueta QR, aviso ao cliente quando fica pronto e assinatura na entrega.</p></div>
+        <li class="lv-luz" data-tela="calculadora" tabindex="0">
+          <span class="lv-quadro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg></span>
+          <div><h3>Calculadora de preço</h3><p>Diga quanto pagou e quanto quer ganhar. O Oravio mostra o preço certo e até onde dá para dar desconto sem perder.</p></div>
         </li>
       </ul>
     </div>
