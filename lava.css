@@ -395,3 +395,8 @@ html{overflow-x:clip}
   .lv-ramo.visto small span:nth-child(2){animation-delay:calc(var(--i,0)*90ms + .55s)}
   .lv-ramo.visto small span:nth-child(3){animation-delay:calc(var(--i,0)*90ms + .65s)}
 }
+
+/* ÍCONES NÃO PODEM SER CORTADOS: todo <svg> corta o que passa da própria caixa (overflow:hidden por padrão) e o traço
+   grosso das pontas (avião do passo 3, chave, elo) ultrapassava a caixa e saía reto. Medido comparando o ícone com
+   overflow:hidden e visible, pixel a pixel. */
+svg.lv-ico,.lv-quadro svg,.lv-ramo-ico,.lv-aviso-flutua i svg,.lv-pilula-p svg{overflow:visible}
