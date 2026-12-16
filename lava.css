@@ -2,7 +2,8 @@
    fontes do Oravio. Prints sempre inteiros e com respiro (sem overflow:hidden em imagem). */
 :root{--lv-g1:#2fcf9c;--lv-g2:#0f8f69}
 @media (prefers-color-scheme:dark){:root{--lv-g1:#2de0ac;--lv-g2:#0d6b50}}
-body{overflow-x:hidden}
+/* clip, não hidden: hidden faz o body virar container de rolagem e quebra o position:sticky (celular fixo de "Na prática") */
+body{overflow-x:hidden;overflow-x:clip}
 /* Raios do app (globals.css): cartão 24px, campo/item de lista 16px. Botão é pílula. */
 :root{--r-cartao:2.4rem;--r-campo:1.6rem}
 img{max-width:100%;height:auto}
@@ -281,3 +282,27 @@ html{overflow-x:clip}
 @media (max-width:640px){.lv-selo{margin-top:6.4rem}}
 /* convite: o "(Grátis)" em tom secundário */
 .lv-plano{color:var(--muted);white-space:nowrap}
+
+/* ---------- cartão flutuante do herói: a notificação do app saindo da tela (decorativo) ---------- */
+.lv-heroi-fone{position:relative}
+.lv-aviso-flutua{position:absolute;z-index:3;left:-5%;bottom:24%;display:flex;align-items:center;gap:1.2rem;padding:1.2rem 2rem 1.2rem 1.2rem;border-radius:var(--r-campo);background:var(--superficie);border:1px solid var(--line-suave);box-shadow:var(--sombra-aviso);translate:0 var(--sobe,0px);will-change:translate;white-space:nowrap}
+.lv-aviso-flutua i{display:grid;place-items:center;flex:none;width:4rem;height:4rem;border-radius:50%;background:var(--green-fill);color:var(--green-text)}
+.lv-aviso-flutua i svg{width:2rem;height:2rem}
+.lv-aviso-flutua b{display:block;font-size:1.3rem;font-weight:600;line-height:1.2;color:var(--muted)}
+.lv-aviso-flutua span{display:block;margin-top:.2rem;font-size:1.8rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--text)}
+@media (prefers-reduced-motion:no-preference){.lv-aviso-flutua{animation:lv-aviso-entra .8s .9s cubic-bezier(.22,1,.36,1) both}@keyframes lv-aviso-entra{from{opacity:0;scale:.94}to{opacity:1;scale:1}}}
+/* entre 900 e 1199px o texto do herói chega perto demais do aparelho: o cartão sai */
+@media (min-width:900px) and (max-width:1199px){.lv-aviso-flutua{display:none}}
+@media (max-width:640px){.lv-aviso-flutua{left:0;bottom:12%;padding:.9rem 1.4rem .9rem .9rem}.lv-aviso-flutua i{width:3.2rem;height:3.2rem}.lv-aviso-flutua span{font-size:1.6rem}}
+
+/* ---------- "Na prática" com celular fixo: a rolagem troca a tela (classe .lv-rola posta pelo JS: tela larga e movimento liberado) ---------- */
+@media (min-width:900px){
+  .lv-fortes.lv-rola .lv-fortes-grade{align-items:start}
+  .lv-fortes.lv-rola .lv-painel{position:sticky;top:9rem;padding:3rem 3.2rem}
+  /* a largura acompanha a ALTURA da janela (imagem 1034x1936), para o aparelho inteiro caber sem cortar em notebook baixo */
+  .lv-fortes.lv-rola .lv-meio-telas{width:min(40rem,calc((100vh - 15rem) * .54));margin:-3.5rem 0}
+  .lv-fortes.lv-rola .lv-lista li{min-height:58vh;align-content:center}
+  .lv-fortes.lv-rola .lv-lista{padding-bottom:14vh}
+  .lv-fortes.lv-rola .lv-lista li:not(.ativo){opacity:.45}
+  .lv-fortes.lv-rola .lv-lista li{transition:border-color .2s,background-color .2s,opacity .4s}
+}
