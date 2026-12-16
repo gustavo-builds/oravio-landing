@@ -27,6 +27,8 @@
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="lava-paginas.css?v=20261214a">
+<link rel="stylesheet" href="vivo.css?v=20261216a">
+<script>document.documentElement.classList.add('js')</script>
 <!-- Os preços também em dados estruturados: buscadores e assistentes de IA leem daqui
      sem depender do desenho da página. Mesmos números da vitrine abaixo. -->
 <script type="application/ld+json">
@@ -171,9 +173,9 @@
         <div class="plano-topo">
           <div class="plano-cabeca"><h2 class="plano-nome">Oravio Pro</h2><span class="plano-selo">Mais escolhido</span></div>
           <p class="plano-para">Operação completa, para uma pessoa</p>
-          <p class="plano-preco"><span class="moeda">R$</span> 34,90<span class="mes">/mês</span></p>
+          <p class="plano-preco"><span class="moeda">R$</span> <span class="valor" data-mensal="34,90" data-anual="29,08">34,90</span><span class="mes">/mês</span></p>
           <p class="plano-dia">Se paga no primeiro serviço fechado do mês</p>
-          <p class="plano-ciclos">ou R$ 29,08/mês no anual (R$ 349,00 por ano)</p>
+          <p class="plano-ciclos" data-anual="R$ 349,00 por ano, ou R$ 34,90/mês no mensal">ou R$ 29,08/mês no anual (R$ 349,00 por ano)</p>
         </div>
         <ul class="plano-lista">
           <li>Ordem de serviço completa com PDF, etiqueta QR e Fechar o dia</li>
@@ -190,9 +192,9 @@
         <div class="plano-topo">
           <div class="plano-cabeca"><h2 class="plano-nome">Oravio Equipe</h2></div>
           <p class="plano-para">Tudo do Pro, para até 3 pessoas</p>
-          <p class="plano-preco"><span class="moeda">R$</span> 59,90<span class="mes">/mês</span></p>
-          <p class="plano-dia">3 pessoas por R$ 19,97 cada</p>
-          <p class="plano-ciclos">ou R$ 49,92/mês no anual (R$ 599,00 por ano)</p>
+          <p class="plano-preco"><span class="moeda">R$</span> <span class="valor" data-mensal="59,90" data-anual="49,92">59,90</span><span class="mes">/mês</span></p>
+          <p class="plano-dia" data-anual="">3 pessoas por R$ 19,97 cada</p>
+          <p class="plano-ciclos" data-anual="R$ 599,00 por ano, ou R$ 59,90/mês no mensal">ou R$ 49,92/mês no anual (R$ 599,00 por ano)</p>
         </div>
         <ul class="plano-lista">
           <li>Ordem de serviço e balcão dividido entre até 3 pessoas</li>
@@ -333,6 +335,7 @@
   mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){ham.classList.remove('open');mob.classList.remove('show');});});
 </script>
 <script src="suporte.js" defer></script>
+<script src="vivo.js?v=20261216a" defer></script>
 <script src="origem.js" defer></script>
 <script src="medicao.js" defer></script>
 <script src="rastreio.js" defer></script>

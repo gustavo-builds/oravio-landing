@@ -1,0 +1,128 @@
+/* PÁGINAS VIVAS (16/12/2026): o movimento da home levado às outras páginas (planos, ajuda, ordem de serviço e
+   guias). Vem por último e só acrescenta: nada aqui muda texto, ordem ou cores de marca. Sem suporte do
+   navegador, sem JS ou com "reduzir movimento", cada página fica como era, parada e completa. */
+
+.lv-pro{display:inline-block;vertical-align:.25em;margin-left:.6rem;padding:.2rem .8rem;border-radius:99rem;font-size:1.1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-text);border:1px solid currentColor;opacity:.8}
+
+/* 1 · RITMO DE CONTRASTE, como na home: a faixa alternada deixa de ser um bege quase igual ao fundo e vira o
+   tom oposto (página clara, faixa escura; página escura, faixa creme). O verde cheio continua só na faixa final. */
+.faixa:not(.faixa-final):not(.page-top),.secao-alt{--bg:#12110e;--surface:#1b1915;--surface-alt:#181612;--superficie:#24211c;--line:#3a352d;--line-suave:rgba(58,53,45,.6);--green:#2de0ac;--green-text:#2de0ac;--green-fill:#0f3629;--text:#f2efe8;--muted:#b0aa9c;background:var(--bg)!important;color:var(--text);color-scheme:dark}
+@media (prefers-color-scheme:dark){
+  .faixa:not(.faixa-final):not(.page-top),.secao-alt{--bg:#fbf8f2;--surface:#f4efe6;--surface-alt:#f4efe6;--superficie:#fffdf9;--line:#e4ddd0;--line-suave:rgba(60,48,30,.09);--green:#18b98a;--green-text:#0a7656;--green-fill:#e6f7f1;--text:#1e2620;--muted:#636459;color-scheme:light}
+}
+.faixa:not(.faixa-final):not(.page-top) h2,.faixa:not(.faixa-final):not(.page-top) h3,.secao-alt h2,.secao-alt h3{color:var(--text)}
+
+/* 2 · A faixa de tom oposto e a faixa verde entram como um CARTÃO de cantos redondos que se abre até a borda
+   (o mesmo da home). Só recorte: nada mexe no layout. */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .faixa:not(.page-top),.secao-alt,.secao.final{animation:abre-cartao linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+    @keyframes abre-cartao{from{clip-path:inset(0 5% 0 5% round 4.8rem)}to{clip-path:inset(0 0 0 0 round 0)}}
+  }
+}
+
+/* 3 · Botões: no mouse, o texto rola para cima e a mesma frase sobe de baixo (o JS põe o texto num .rola). */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn .rola{display:inline-block;overflow:hidden;vertical-align:top}
+  .btn .rola>span{position:relative;display:block;padding:.15em 0;transition:translate .4s cubic-bezier(.22,1,.36,1)}
+  .btn .rola>span::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;left:0;top:100%;width:100%;padding:.15em 0;text-align:center}
+  .btn:hover .rola>span,.btn:focus-visible .rola>span{translate:0 -100%}
+}
+
+/* 4 · Revelação ao rolar: um depois do outro (--i é a posição entre os irmãos). */
+.js-reveal .revelar{opacity:0;translate:0 2.4rem;transition:opacity .6s ease-out,translate .7s cubic-bezier(.22,1,.36,1);transition-delay:calc(min(var(--i,0),6) * 70ms)}
+.js-reveal .revelar.visto{opacity:1;translate:0 0}
+
+/* 5 · Dúvidas que abrem deslizando (navegadores novos; nos outros abrem como antes). */
+@supports (interpolate-size:allow-keywords){
+  .faq,.duvidas{interpolate-size:allow-keywords}
+  @media (prefers-reduced-motion:no-preference){
+    .faq details::details-content,.duvidas details::details-content{block-size:0;overflow:hidden;transition:block-size .35s cubic-bezier(.22,1,.36,1),content-visibility .35s allow-discrete}
+    .faq details[open]::details-content,.duvidas details[open]::details-content{block-size:auto}
+  }
+}
+
+/* 6 · PLANOS: mensal ou anual. O seletor só existe com JS; sem ele a página mostra o mensal com a linha do anual. */
+.ciclo{display:flex;justify-content:center;margin:0 0 3.2rem}
+.ciclo-trilho{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:.4rem;border-radius:99rem;background:var(--surface);border:1px solid var(--line-suave)}
+.ciclo-trilho::before{content:"";position:absolute;top:.4rem;bottom:.4rem;left:.4rem;width:calc(50% - .4rem);border-radius:99rem;background:var(--superficie);box-shadow:0 .2rem .8rem rgba(0,0,0,.1),inset 0 0 0 1px var(--line-suave);transition:translate .35s cubic-bezier(.22,1,.36,1)}
+.ciclo-trilho[data-ciclo="anual"]::before{translate:100% 0}
+.ciclo button{position:relative;z-index:1;min-height:4.4rem;padding:0 2.4rem;border:0;background:none;font:inherit;font-size:1.45rem;font-weight:700;color:var(--muted);cursor:pointer;border-radius:99rem;white-space:nowrap;transition:color .2s}
+.ciclo button[aria-pressed="true"]{color:var(--text)}
+.ciclo button small{margin-left:.6rem;font-size:1.15rem;font-weight:700;color:var(--green-text)}
+.ciclo button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.plano-preco .valor{display:inline-block;font-variant-numeric:tabular-nums}
+.plano-preco .valor.trocou{animation:valor-troca .45s cubic-bezier(.22,1,.36,1)}
+@keyframes valor-troca{from{opacity:.2;translate:0 .4em}to{opacity:1;translate:0 0}}
+/* cartão de plano: luz que segue o mouse (só realce, por baixo do conteúdo) */
+@media (hover:hover){
+  .plano{position:relative;isolation:isolate}
+  .plano::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(36rem circle at var(--mx,50%) var(--my,0%),color-mix(in oklch,var(--green) 14%,transparent),transparent 60%)}
+  .plano:hover::after{opacity:1}
+  .plano{transition:translate .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+  .plano:hover{translate:0 -.4rem;box-shadow:0 2.4rem 4.8rem -2.4rem rgba(6,40,30,.35)}
+}
+
+/* 7 · AJUDA: busca nas dúvidas */
+.busca-duvidas{position:relative;max-width:72rem;margin:0 auto 2.4rem}
+.busca-duvidas input{width:100%;min-height:5.6rem;padding:0 2rem 0 5.2rem;border-radius:99rem;border:1px solid var(--line);background:var(--superficie);color:var(--text);font:inherit;font-size:1.6rem}
+.busca-duvidas input::placeholder{color:var(--muted)}
+.busca-duvidas input:focus{outline:2px solid var(--green);outline-offset:2px;border-color:transparent}
+.busca-duvidas svg{position:absolute;left:2rem;top:50%;translate:0 -50%;color:var(--muted);pointer-events:none}
+.busca-vazia{max-width:72rem;margin:0 auto 2rem;font-size:1.55rem;color:var(--muted);text-align:center}
+.busca-vazia a{color:var(--green-text);font-weight:600}
+.faq details mark{background:color-mix(in oklch,var(--green) 28%,transparent);color:inherit;border-radius:.3rem}
+
+/* 8 · GUIAS: barra de leitura no alto e índice ao lado que acompanha a rolagem */
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .barra-leitura{position:fixed;z-index:60;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--lv-g1,#2fcf9c),var(--lv-g2,#0f8f69));transform-origin:left;scale:0 1;animation:leitura linear both;animation-timeline:scroll(root)}
+    @keyframes leitura{to{scale:1 1}}
+  }
+}
+.doc h2{scroll-margin-top:9rem}
+.indice{display:none}
+@media (min-width:1300px){
+  .doc{position:relative}
+  .indice{display:block;position:absolute;top:6rem;bottom:6rem;right:calc(100% + 4.8rem);width:min(24rem,calc((100vw - 76rem)/2 - 7.2rem))}
+  .indice-dentro{position:sticky;top:11rem}
+  .indice p{margin:0 0 1.2rem;font-size:1.2rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .indice ol{list-style:none;margin:0;padding:0;display:grid;gap:.2rem;border-left:2px solid var(--line-suave)}
+  .indice a{display:block;margin-left:-2px;padding:.6rem 0 .6rem 1.4rem;border-left:2px solid transparent;font-size:1.4rem;line-height:1.35;color:var(--muted);text-decoration:none;transition:color .2s,border-color .2s}
+  .indice a:hover{color:var(--text)}
+  .indice a[aria-current]{color:var(--text);border-left-color:var(--green);font-weight:600}
+}
+
+/* 9 · ORDEM DE SERVIÇO no molde de telas da home (funcoes.css): ajustes para o topo desta página (6,4rem),
+   um vídeo só tocando um trecho por tela, e o botão da página (.btn) no lugar da pílula da home. */
+.os-hm{--nav-h:6.4rem}
+.hm-filme{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s ease-out}
+.hm-filme.tocando{opacity:1}
+.os-hm .hm-texto .btn{margin-top:2.8rem;pointer-events:auto}
+.os-hm .hm-texto .lv-garantia{margin-top:1.4rem;font-size:1.35rem;color:var(--muted);max-width:38ch}
+.os-hm .hm-texto h1{font-size:clamp(3.2rem,min(3.4vw,6.2svh),5rem);line-height:1.05;letter-spacing:-.03em;max-width:16ch}
+.os-hm .hm-texto h1 em,.os-hm .hm-texto h2 em{font-style:italic;color:var(--green-text)}
+.os-hm .hm-texto .lv-marco{margin:0 0 1.6rem}
+.os-hm .hm-notas a{color:var(--green-text)}
+@media (min-width:900px){.os-hm .hm-tela{padding-top:calc(var(--nav-h) + 2rem)}}
+@media (max-width:899px){
+  .os-hm .hm-tela{padding-top:8rem}
+  .os-hm .hm-texto h1{font-size:clamp(2.6rem,7.4vw,3.6rem);max-width:18ch}
+  .os-hm .hm-desc{display:block;font-size:1.4rem}
+  .os-hm .hm-tela[data-n="abertura"] .hm-desc{display:none}
+  .os-hm .hm-texto .btn,.os-hm .hm-texto .lv-garantia{display:none}
+  .btn.hm-barra{display:flex}
+}
+@media (prefers-reduced-motion:reduce){.hm-filme{display:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* o halo atrás do celular passa da largura da tela no celular: corta na borda da página (como na home) */
+.os-hm{overflow-x:clip}
+.btn.hm-barra{box-sizing:border-box}
+/* no celular o cartão abre de mais perto da borda, para o recorte não encostar no texto */
+@media (max-width:640px) and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .faixa:not(.page-top),.secao-alt,.secao.final{animation-name:abre-cartao-estreito}
+    @keyframes abre-cartao-estreito{from{clip-path:inset(0 2.5% 0 2.5% round 3.2rem)}to{clip-path:inset(0 0 0 0 round 0)}}
+  }
+}
