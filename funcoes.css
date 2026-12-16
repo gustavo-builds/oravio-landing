@@ -16,6 +16,10 @@ html{scroll-snap-type:y proximity}
 .hm-texto .lv-marco{margin:0 0 1.6rem;font-size:1.5rem;font-weight:600;color:var(--muted)}
 .hm-desc{margin-top:2rem;font-size:1.7rem;line-height:1.6;color:var(--muted);max-width:38ch}
 .hm-texto .lv-pilula{margin-top:2.8rem;pointer-events:auto}
+.hm-sub{margin-top:1.6rem;font-size:1.6rem;line-height:1.5;font-weight:600;color:var(--text);max-width:36ch}
+.hm-sub+.hm-desc{margin-top:1.2rem}
+.hm-curto{display:none}
+.hm-zap{display:block;width:fit-content;margin:1.8rem auto 0;font-size:1.5rem;font-weight:600;color:var(--lv-g1,#2fd39f);text-decoration:underline;text-underline-offset:.3em}
 .hm-texto .lv-garantia{margin-top:1.4rem;font-size:1.35rem;color:var(--muted);max-width:38ch}
 .hm-notas{grid-column:3;list-style:none;display:grid;gap:3.2rem;max-width:28ch;justify-self:end}
 .hm-notas li{display:grid;gap:.6rem;padding-left:1.6rem;border-left:2px solid var(--line-suave)}
@@ -69,6 +73,9 @@ html{scroll-snap-type:y proximity}
   .hm-texto .lv-marco{font-size:1.3rem;margin-bottom:.8rem}
   .hm-desc{margin-top:1rem;font-size:1.45rem;line-height:1.5}
   .hm-desc,.hm-texto .lv-pilula,.hm-texto .lv-garantia{display:none}
+  #tela-orcamento .lv-marco{display:none}
+  .hm-sub{margin-top:1rem;font-size:1.4rem;max-width:none}
+  .hm-longo{display:none}.hm-curto{display:inline}
   /* um botão só, preso embaixo, enquanto as telas passam (some no convite final, que tem o seu) */
   .hm-barra{display:flex;position:fixed;z-index:40;left:2rem;right:2rem;bottom:calc(1.6rem + env(safe-area-inset-bottom));min-height:5.2rem;
     box-shadow:0 1.2rem 3rem -1rem rgba(0,0,0,.35);opacity:0;translate:0 2rem;pointer-events:none;transition:opacity .3s,translate .3s}
