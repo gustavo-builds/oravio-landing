@@ -28,6 +28,9 @@
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="inicio.css">
 <link rel="stylesheet" href="lava-paginas.css?v=20261212f">
+<link rel="stylesheet" href="funcoes.css?v=20261216g">
+<link rel="stylesheet" href="vivo.css?v=20261216a">
+<script>document.documentElement.classList.add('js')</script>
 <!-- MEDIÇÃO DE VISITAS (Umami Cloud, sem cookies). -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="9f0b3a62-4182-475e-bf6d-a09412da9a50" data-domains="oravio.com.br,www.oravio.com.br"></script>
 </head>
@@ -51,78 +54,97 @@
        (dados fictícios),
        no mesmo aparelho 3D dos passos da home (grupo OS). Os planos repetem a planos.html
        e a vitrine do app (vitrine de planos): mudou lá, muda aqui no mesmo dia. -->
-  <section class="heroi">
-    <div class="wrap heroi-grade">
-      <div class="heroi-texto">
-        <h1>Do balcão até a entrega, sem o cliente ligar para perguntar</h1>
-        <p class="heroi-apoio">Registre como o aparelho entrou, avise quando ficar pronto e entregue com assinatura. O cliente acompanha tudo por um link.</p>
-        <div class="heroi-acao" id="heroi-acao">
-          <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-primario">Testar 7 dias com tudo liberado</a>
-          <p class="garantia">A ordem de serviço é dos planos pagos e do teste.</p>
+  <!-- 16/12/2026: o molde de telas da home levado à OS. O celular fica fixo e toca o vídeo da OS do app
+       (funcao-os-<tema>.mp4, dados fictícios da Frio Certo), um trecho por tela: a abertura mostra o vídeo
+       inteiro, e cada passo toca só o seu pedaço (data-de / data-ate, em segundos). Os passos e as legendas
+       são os textos que já estavam nesta página. Sem JS ou com "reduzir movimento", ficam os pôsteres. -->
+  <section class="hm os-hm" id="passos" aria-label="A ordem de serviço, passo a passo">
+    <div class="hm-palco" aria-hidden="true">
+      <div class="hm-fone">
+        <div class="hm-vidro">
+          <div class="hm-vista atual" data-n="abertura"><picture><source srcset="os-passo-1-claro.webp" media="(prefers-color-scheme: dark)"><img src="os-passo-1-escuro.webp" width="600" height="1300" alt=""></picture></div>
+          <div class="hm-vista" data-n="abrir"><picture><source srcset="os-passo-1-claro.webp" media="(prefers-color-scheme: dark)"><img src="os-passo-1-escuro.webp" width="600" height="1300" alt=""></picture></div>
+          <div class="hm-vista" data-n="entrada"><picture><source srcset="os-passo-2-claro.webp" media="(prefers-color-scheme: dark)"><img src="os-passo-2-escuro.webp" width="600" height="1300" alt=""></picture></div>
+          <div class="hm-vista" data-n="bancada"><picture><source srcset="os-passo-3-claro.webp" media="(prefers-color-scheme: dark)"><img src="os-passo-3-escuro.webp" width="600" height="1300" alt=""></picture></div>
+          <div class="hm-vista" data-n="entrega"><picture><source srcset="os-passo-4-claro.webp" media="(prefers-color-scheme: dark)"><img src="os-passo-4-escuro.webp" width="600" height="1300" alt=""></picture></div>
+          <video class="hm-filme" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+          <div class="hm-status"><b>9:30</b><i class="hm-ilha"></i><span class="hm-icones"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div>
         </div>
       </div>
-      <div class="heroi-tela">
-        <picture><source srcset="os-cliente-escuro.webp" media="(prefers-color-scheme: dark)"><img class="tela-os" src="os-cliente-claro.webp" width="600" height="1277" alt="A página que o cliente abre: Ribeiro Auto Center, ordem de serviço do orçamento da Carla Mendes, com a linha do tempo em Em serviço e os itens do serviço"></picture>
-      </div>
+    </div>
+    <div class="hm-telas">
+      <article class="hm-tela" data-n="abertura" data-de="0" data-ate="12.1">
+        <div class="wrap hm-grade">
+          <div class="hm-texto">
+            <p class="lv-marco">Ordem de serviço <span class="lv-pro">Pro</span></p>
+            <h1>Do balcão até a entrega, <em>sem o cliente ligar</em> para perguntar.</h1>
+            <p class="hm-desc">Registre como o aparelho entrou, avise quando ficar pronto e entregue com assinatura. O cliente acompanha tudo por um link.</p>
+            <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-primario">Testar por 7 dias</a>
+            <p class="lv-garantia">A ordem de serviço é dos planos pagos e do teste.</p>
+          </div>
+          <ul class="hm-notas">
+            <li><b>Para quem guarda o aparelho</b><span>Assistência técnica, oficina e qualquer serviço em que algo fica com você até ficar pronto.</span></li>
+            <li><b>Em quatro passos</b><span>Role para ver cada um no app, da entrada à entrega.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="hm-tela" data-n="abrir" data-de="0" data-ate="2.4">
+        <div class="wrap hm-grade">
+          <div class="hm-texto">
+            <p class="lv-marco"><span>01</span> · Abra o serviço</p>
+            <h2>Abra o <em>serviço</em>.</h2>
+            <p class="hm-desc">Do orçamento aceito, com um toque. Ou direto, quando o cliente já chega deixando o aparelho. A ordem ganha número próprio.</p>
+          </div>
+          <ul class="hm-notas">
+            <li><b>A bancada</b><span>Tudo o que está com você, por etapa. “Fechar o dia” lista o que ainda não foi entregue.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="hm-tela" data-n="entrada" data-de="2.5" data-ate="4.4">
+        <div class="wrap hm-grade">
+          <div class="hm-texto">
+            <p class="lv-marco"><span>02</span> · Registre a entrada</p>
+            <h2>Registre a <em>entrada</em>.</h2>
+            <p class="hm-desc">Checklist e fotos de como chegou. Acabou o “já veio assim”.</p>
+          </div>
+          <ul class="hm-notas">
+            <li><b>Fotos e checklist</b><span>O cliente vê como o serviço chegou e o que foi conferido.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="hm-tela" data-n="bancada" data-de="4.5" data-ate="8.2">
+        <div class="wrap hm-grade">
+          <div class="hm-texto">
+            <p class="lv-marco"><span>03</span> · Avance na bancada</p>
+            <h2>Avance na <em>bancada</em>.</h2>
+            <p class="hm-desc">Em serviço, pronto para retirar, entregue. Cada passo aparece no link do cliente.</p>
+          </div>
+          <ul class="hm-notas">
+            <li><b>A ordem por dentro</b><span>Avance a etapa, mande o link, imprima a etiqueta e guarde as fotos de entrada.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="hm-tela" data-n="entrega" data-de="8.3" data-ate="12.1">
+        <div class="wrap hm-grade">
+          <div class="hm-texto">
+            <p class="lv-marco"><span>04</span> · Entregue com assinatura</p>
+            <h2>Entregue com <em>assinatura</em>.</h2>
+            <p class="hm-desc">Quem retira assina na tela, e o link mostra até quando vai a garantia.</p>
+            <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-primario">Testar por 7 dias</a>
+          </div>
+          <ul class="hm-notas">
+            <li><b>O que o cliente vê</b><span>O número, a etapa em que o serviço está, o que foi feito, o valor e as regras da garantia.</span></li>
+          </ul>
+        </div>
+      </article>
     </div>
   </section>
-
-  <section class="secao secao-alt" id="passos">
-    <div class="wrap">
-      <div class="secao-cabeca">
-        <p class="lv-marco"><span>01</span> · Como funciona</p>
-        <h2>Da entrada à entrega, em quatro passos</h2>
-        <p>Para assistência técnica, oficina e qualquer serviço em que algo fica com você até ficar pronto.</p>
-      </div>
-      <ol class="passos passos-texto">
-        <li class="passo">
-          <span class="passo-num" aria-hidden="true">1</span>
-          <h3>Abra o serviço</h3>
-          <p>Do orçamento aceito, com um toque. Ou direto, quando o cliente já chega deixando o aparelho. A ordem ganha número próprio.</p>
-        </li>
-        <li class="passo">
-          <span class="passo-num" aria-hidden="true">2</span>
-          <h3>Registre a entrada</h3>
-          <p>Checklist e fotos de como chegou. Acabou o “já veio assim”.</p>
-        </li>
-        <li class="passo">
-          <span class="passo-num" aria-hidden="true">3</span>
-          <h3>Avance na bancada</h3>
-          <p>Em serviço, pronto para retirar, entregue. Cada passo aparece no link do cliente.</p>
-        </li>
-        <li class="passo">
-          <span class="passo-num" aria-hidden="true">4</span>
-          <h3>Entregue com assinatura</h3>
-          <p>Quem retira assina na tela, e o link mostra até quando vai a garantia.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="secao">
-    <div class="wrap">
-      <div class="secao-cabeca">
-        <p class="lv-marco"><span>02</span> · Na prática</p>
-        <h2>Como fica no seu celular</h2>
-        <p>A lista de serviços por etapa, e cada ordem por dentro, com os botões de quem está na bancada.</p>
-      </div>
-      <div class="duas-telas">
-        <figure>
-          <div class="passo-tela"><picture><source srcset="os-bancada-escuro.webp" media="(prefers-color-scheme: dark)"><img class="tela-os" src="os-bancada-claro.webp" width="600" height="1277" loading="lazy" alt="Aba Orçamentos na visão Serviços: a bancada com o serviço da Carla Mendes em andamento e os botões Fechar o dia e Etiquetas"></picture></div>
-          <figcaption><strong>A bancada.</strong> Tudo o que está com você, por etapa. “Fechar o dia” lista o que ainda não foi entregue.</figcaption>
-        </figure>
-        <figure>
-          <div class="passo-tela"><picture><source srcset="os-detalhe-escuro.webp" media="(prefers-color-scheme: dark)"><img class="tela-os" src="os-detalhe-claro.webp" width="600" height="1277" loading="lazy" alt="Ordem de serviço da Carla Mendes por dentro, em serviço, com os botões Marcar como pronto, Enviar OS, PDF da OS e Etiqueta, e o espaço das fotos de entrada"></picture></div>
-          <figcaption><strong>A ordem por dentro.</strong> Avance a etapa, mande o link, imprima a etiqueta e guarde as fotos de entrada.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+  <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-primario hm-barra">Testar por 7 dias</a>
 
   <section class="secao secao-alt">
     <div class="wrap">
       <div class="secao-cabeca">
-        <p class="lv-marco"><span>03</span> · O cliente</p>
+        <p class="lv-marco"><span>05</span> · O cliente</p>
         <h2>O que o cliente vê, e o que fica com você</h2>
         <p>O link mostra o número, a etapa em que o serviço está, o que foi feito, o valor e as regras da ordem. Fotos, assinatura e anotações ficam só no seu aparelho.</p>
       </div>
@@ -143,7 +165,7 @@
   <section class="secao" id="planos">
     <div class="wrap">
       <div class="secao-cabeca">
-        <p class="lv-marco"><span>04</span> · Planos</p>
+        <p class="lv-marco"><span>06</span> · Planos</p>
         <h2>Em quais planos tem</h2>
         <p>A ordem de serviço não está no plano Básico. Os 7 dias de teste vêm com tudo liberado.</p>
       </div>
@@ -173,7 +195,7 @@
 
   <section class="secao secao-alt" id="duvidas">
     <div class="wrap">
-      <div class="secao-cabeca"><p class="lv-marco"><span>05</span> · Dúvidas</p><h2>Dúvidas comuns</h2></div>
+      <div class="secao-cabeca"><p class="lv-marco"><span>07</span> · Dúvidas</p><h2>Dúvidas comuns</h2></div>
       <div class="duvidas">
         <details>
           <summary><span class="q-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="q-txt">Preciso fazer orçamento antes?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -204,7 +226,7 @@
       <h2>O cliente para de ligar. Você para de procurar o aparelho.</h2>
       <p>Crie a conta e abra a primeira ordem de serviço hoje.</p>
       <div class="final-acoes">
-        <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-primario">Testar 7 dias com tudo liberado</a>
+        <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-primario">Testar por 7 dias</a>
         <a class="zap" data-track="whatsapp" href="https://wa.me/558688197951?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Oravio.">Prefere perguntar antes? Chame no WhatsApp</a>
       </div>
     </div>
@@ -230,6 +252,7 @@
   </div>
 </footer>
 
+<script src="vivo.js?v=20261216a" defer></script>
 <script src="origem.js" defer></script>
 <script src="medicao.js" defer></script>
 <script src="rastreio.js" defer></script>
