@@ -97,3 +97,9 @@ h1 em,h2 em,h3 em,.lv-cabeca em,.lv-sobre em{font-style:normal;color:var(--green
     --bg:#f5f6f5;--surface:#fff;--superficie:#fff;--surface-alt:#eceeed;--text:#0b0d0c;--muted:#565e5a;
     --green:#18b98a;--green-text:#0a7656;--green-fill:#e3f5ee;--line:rgba(11,13,12,.16);--line-suave:rgba(11,13,12,.08);--on-green:#0b1d17;box-shadow:none}
 }
+/* destaque igual em todo título: reto, sem itálico (o itálico do layout antigo vinha de funcoes.css) */
+.hm-texto h1 em,.hm-texto h2 em,.hm-fim h2 em,.os-hm .hm-texto h1 em,.os-hm .hm-texto h2 em,.lv-heroi h1 em,.lv-convite h3 em{font-style:normal}
+/* na faixa verde final o branco ficava com contraste baixo; o destaque segue a cor do texto, como nas outras faixas */
+.hm-fim h2 em{color:inherit}
+/* botão verde plano em todas as páginas: o relevo do layout antigo ainda aparecia na página de ordem de serviço */
+.btn-primario,.btn-primario:hover,.btn-primario:active,.btn-primario:hover:active{box-shadow:none}
