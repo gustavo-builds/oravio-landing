@@ -66,7 +66,7 @@
 <link rel="stylesheet" href="inicio.css">
 <link rel="stylesheet" href="lava.css?v=20261216h">
 <link rel="stylesheet" href="funcoes.css?v=20261216d">
-<link rel="stylesheet" href="aparelhos.css?v=20261216a">
+<link rel="stylesheet" href="aparelhos.css?v=20261216b">
 <!-- Com JavaScript, a revelação ao rolar e os movimentos entram em cena; sem ele, tudo já aparece. -->
 <script>document.documentElement.classList.add('js')</script>
 <!-- MEDIÇÃO DE VISITAS (Umami Cloud, sem cookies). -->
@@ -193,24 +193,26 @@
        aparelhos são CSS (aparelhos.css) com telas reais do app (mock, dados fictícios). -->
   <section class="ap-onde" id="onde-usar" aria-labelledby="onde-usar-titulo">
     <div class="wrap">
-      <div class="lv-cabeca">
-        <p class="lv-marco"><span>06</span> · Onde usar</p>
-        <h2 id="onde-usar-titulo">Feito para o celular. <em>Abre no computador e no tablet.</em></h2>
-        <p>É a mesma conta nos três. Faça o orçamento pelo celular no balcão e, quando quiser, revise tudo na tela grande.</p>
+      <div class="ap-texto">
+        <div class="lv-cabeca">
+          <p class="lv-marco"><span>06</span> · Onde usar</p>
+          <h2 id="onde-usar-titulo">Fez no celular? <em>Já está no computador.</em></h2>
+          <p>É a mesma conta no celular, no computador e no tablet. Monte o orçamento no balcão e acompanhe tudo de onde estiver.</p>
+        </div>
+        <ul class="ap-usos">
+          <li><b>Celular</b> O orçamento por voz, no balcão ou na rua.</li>
+          <li><b>Tablet</b> Quem aceitou, o que falta receber e a OS.</li>
+          <li><b>Computador</b> O mês inteiro numa tela só.</li>
+        </ul>
       </div>
-      <figure class="familia" role="img" aria-label="O Oravio aberto no notebook, no tablet e no celular, com a mesma conta">
+      <figure class="familia" role="img" aria-label="O Oravio aberto no tablet, no notebook e no celular, com a mesma conta">
         <div class="aparelhos">
-          <div class="ap ap-notebook"><span class="ap-chao"></span><div class="nb-tampa"><div class="ap-corpo"></div><div class="ap-tela"><picture><source srcset="aparelho-notebook-escuro.webp" media="(prefers-color-scheme: dark)"><img src="aparelho-notebook-claro.webp" alt="" width="1300" height="812" loading="lazy" decoding="async"></picture></div></div><div class="nb-base"></div></div>
-          <div class="ap ap-tablet"><span class="ap-chao"></span><div class="ap-corpo"></div><div class="ap-tela"><picture><source srcset="aparelho-tablet-escuro.webp" media="(prefers-color-scheme: dark)"><img src="aparelho-tablet-claro.webp" alt="" width="560" height="747" loading="lazy" decoding="async"></picture></div></div>
-          <div class="ap ap-celular"><span class="ap-chao"></span><div class="ap-corpo"></div><div class="ap-tela"><div class="cel-barra"><b>9:30</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><picture><source srcset="aparelho-celular-escuro.webp" media="(prefers-color-scheme: dark)"><img src="aparelho-celular-claro.webp" alt="" width="480" height="1041" loading="lazy" decoding="async"></picture></div></div>
+          <div class="ap ap-tablet"><span class="ap-chao"></span><div class="ap-corpo"></div><div class="ap-tela"><picture><source srcset="aparelho-tablet-escuro.webp" media="(prefers-color-scheme: dark)"><img src="aparelho-tablet-claro.webp" alt="" width="700" height="933" loading="lazy" decoding="async"></picture></div></div>
+          <div class="ap ap-notebook"><span class="ap-chao"></span><div class="nb-tampa"><div class="ap-corpo"></div><div class="ap-tela"><picture><source srcset="aparelho-notebook-escuro.webp" media="(prefers-color-scheme: dark)"><img src="aparelho-notebook-claro.webp" alt="" width="1400" height="875" loading="lazy" decoding="async"></picture></div></div><div class="nb-base"></div></div>
+          <div class="ap ap-celular"><span class="ap-chao"></span><div class="ap-corpo"></div><div class="ap-tela"><div class="cel-barra"><b>9:30</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><picture><source srcset="aparelho-celular-escuro.webp" media="(prefers-color-scheme: dark)"><img src="aparelho-celular-claro.webp" alt="" width="560" height="1214" loading="lazy" decoding="async"></picture></div></div>
         </div>
         <figcaption>Mesma conta, vários dispositivos.</figcaption>
       </figure>
-      <ul class="ap-usos">
-        <li><b>Celular</b> Feito para ele: orçamento por voz no balcão ou na rua.</li>
-        <li><b>Computador</b> Lista, orçamento e a folha do cliente lado a lado.</li>
-        <li><b>Tablet</b> Os orçamentos à mão, numa tela maior.</li>
-      </ul>
     </div>
   </section>
 
