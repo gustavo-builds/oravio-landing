@@ -21,13 +21,6 @@
   }
 }
 
-/* 3 · Botões: no mouse, o texto rola para cima e a mesma frase sobe de baixo (o JS põe o texto num .rola). */
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .btn .rola{display:inline-block;overflow:hidden;vertical-align:top}
-  .btn .rola>span{position:relative;display:block;padding:.15em 0;transition:translate .4s cubic-bezier(.22,1,.36,1)}
-  .btn .rola>span::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;left:0;top:100%;width:100%;padding:.15em 0;text-align:center}
-  .btn:hover .rola>span,.btn:focus-visible .rola>span{translate:0 -100%}
-}
 
 /* 4 · Revelação ao rolar: um depois do outro (--i é a posição entre os irmãos). */
 .js-reveal .revelar{opacity:0;translate:0 2.4rem;transition:opacity .6s ease-out,translate .7s cubic-bezier(.22,1,.36,1);transition-delay:calc(min(var(--i,0),6) * 70ms)}

@@ -5,8 +5,7 @@
   function medir(n){if(window.umami&&typeof window.umami.track==='function')window.umami.track(n)}
   function sem(t){return t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 
-  // 1 · botões: o texto vai num .rola para a animação do mouse (a frase repetida fica no data-t, fora do leitor de tela)
-  d.querySelectorAll('.btn').forEach(function(b){if(b.children.length||!b.textContent.trim())return;var t=b.textContent.trim(),s=d.createElement('span'),i=d.createElement('span');s.className='rola';i.dataset.t=t;i.textContent=t;b.textContent='';s.appendChild(i);b.appendChild(s)});
+  // 1 · botões: as letras e o brilho agora vêm do mov.js (mesmo jeito em todas as páginas)
 
   // 2 · ORDEM DE SERVIÇO: celular fixo, um vídeo só; cada tela toca o seu trecho (data-de / data-ate) em laço.
   var hm=d.querySelector('.os-hm');
