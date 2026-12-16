@@ -98,8 +98,8 @@
         <div class="hm-vidro">
           <div class="hm-vista atual" data-n="orcamento"><picture><source srcset="funcao-orcamento-escuro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-orcamento-claro.webp" width="600" height="1300" alt=""></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
           <div class="hm-vista" data-n="link"><picture><source srcset="funcao-link-escuro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-link-claro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-          <div class="hm-vista" data-n="calc"><picture><source srcset="funcao-calc-escuro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-calc-claro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
           <div class="hm-vista" data-n="os"><picture><source srcset="funcao-os-escuro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-os-claro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
+          <div class="hm-vista" data-n="calc"><picture><source srcset="funcao-calc-escuro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-calc-claro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
           <div class="hm-vista" data-n="caderno"><picture><source srcset="funcao-caderno-escuro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-caderno-claro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
           <div class="hm-status"><b>9:30</b><i class="hm-ilha"></i><span class="hm-icones"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div>
         </div>
@@ -139,25 +139,10 @@
         </div>
       </article>
 
-      <article class="hm-tela" id="tela-calc" data-n="calc">
-        <div class="wrap hm-grade">
-          <div class="hm-texto">
-            <p class="lv-marco"><span>03</span> · Calculadora de preço</p>
-            <h2>Cobre o preço <em>certo</em>.</h2>
-            <p class="hm-desc">Diga quanto gasta, quanto tempo leva e quanto quer ganhar. O Oravio mostra o preço e até onde dá para dar desconto sem prejuízo.</p>
-            <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula">Testar por 7 dias</a>
-          </div>
-          <ul class="hm-notas">
-            <li data-em="0.8"><b>Seu custo e seu tempo</b><span>Material, peças e as horas que o serviço leva. O resto o Oravio calcula.</span></li>
-            <li data-em="11"><b>Desconto com limite</b><span>Você vê para onde vai cada real e o valor abaixo do qual o serviço dá prejuízo.</span></li>
-          </ul>
-        </div>
-      </article>
-
       <article class="hm-tela" id="tela-os" data-n="os">
         <div class="wrap hm-grade">
           <div class="hm-texto">
-            <p class="lv-marco"><span>04</span> · Ordem de serviço <span class="lv-pro">Pro</span></p>
+            <p class="lv-marco"><span>03</span> · Ordem de serviço <span class="lv-pro">Pro</span></p>
             <h2>Do aceite <em>à entrega</em>.</h2>
             <p class="hm-desc">Aprovado, o orçamento vira OS. Você marca cada etapa e o cliente acompanha pelo link, sem ligar para perguntar.</p>
             <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula">Testar por 7 dias</a>
@@ -165,6 +150,21 @@
           <ul class="hm-notas">
             <li data-em="2.8"><b>Etapa com um toque</b><span>Em serviço, pronto e entregue, direto da lista de serviços.</span></li>
             <li data-em="8.6"><b>Fotos e checklist</b><span>O cliente vê como o serviço chegou e o que foi conferido. <a href="ordem-de-servico.html">Conhecer a OS</a></span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="hm-tela" id="tela-calc" data-n="calc">
+        <div class="wrap hm-grade">
+          <div class="hm-texto">
+            <p class="lv-marco"><span>04</span> · Calculadora de preço</p>
+            <h2>Cobre o preço <em>certo</em>.</h2>
+            <p class="hm-desc">Diga quanto gasta, quanto tempo leva e quanto quer ganhar. O Oravio mostra o preço e até onde dá para dar desconto sem prejuízo.</p>
+            <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula">Testar por 7 dias</a>
+          </div>
+          <ul class="hm-notas">
+            <li data-em="0.8"><b>Seu custo e seu tempo</b><span>Material, peças e as horas que o serviço leva. O resto o Oravio calcula.</span></li>
+            <li data-em="11"><b>Desconto com limite</b><span>Você vê para onde vai cada real e o valor abaixo do qual o serviço dá prejuízo.</span></li>
           </ul>
         </div>
       </article>
