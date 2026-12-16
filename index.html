@@ -65,8 +65,8 @@
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="inicio.css">
 <link rel="stylesheet" href="lava.css?v=20261216h">
-<link rel="stylesheet" href="funcoes.css?v=20261216d">
-<link rel="stylesheet" href="aparelhos.css?v=20261216b">
+<link rel="stylesheet" href="funcoes.css?v=20261216g">
+<link rel="stylesheet" href="aparelhos.css?v=20261216c">
 <!-- Com JavaScript, a revelação ao rolar e os movimentos entram em cena; sem ele, tudo já aparece. -->
 <script>document.documentElement.classList.add('js')</script>
 <!-- MEDIÇÃO DE VISITAS (Umami Cloud, sem cookies). -->
@@ -97,11 +97,11 @@
     <div class="hm-palco" aria-hidden="true">
       <div class="hm-fone">
         <div class="hm-vidro">
-          <div class="hm-vista atual" data-n="orcamento"><picture><source srcset="funcao-orcamento-escuro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-orcamento-claro.webp" width="600" height="1300" alt=""></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-          <div class="hm-vista" data-n="link"><picture><source srcset="funcao-link-escuro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-link-claro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-          <div class="hm-vista" data-n="os"><picture><source srcset="funcao-os-escuro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-os-claro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-          <div class="hm-vista" data-n="calc"><picture><source srcset="funcao-calc-escuro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-calc-claro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-          <div class="hm-vista" data-n="caderno"><picture><source srcset="funcao-caderno-escuro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-caderno-claro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
+          <div class="hm-vista atual" data-n="orcamento"><picture><source srcset="funcao-orcamento-claro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-orcamento-escuro.webp" width="600" height="1300" alt=""></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
+          <div class="hm-vista" data-n="link"><picture><source srcset="funcao-link-claro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-link-escuro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
+          <div class="hm-vista" data-n="os"><picture><source srcset="funcao-os-claro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-os-escuro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
+          <div class="hm-vista" data-n="calc"><picture><source srcset="funcao-calc-claro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-calc-escuro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
+          <div class="hm-vista" data-n="caderno"><picture><source srcset="funcao-caderno-claro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-caderno-escuro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
           <div class="hm-status"><b>9:30</b><i class="hm-ilha"></i><span class="hm-icones"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div>
         </div>
       </div>
@@ -191,7 +191,7 @@
 
   <!-- ONDE USAR: feito para o celular, abre também no computador e no tablet, com a mesma conta. Os três
        aparelhos são CSS (aparelhos.css) com telas reais do app (mock, dados fictícios). -->
-  <section class="ap-onde" id="onde-usar" aria-labelledby="onde-usar-titulo">
+  <section class="ap-onde lv-inverso" id="onde-usar" aria-labelledby="onde-usar-titulo">
     <div class="wrap">
       <div class="ap-texto">
         <div class="lv-cabeca">
@@ -293,7 +293,7 @@
   // movimento" ficam os pôsteres, trocando com a rolagem, sem vídeo.
   var sec=document.getElementById('funcoes'),telas=[].slice.call(document.querySelectorAll('.hm-tela')),vistas={},atual=null,naTela=false;
   document.querySelectorAll('.hm-vista').forEach(function(v){vistas[v.dataset.n]=v});
-  function tema(){return escuro.matches?'escuro':'claro'}
+  function tema(){return escuro.matches?'claro':'escuro'}
   function tocar(){var v=atual&&vistas[atual],vid=v&&v.querySelector('video');if(!vid||menos.matches)return;
     if(naTela&&!document.hidden){if(vid.dataset.tema!==tema()){vid.dataset.tema=tema();vid.classList.remove('tocando');vid.src='funcao-'+atual+'-'+tema()+'.mp4'}var p=vid.play();if(p)p.catch(function(){})}else vid.pause()}
   // MEDIÇÃO: um evento no Umami na primeira vez que cada tela vira a da vez (tela-orcamento ... tela-caderno),
@@ -320,6 +320,8 @@
     if(escuro.addEventListener)escuro.addEventListener('change',tocar);
     ativar('orcamento');
   }
+  // botões: o texto vai num .rola para a animação do mouse (a frase repetida fica no data-t, fora do leitor de tela)
+  document.querySelectorAll('.lv-pilula').forEach(function(b){if(b.children.length||!b.textContent.trim())return;var t=b.textContent.trim();b.textContent='';var s=document.createElement('span'),d=document.createElement('span');s.className='rola';d.dataset.t=t;d.textContent=t;s.appendChild(d);b.appendChild(s)});
   // revelação suave ao rolar (sem JS ou com menos movimento, tudo já nasce visível)
   if(!('IntersectionObserver' in window)||menos.matches)return;
   var alvos=document.querySelectorAll('.lv-cabeca,.lv-faixa-grade,.hm-fim .wrap,.familia'),pecas=document.querySelectorAll('.lv-ramo');
