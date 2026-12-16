@@ -395,12 +395,7 @@ html:not(.js) .fim{display:block}
 /* Na impressão, o lápis, o bilhete e a seta são cenário, não conteúdo. */
 @media print{.lapis,.bilhete,.vira{display:none}}
 
-/* Revelação ao rolar (index.html): nasce visível; só some se o script ligou .js-reveal, e volta ao rolar. */
-@media (prefers-reduced-motion:no-preference){
-  .js-reveal .revelar{opacity:0;transform:translateY(14px);transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
-  .js-reveal .revelar.visto{opacity:1;transform:none}
-}
-@media print{.js-reveal .revelar{opacity:1;transform:none}}
+/* Revelação ao rolar: mudou para o mov.css (um padrão só no site, 16/12). */
 
 /* O que mais cabe no Oravio (11/12/2026): quatro recursos, cada um com recorte da tela real. */
 .recursos{list-style:none;display:grid;gap:2rem}

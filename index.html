@@ -63,11 +63,11 @@
 }
 </script>
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="inicio.css">
-<link rel="stylesheet" href="lava.css?v=20261216h">
-<link rel="stylesheet" href="funcoes.css?v=20261216m">
-<link rel="stylesheet" href="aparelhos.css?v=20261216c">
-<link rel="stylesheet" href="mov.css?v=20261216n">
+<link rel="stylesheet" href="inicio.css?v=20261216r">
+<link rel="stylesheet" href="lava.css?v=20261216r">
+<link rel="stylesheet" href="funcoes.css?v=20261216r">
+<link rel="stylesheet" href="aparelhos.css?v=20261216r">
+<link rel="stylesheet" href="mov.css?v=20261216r">
 <!-- Com JavaScript, a revelação ao rolar e os movimentos entram em cena; sem ele, tudo já aparece. -->
 <script>document.documentElement.classList.add('js')</script>
 <!-- MEDIÇÃO DE VISITAS (Umami Cloud, sem cookies). -->
@@ -321,18 +321,10 @@
     if(escuro.addEventListener)escuro.addEventListener('change',tocar);
     ativar('orcamento');
   }
-  // revelação suave ao rolar (sem JS ou com menos movimento, tudo já nasce visível)
-  if(!('IntersectionObserver' in window)||menos.matches)return;
-  var alvos=document.querySelectorAll('.lv-cabeca,.lv-faixa-grade,.hm-fim .wrap,.familia'),pecas=document.querySelectorAll('.lv-ramo');
-  document.documentElement.classList.add('js-reveal');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{threshold:.08});
-  // --i = posição entre os irmãos: é o que escalona o atraso (um depois do outro, em vez de tudo de uma vez)
-  function indice(a){var i=0,n=a;while((n=n.previousElementSibling))i++;a.style.setProperty('--i',i)}
-  alvos.forEach(function(a){a.classList.add('revelar');indice(a);io.observe(a)});
-  pecas.forEach(function(a){a.classList.add('entra');indice(a);io.observe(a)});
+  // a revelação ao rolar mora no mov.js (um padrão só no site, 16/12)
 })();
 </script>
-<script src="mov.js?v=20261216n" defer></script>
+<script src="mov.js?v=20261216r" defer></script>
 <script src="origem.js" defer></script>
 <script src="medicao.js" defer></script>
 <script src="rastreio.js" defer></script>

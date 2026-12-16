@@ -32,8 +32,7 @@
 .familia{margin:0;width:128%;container-type:inline-size}
 .familia figcaption{margin-top:.8rem;width:78%;text-align:center;color:var(--green-text);font-size:1.25rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .aparelhos{--u:calc(100cqw / 1000);position:relative;isolation:isolate;aspect-ratio:1000/700}
-.js-reveal .familia:not(.visto) .aparelhos{opacity:0;transform:translateY(2.4rem) scale(.97)}
-.js-reveal .familia .aparelhos{transition:opacity .8s cubic-bezier(.22,1,.36,1) .15s,transform 1s cubic-bezier(.22,1,.36,1) .15s}
+/* a entrada dos aparelhos é a .revelar-g do mov.css (750ms, 20px, escala .98 → 1) */
 .aparelhos::after{content:"";position:absolute;z-index:-1;inset:-8% -16% -6%;background:var(--ap-fundo);pointer-events:none}
 .ap{position:absolute;left:calc(var(--u) * var(--x));top:calc(var(--u) * var(--y));transform:scale(var(--k));transform-origin:0 0}
 /* A POSE (unidades do palco; k = escala do aparelho). O tablet fica atrás do notebook, à direita; o celular
@@ -98,4 +97,4 @@
 @media (min-width:600px) and (max-width:899px){
   .familia{width:112%;margin-left:-6%}
 }
-@media (prefers-reduced-motion:reduce){.js-reveal .familia:not(.visto) .aparelhos{opacity:1;transform:none}}
+/* (16/12) com "reduzir movimento" o mov.js nem liga a revelação: os aparelhos já nascem no lugar */

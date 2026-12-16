@@ -38,11 +38,37 @@
 
   if(menos.matches||!('IntersectionObserver' in window))return;
 
+  // GATILHO ÚNICO (16/12): 5% do elemento na tela, 30px antes da borda de baixo, dispara uma vez e para de observar.
+  var GATILHO={threshold:.05,rootMargin:'0px 0px -30px 0px'};
+
+  // 4b · revelação ao rolar, em todas as páginas: blocos sobem 18px em 600ms, aparelhos 20px em 750ms com escala
+  // .98 → 1; cascata de 70ms entre irmãos até 240ms. O will-change entra um quadro antes e sai quando termina,
+  // junto com as classes, para o elemento voltar ao normal (e o hover dele não brigar com a entrada).
+  var alvos=[].slice.call(d.querySelectorAll('.page-top .wrap>*,.band-head,.secao-cabeca,.plano,.planos-band .lv-marco,.feat,.faq details,.duvidas details,.faixa-final .wrap>*,.secao.final .wrap>*,.doc>h2,.dois-blocos>*,.planos-os>*,figure:not(.familia),.lv-cabeca,.lv-faixa-grade,.hm-fim .wrap'))
+    .filter(function(a){return !a.closest('.os-hm')});
+  var grandes=[].slice.call(d.querySelectorAll('.familia .aparelhos')),pecas=[].slice.call(d.querySelectorAll('.lv-ramo'));
+  function indice(a){var i=0,n=a;while((n=n.previousElementSibling))i++;a.style.setProperty('--i',i)}
+  function solta(a){a.style.willChange='';a.classList.remove('revelar','revelar-g','entra','visto');a.style.removeProperty('--i')}
+  var vr=new IntersectionObserver(function(es){es.forEach(function(e){var a=e.target;
+    if(!e.isIntersecting){if(e.boundingClientRect.bottom<0){vr.unobserve(a);solta(a)}return} // já passou (voltou por âncora): aparece sem animar
+    vr.unobserve(a);a.style.willChange='opacity, transform';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      var t,fim=function(ev){if(ev&&(ev.target!==a||(ev.type==='transitionend'&&ev.propertyName!=='opacity')))return;
+        clearTimeout(t);a.removeEventListener('transitionend',fim);a.removeEventListener('animationend',fim);solta(a)};
+      a.addEventListener('transitionend',fim);a.addEventListener('animationend',fim);t=setTimeout(fim,1400);
+      a.classList.add('visto')})})})},GATILHO);
+  if(alvos.length||grandes.length||pecas.length){
+    R.classList.add('js-reveal');
+    alvos.forEach(function(a){indice(a);a.classList.add('revelar');vr.observe(a)});
+    grandes.forEach(function(a){a.classList.add('revelar','revelar-g');vr.observe(a)});
+    pecas.forEach(function(a){indice(a);a.classList.add('entra');vr.observe(a)});
+  }
+
   // 5 · ícones de traço: desenham quando aparecem, e de novo quando o mouse passa no cartão
   var icos=[].slice.call(d.querySelectorAll('.lv-ramo-ico,.feat .ic svg,.doc h2 .h-ic svg,.faq summary .q-ic svg,.duvidas summary .q-ic svg'))
     .filter(function(s){return s.getAttribute('stroke')==='currentColor'&&!s.closest('.os-hm,.hm-fone')});
   function redesenha(s){s.classList.remove('mv-desenha');void s.getBoundingClientRect();s.classList.add('mv-desenha')}
-  var vi=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target;s.classList.remove('mv-esp');redesenha(s);vi.unobserve(s)}})},{threshold:.4});
+  var vi=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target;s.classList.remove('mv-esp');redesenha(s);vi.unobserve(s)}})},GATILHO);
   icos.forEach(function(s){
     s.classList.add('mv-ico','mv-esp');
     [].slice.call(s.querySelectorAll('path,line,polyline,polygon,circle,rect,ellipse')).forEach(function(p,j){p.setAttribute('pathLength','1');p.style.setProperty('--j',j)});
@@ -63,7 +89,9 @@
         var w=d.createElement('span'),q=d.createElement('span');w.className='mv-pw';q.className='mv-pi';q.style.setProperty('--k',i++);q.textContent=p;w.appendChild(q);f.appendChild(w)});
       n.parentNode.replaceChild(f,n)});
   }
-  var vt=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('mv-visto');vt.unobserve(e.target)}})},{threshold:.2});
+  var vt=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var h=e.target;vt.unobserve(h);
+    h.classList.add('mv-anima');requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('mv-visto');
+      setTimeout(function(){h.classList.remove('mv-anima')},900)})})})},GATILHO);
   tits.forEach(function(h){palavras(h);h.classList.add('mv-titulo');vt.observe(h)});
 
   // 7 · ímã nos botões principais: puxa até 6px na direção do cursor e volta com mola
