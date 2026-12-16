@@ -130,7 +130,8 @@ img{max-width:100%;height:auto}
 /* ---------- efeitos: só com movimento liberado ---------- */
 @media (prefers-reduced-motion:no-preference){
   /* aparelhos flutuando devagar, fora de compasso entre si */
-  .lv-abas{animation:lv-flutua 5s ease-in-out infinite alternate}
+  .lv-abas{animation:lv-flutua 5s ease-in-out infinite alternate,lv-aparece 1.1s cubic-bezier(.22,1,.36,1) .1s backwards}
+  @keyframes lv-aparece{from{opacity:0;scale:.94}}
   @keyframes lv-flutua{from{translate:0 0}to{translate:0 -1.8rem}}
   /* entrada do herói: texto em cascata, nome subindo */
   .lv-heroi-texto>*{animation:lv-entra .8s cubic-bezier(.22,1,.36,1) both}
@@ -286,3 +287,91 @@ html{overflow-x:clip}
 @media (max-width:640px){.lv-selo{margin-top:6.4rem}}
 /* convite: o "(Grátis)" em tom secundário */
 .lv-plano{color:var(--muted);white-space:nowrap}
+
+/* === 16/12, mais vida: movimento com propósito (pedido do dono: "frio, sem movimento") ===
+   Regras: só opacity/translate/scale (rodam na placa de vídeo), nada de luz seguindo o cursor (pedido de 12/12),
+   cor sempre de token e tudo apagado com "reduzir movimento". */
+@media (prefers-reduced-motion:no-preference){
+  :root{--lv-ease:cubic-bezier(.22,1,.36,1)}
+
+  /* 1 · entrada em sequência: cada cartão/item/ramo chega no seu tempo (--i vem do JS). Animação, não transição,
+     para o atraso não ficar preso e atrapalhar o hover depois. */
+  .js-reveal .entra:not(.visto){opacity:0}
+  .js-reveal .entra.visto{animation:lv-sobe .85s var(--lv-ease) calc(var(--i,0)*90ms) backwards}
+  @keyframes lv-sobe{from{opacity:0;translate:0 3.2rem}}
+
+  /* 2 · grifo que se desenha sob o destaque dos títulos (o <em> verde) */
+  .lv-heroi h1 em,.lv-cabeca h2 em{background:linear-gradient(color-mix(in oklch,var(--green) 30%,transparent),color-mix(in oklch,var(--green) 30%,transparent)) 0 88%/0 .32em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .lv-heroi h1 em{animation:lv-grifo 1s var(--lv-ease) .9s forwards}
+  .js-reveal .lv-cabeca.visto h2 em{animation:lv-grifo 1s var(--lv-ease) .35s forwards}
+  @keyframes lv-grifo{to{background-size:100% .32em}}
+
+  /* 3 · ícone dos três passos "estala" ao chegar */
+  .lv-cartao.visto .lv-ico{animation:lv-estala .8s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*80ms + .25s) backwards}
+  @keyframes lv-estala{from{opacity:0;scale:.55;rotate:-12deg}}
+
+  /* 4 · botão do herói respira (anel suave), para chamar o olho sem gritar */
+  #heroi-acao{position:relative}
+  #heroi-acao::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--green);opacity:0;pointer-events:none;animation:lv-anel 3.2s ease-out 2.2s infinite}
+  @keyframes lv-anel{0%{opacity:.55;scale:1}70%,100%{opacity:0;scale:1.18 1.5}}
+
+  /* 5 · "Na prática" passa sozinho: barra de progresso no item ativo (some assim que a pessoa toca) */
+  .lv-lista li{position:relative}
+  .lv-lista.auto li.ativo::after{content:"";position:absolute;left:2.8rem;right:2.8rem;bottom:.9rem;height:2px;border-radius:2px;background:var(--green);transform-origin:left;animation:lv-progresso var(--lv-passo,5s) linear forwards}
+  @keyframes lv-progresso{from{scale:0 1}to{scale:1 1}}
+
+  /* 6 · ramos: cartão sobe e o ícone acende no hover */
+  .lv-ramo{transition:translate .25s var(--lv-ease),border-color .2s,box-shadow .25s}
+  .lv-ramo-ico{transition:background-color .2s,color .2s,scale .3s cubic-bezier(.34,1.56,.64,1),rotate .3s cubic-bezier(.34,1.56,.64,1)}
+  @media (hover:hover){
+    .lv-ramo:hover{translate:0 -.5rem;border-color:var(--green);box-shadow:0 2rem 4rem -2.4rem rgba(19,36,32,.28)}
+    .lv-ramo:hover .lv-ramo-ico{background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2));color:var(--on-green);scale:1.08;rotate:-4deg}
+  }
+
+  /* 7 · ligados à rolagem (CSS puro, sem JS). Navegador sem suporte simplesmente ignora e fica estático. */
+  @supports (animation-timeline:scroll()){
+    /* herói: celular e texto sobem em velocidades diferentes, dá profundidade */
+    .lv-heroi-fone{animation:lv-prof-fone linear both;animation-timeline:scroll(root);animation-range:0 95svh}
+    .lv-heroi-texto{animation:lv-prof-texto linear both;animation-timeline:scroll(root);animation-range:0 95svh}
+    @keyframes lv-prof-fone{to{translate:0 -9rem}}
+    @keyframes lv-prof-texto{to{translate:0 -3.5rem}}
+    /* "Na prática": o painel desliza de leve enquanto cruza a tela */
+    .lv-painel{animation:lv-prof-painel linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+    @keyframes lv-prof-painel{from{translate:0 4rem;scale:.97}to{translate:0 0;scale:1}}
+    /* a cara do Oravio gira devagar conforme a faixa passa */
+    .lv-selo{animation:lv-gira linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes lv-gira{from{rotate:-14deg;scale:.9}to{rotate:14deg;scale:1.05}}
+  }
+}
+
+/* === 16/12, contraste oposto: "Na prática" tem o tom contrário do resto da página ===
+   Tema claro -> seção escura; tema escuro -> seção clara. Só redefine os tokens dentro da seção
+   (mesmos valores de inicio.css), então tudo que usa var(--text), var(--line)... se ajusta sozinho.
+   Os prints do app trocam por prefers-color-scheme, então no claro entra o print claro sobre fundo escuro (e vice-versa): destaca. */
+.lv-inverso{--bg:#12110e;--surface:#1b1915;--superficie:#24211c;--line:#3a352d;--line-suave:rgba(58,53,45,.6);--green:#2de0ac;--green-text:#2de0ac;--text:#f2efe8;--muted:#b0aa9c;background:var(--bg);color:var(--text);color-scheme:dark}
+@media (prefers-color-scheme:dark){.lv-inverso{--bg:#fbf8f2;--surface:#f4efe6;--superficie:#fffdf9;--line:#e4ddd0;--line-suave:rgba(60,48,30,.09);--green:#18b98a;--green-text:#0a7656;--text:#1e2620;--muted:#636459;color-scheme:light}}
+.lv-inverso .lv-painel img{filter:drop-shadow(0 2rem 3rem rgba(0,0,0,.5))}
+@media (prefers-color-scheme:dark){.lv-inverso .lv-painel img{filter:drop-shadow(0 2rem 3rem rgba(19,36,32,.16))}}
+
+/* === 16/12, seção 03 "Para quem é": mais cor e movimento === */
+/* ícone num bloquinho de verde suave (token --green-fill); no hover vira verde cheio */
+.lv-ramo-ico{box-sizing:border-box;width:5.2rem;height:5.2rem;padding:1.3rem;border-radius:1.2rem;background:var(--green-fill);color:var(--green-text)}
+/* ofícios como etiquetas, em vez de uma linha de texto solta */
+.lv-ramo small{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.lv-ramo small span{padding:.5rem 1.2rem;border:1px solid var(--line);border-radius:99rem;font-size:1.3rem;line-height:1.3;color:var(--muted)}
+/* faixa de palavras grandes cruzando a tela (enfeite: aria-hidden). Palavras em cinza suave e verde alternadas, ponto verde entre elas */
+.lv-palavras{margin:0 calc(50% - 50vw) 6.4rem;overflow:hidden;padding:.4rem 0}
+.lv-palavras-trilho{display:flex;width:max-content}
+.lv-palavras-trilho>div{display:flex;align-items:center;flex:none;gap:4rem;padding-right:4rem}
+.lv-palavras span{font-family:var(--font-titulo);font-weight:700;font-size:clamp(5.2rem,9vw,10.4rem);line-height:1.05;letter-spacing:-.03em;color:color-mix(in oklch,var(--muted) 30%,transparent);white-space:nowrap}
+.lv-palavras span:nth-of-type(even){color:var(--green-text);font-style:italic}
+.lv-palavras i{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--green)}
+@media (prefers-reduced-motion:no-preference){
+  .lv-palavras-trilho{animation:lv-corre 48s linear infinite}
+  @keyframes lv-corre{to{translate:-50% 0}}
+  /* etiquetas pipocam uma a uma depois do cartão */
+  .lv-ramo.visto small span{animation:lv-sobe .6s var(--lv-ease) backwards}
+  .lv-ramo.visto small span:nth-child(1){animation-delay:calc(var(--i,0)*90ms + .45s)}
+  .lv-ramo.visto small span:nth-child(2){animation-delay:calc(var(--i,0)*90ms + .55s)}
+  .lv-ramo.visto small span:nth-child(3){animation-delay:calc(var(--i,0)*90ms + .65s)}
+}
