@@ -170,7 +170,10 @@ img{max-width:100%;height:auto}
 .topo-fixo section[id]{scroll-margin-top:7.2rem}
 
 /* topo: celular maior (texto da tela legível) e passando pelas abas, em cruzamento */
-.lv-abas{display:grid}
+.lv-abas{display:grid;position:relative}
+/* a gravação do app por cima da tela do render: caixa e recorte medidos no lava-aba-inicio (1540x1936) */
+.lv-uso{position:absolute;left:18.636%;top:13.843%;width:61.364%;height:74.845%;object-fit:fill;clip-path:polygon(36.18% 2.04%,39.61% 0.61%,96.76% 6.92%,98.82% 8.97%,65.52% 97.69%,62.20% 98.99%,3.11% 89.08%,1.16% 86.90%);opacity:0;transition:opacity .5s ease-out;pointer-events:none;z-index:3}
+.lv-uso.tocando{opacity:1}
 /* troca de tela sem piscar o aparelho: a nova surge por cima (z 2) e a anterior fica inteira por baixo (z 1)
    até a nova cobrir; só depois some, já escondida. */
 .lv-aba-tela,.lv-meio-tela{grid-area:1/1;display:block;opacity:0;transition:opacity .55s ease-out}

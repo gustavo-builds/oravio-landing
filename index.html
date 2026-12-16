@@ -108,10 +108,9 @@
           <div><b>Beatriz aceitou</b><span>R$ 1.270,00</span></div>
         </div>
         <div class="lv-abas" id="abas">
-          <picture class="lv-aba-tela atual"><source srcset="lava-aba-inicio-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-aba-inicio-claro.webp" width="1540" height="1936" alt="Celular com o Oravio da Frio Certo Climatização, passando pelas abas do app. Na tela: Início, com o aviso de que Beatriz aceitou o orçamento de R$ 1.270,00"></picture>
-          <picture class="lv-aba-tela" aria-hidden="true"><source srcset="lava-aba-orcamentos-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-aba-orcamentos-claro.webp" width="1540" height="1936" alt="" loading="lazy"></picture>
-          <picture class="lv-aba-tela" aria-hidden="true"><source srcset="lava-aba-clientes-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-aba-clientes-claro.webp" width="1540" height="1936" alt="" loading="lazy"></picture>
-          <picture class="lv-aba-tela" aria-hidden="true"><source srcset="lava-aba-catalogo-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-aba-catalogo-claro.webp" width="1540" height="1936" alt="" loading="lazy"></picture>
+          <picture class="lv-aba-tela atual"><source srcset="lava-aba-inicio-escuro.webp" media="(prefers-color-scheme: dark)"><img src="lava-aba-inicio-claro.webp" width="1540" height="1936" alt="Celular com o Oravio da Frio Certo Climatização. O vídeo na tela é o app de verdade: o dono segura o microfone e fala o pedido, o app monta o orçamento de R$ 1.270,00 para Beatriz Lima, ele salva, envia o PDF e a Beatriz aceita"></picture>
+          <!-- gravação do app de verdade (mock, dados fictícios), já dentro da tela inclinada; entra por cima do render depois do load -->
+          <video class="lv-uso" id="uso" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
         </div>
       </div>
     </div>
@@ -285,12 +284,16 @@
   var forma=document.querySelector('.lv-forma'),contorno=forma&&forma.querySelector('path:last-of-type');
   function medirMenu(){if(!contorno||!contorno.isPointInFill)return;var f=forma.getBoundingClientRect();document.querySelectorAll('.lv-menu a').forEach(function(a){var b=a.getBoundingClientRect(),x=(b.left+b.width*.25-f.left)/f.width*800,y=(b.top+b.height/2-f.top)/f.height*820,p=new DOMPoint(x,y);a.classList.toggle('fora',!contorno.isPointInFill(p))})}
   medirMenu();addEventListener('resize',medirMenu);addEventListener('load',medirMenu);if(document.fonts)document.fonts.ready.then(medirMenu);rolou();addEventListener('scroll',rolou,{passive:true});
-  // o celular do topo passa pelas abas do app (Início, Orçamentos, Clientes, Catálogo); para fora da tela e com "reduzir movimento"
-  var telas=document.querySelectorAll('.lv-aba-tela'),ia=0,relogio=null;
-  function proxima(){var de=telas[ia];ia=(ia+1)%telas.length;trocar(de,telas[ia])}
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){var v=es[0].isIntersecting&&!document.hidden;clearInterval(relogio);relogio=v?setInterval(proxima,3200):null}).observe(document.getElementById('abas'));
-    document.addEventListener('visibilitychange',function(){if(document.hidden){clearInterval(relogio);relogio=null}else if(!relogio){relogio=setInterval(proxima,3200)}});
+  // o celular do topo toca a gravação do app de verdade (heroi-uso-<tema>.mp4): carrega depois do load, toca só
+  // na tela e com a aba visível, troca com o tema do aparelho; com "reduzir movimento" fica o render parado
+  var uso=document.getElementById('uso'),escuro=matchMedia('(prefers-color-scheme: dark)'),visto=false;
+  if(uso&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+    var fonte=function(){var t=escuro.matches?'escuro':'claro';if(uso.dataset.tema===t)return;uso.dataset.tema=t;uso.classList.remove('tocando');uso.src='heroi-uso-'+t+'.mp4';if(visto&&!document.hidden)uso.play().catch(function(){})};
+    var tocar=function(){if(visto&&!document.hidden){var p=uso.play();if(p)p.catch(function(){})}else uso.pause()};
+    uso.addEventListener('playing',function(){uso.classList.add('tocando')});
+    addEventListener('load',function(){fonte();new IntersectionObserver(function(es){visto=es[0].isIntersecting;tocar()}).observe(uso)});
+    document.addEventListener('visibilitychange',tocar);
+    if(escuro.addEventListener)escuro.addEventListener('change',fonte);
   }
   // "Na prática": em tela larga o celular fica fixo e a ROLAGEM troca a tela (o item que passa pelo meio da janela vira o ativo).
   // Em tela estreita ou com "reduzir movimento" a classe não entra e o toque continua trocando, como antes.
