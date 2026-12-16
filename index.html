@@ -64,7 +64,7 @@
 </script>
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="inicio.css">
-<link rel="stylesheet" href="lava.css?v=20261214a">
+<link rel="stylesheet" href="lava.css?v=20261216b">
 <!-- Com JavaScript, a revelação ao rolar e os movimentos entram em cena; sem ele, tudo já aparece. -->
 <script>document.documentElement.classList.add('js')</script>
 <!-- MEDIÇÃO DE VISITAS (Umami Cloud, sem cookies). -->
@@ -155,7 +155,7 @@
 
   <!-- 3 · NA PRÁTICA (seção 02, fundo base): celular reto, de frente, num painel de borda fina; tocar num
        dos três itens troca a tela. Sem círculo verde: o verde fica para os botões e o fechamento. -->
-  <section class="lv-fortes" id="fortes">
+  <section class="lv-fortes lv-inverso" id="fortes">
     <div class="wrap">
       <div class="lv-cabeca">
         <p class="lv-marco"><span>02</span> · Na prática</p>
@@ -257,9 +257,21 @@
     function mostrar(){var alvo=document.querySelector('.lv-meio-tela[data-tela="'+li.dataset.tela+'"]'),agora=document.querySelector('.lv-meio-tela.atual');if(!alvo||alvo===agora)return;
       itens.forEach(function(o){o.classList.toggle('ativo',o===li);if(o===li)o.setAttribute('aria-current','true');else o.removeAttribute('aria-current')});
       meio.forEach(function(m){m.setAttribute('aria-hidden',m===alvo?'false':'true')});trocar(agora,alvo)}
-    li.addEventListener('click',mostrar);li.addEventListener('focus',mostrar);
-    li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();mostrar()}});
+    li._mostrar=mostrar;
+    function tocou(){parar();mostrar()}
+    li.addEventListener('click',tocou);li.addEventListener('focus',tocou);
+    li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tocou()}});
   });
+  // "Na prática" passa sozinho a cada 5 s enquanto está na tela; no primeiro toque/foco da pessoa, para de vez
+  var lista=document.querySelector('.lv-lista'),giro=null,pos=0,manual=false,PASSO=5000;
+  function parar(){manual=true;clearInterval(giro);giro=null;lista.classList.remove('auto')}
+  function passar(){pos=(pos+1)%itens.length;itens[pos]._mostrar()}
+  function ligar(){if(manual||giro)return;lista.style.setProperty('--lv-passo',PASSO+'ms');lista.classList.remove('auto');void lista.offsetWidth;lista.classList.add('auto');giro=setInterval(passar,PASSO)}
+  function pausar(){clearInterval(giro);giro=null;lista.classList.remove('auto')}
+  if(lista&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    new IntersectionObserver(function(es){if(es[0].isIntersecting&&!document.hidden)ligar();else pausar()},{threshold:.3}).observe(lista);
+    document.addEventListener('visibilitychange',function(){if(document.hidden)pausar()});
+  }
   meio.forEach(function(m){var i=m.querySelector('img');if(i.loading==='lazy')i.loading='eager'});
   // topo preso no alto: transparente sobre o herói, com fundo assim que a página rola
   var topo=document.querySelector('.lv-topo');document.documentElement.classList.add('topo-fixo');
@@ -277,10 +289,13 @@
   }
   // revelação suave ao rolar (sem JS ou com menos movimento, tudo já nasce visível)
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var alvos=document.querySelectorAll('.lv-cartao,.lv-fortes-grade,.lv-cabeca,.lv-ramos-grade,.lv-faixa-grade');
+  var alvos=document.querySelectorAll('.lv-cartao,.lv-cabeca,.lv-faixa-grade'),pecas=document.querySelectorAll('.lv-lista li,.lv-ramo');
   document.documentElement.classList.add('js-reveal');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{threshold:.08});
-  alvos.forEach(function(a){a.classList.add('revelar');io.observe(a)});
+  // --i = posição entre os irmãos: é o que escalona o atraso (um depois do outro, em vez de tudo de uma vez)
+  function indice(a){var i=0,n=a;while((n=n.previousElementSibling))i++;a.style.setProperty('--i',i)}
+  alvos.forEach(function(a){a.classList.add('revelar');indice(a);io.observe(a)});
+  pecas.forEach(function(a){a.classList.add('entra');indice(a);io.observe(a)});
 })();
 </script>
 <script src="origem.js" defer></script>
