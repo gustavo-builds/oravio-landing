@@ -383,8 +383,8 @@ html{overflow-x:clip}
 .lv-palavras{margin:0 calc(50% - 50vw) 6.4rem;overflow:hidden;padding:.4rem 0}
 .lv-palavras-trilho{display:flex;width:max-content}
 .lv-palavras-trilho>div{display:flex;align-items:center;flex:none;gap:4rem;padding-right:4rem}
-.lv-palavras span{font-family:var(--font-titulo);font-weight:700;font-size:clamp(5.2rem,9vw,10.4rem);line-height:1.05;letter-spacing:-.03em;color:color-mix(in oklch,var(--muted) 30%,transparent);white-space:nowrap}
-.lv-palavras span:nth-of-type(even){color:var(--green-text);font-style:italic}
+.lv-palavras span{font-family:var(--font-titulo);font-weight:700;font-size:clamp(5.2rem,9vw,10.4rem);line-height:1.05;letter-spacing:-.03em;color:var(--text);white-space:nowrap}
+/* todas as palavras na mesma cor do texto do tema; o verde fica só nas bolinhas (a alternância por posição deixava dois cinzas seguidos na emenda do loop) */
 .lv-palavras i{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--green)}
 @media (prefers-reduced-motion:no-preference){
   .lv-palavras-trilho{animation:lv-corre 48s linear infinite}
@@ -400,3 +400,53 @@ html{overflow-x:clip}
    grosso das pontas (avião do passo 3, chave, elo) ultrapassava a caixa e saía reto. Medido comparando o ícone com
    overflow:hidden e visible, pixel a pixel. */
 svg.lv-ico,.lv-quadro svg,.lv-ramo-ico,.lv-aviso-flutua i svg,.lv-pilula-p svg{overflow:visible}
+
+/* ============================================================
+   ESCALA E PRESENÇA (16/12): a página parecia vazia porque os elementos eram pequenos para o espaço.
+   ============================================================ */
+
+/* 1 · celular solto, sem o quadrado branco: o aparelho (~360px de largura visível) apoia direto no fundo,
+   com sombra funda e um brilho radial suave atrás. A imagem traz margem transparente (~11% por lado), por isso
+   a largura da imagem é maior que a do aparelho. */
+.lv-fortes .lv-painel{position:relative;isolation:isolate;padding:0;border:0;border-radius:0;background:none}
+.lv-fortes .lv-painel::before{content:"";position:absolute;z-index:-1;inset:-8% -14%;background:radial-gradient(closest-side,color-mix(in srgb,var(--green) 26%,transparent),transparent 72%);pointer-events:none}
+.lv-fortes .lv-meio-telas{width:min(46rem,100%);margin:0}
+.lv-fortes .lv-painel img{filter:drop-shadow(0 1rem 1.6rem rgba(19,36,32,.22)) drop-shadow(0 4.4rem 6rem rgba(19,36,32,.42))}
+@media (prefers-color-scheme:dark){.lv-fortes .lv-painel img{filter:drop-shadow(0 1rem 1.6rem rgba(0,0,0,.5)) drop-shadow(0 4.4rem 6rem rgba(0,0,0,.7))}}
+@media (min-width:900px){
+  /* a largura acompanha a altura da janela para o aparelho inteiro caber fixo: 46rem quando a janela tem >= ~900px */
+  .lv-fortes.lv-rola .lv-painel{top:3rem;padding:0}
+  .lv-fortes.lv-rola .lv-meio-telas{width:min(46rem,calc((100vh - 5rem) * .54));margin:0}
+  /* com a rolagem guiando, o item ativo não precisa de caixa (virava um retângulo enorme e vazio): ele se destaca por
+     opacidade total e ícone verde, e os outros ficam esmaecidos */
+  .lv-fortes.lv-rola .lv-lista li,.lv-fortes.lv-rola .lv-lista li.ativo{border:0;border-radius:0;background:none;padding:2.6rem 3rem}
+}
+
+/* 3 · "Na prática": colunas juntas (sem o buraco no meio) e texto maior à direita */
+@media (min-width:900px){
+  .lv-fortes .lv-fortes-grade{grid-template-columns:minmax(0,46rem) minmax(0,58rem);justify-content:center;gap:4rem}
+}
+.lv-lista h3{font-size:clamp(2.4rem,2.2vw,2.8rem);line-height:1.2}
+.lv-lista p{margin-top:1rem;font-size:1.9rem;line-height:1.55;max-width:44ch}
+.lv-lista li{grid-template-columns:3.6rem 1fr;gap:2.2rem;padding:2.6rem 3rem}
+.lv-quadro{width:3.6rem;height:3.6rem}
+
+/* 2 · cartões à esquerda, títulos maiores (22-26px) e menos espaço morto */
+.lv-cartao{align-items:flex-start;text-align:left;padding:3.2rem 3rem 3rem}
+.lv-par{justify-content:flex-start}
+.lv-cartao .lv-ico{width:8rem;height:8rem;padding:1.9rem}
+.lv-num{left:auto;right:2rem;top:2.2rem}
+.lv-cartao h3{margin-top:2.4rem;font-size:clamp(2.2rem,2vw,2.6rem);line-height:1.2}
+.lv-cartao p{margin-top:1rem;font-size:1.7rem;line-height:1.55;max-width:32ch}
+.lv-pilula-p{margin-top:1.8rem;padding:0}
+.lv-trio{gap:2.4rem}
+.lv-ramo{padding:2.8rem 3rem}
+.lv-ramo h3{margin-top:1.8rem;font-size:clamp(2.2rem,2vw,2.6rem);line-height:1.2}
+.lv-ramo p{margin-top:.8rem;font-size:1.7rem}
+.lv-ramo small{margin-top:1.2rem}
+.lv-ramos-grade{gap:2rem}
+
+/* 4 · grid técnico de fundo, bem sutil (~6%), mais forte no centro e some nas bordas; fica atrás de tudo */
+:root{--grade-fundo:rgba(19,36,32,.06)}
+@media (prefers-color-scheme:dark){:root{--grade-fundo:rgba(150,180,170,.07)}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--grade-fundo) 1px,transparent 1px),linear-gradient(90deg,var(--grade-fundo) 1px,transparent 1px);background-size:9.6rem 9.6rem;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 35%,transparent 100%)}
