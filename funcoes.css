@@ -58,7 +58,10 @@ html{scroll-snap-type:y proximity}
 /* TELA ESTREITA: texto em cima, celular embaixo, ainda fixo; as notas laterais saem */
 @media (max-width:899px){
   .hm{--fone-w:min(78vw,calc((100svh - 31rem)*.46))}
-  .hm-palco{place-items:end center;padding-bottom:8.8rem}
+  .hm-palco{place-items:end center;padding-bottom:8.8rem;z-index:3}
+  /* o texto da próxima tela sobe por trás do aparelho e só aparece quando a tela vira a da vez */
+  .js .hm-tela .hm-texto{transition:opacity .35s ease-out}
+  .js .hm-tela:not([aria-current]) .hm-texto{opacity:0}
   .hm-tela{align-items:start;padding:8.8rem 0 0}
   .hm-grade{grid-template-columns:1fr}
   .hm-notas{display:none}
