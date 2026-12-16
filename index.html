@@ -66,6 +66,7 @@
 <link rel="stylesheet" href="inicio.css">
 <link rel="stylesheet" href="lava.css?v=20261216h">
 <link rel="stylesheet" href="funcoes.css?v=20261216d">
+<link rel="stylesheet" href="aparelhos.css?v=20261216a">
 <!-- Com JavaScript, a revelação ao rolar e os movimentos entram em cena; sem ele, tudo já aparece. -->
 <script>document.documentElement.classList.add('js')</script>
 <!-- MEDIÇÃO DE VISITAS (Umami Cloud, sem cookies). -->
@@ -188,6 +189,31 @@
 
   <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula hm-barra">Testar por 7 dias</a>
 
+  <!-- ONDE USAR: feito para o celular, abre também no computador e no tablet, com a mesma conta. Os três
+       aparelhos são CSS (aparelhos.css) com telas reais do app (mock, dados fictícios). -->
+  <section class="ap-onde" id="onde-usar" aria-labelledby="onde-usar-titulo">
+    <div class="wrap">
+      <div class="lv-cabeca">
+        <p class="lv-marco"><span>06</span> · Onde usar</p>
+        <h2 id="onde-usar-titulo">Feito para o celular. <em>Abre no computador e no tablet.</em></h2>
+        <p>É a mesma conta nos três. Faça o orçamento pelo celular no balcão e, quando quiser, revise tudo na tela grande.</p>
+      </div>
+      <figure class="familia" role="img" aria-label="O Oravio aberto no notebook, no tablet e no celular, com a mesma conta">
+        <div class="aparelhos">
+          <div class="ap ap-notebook"><span class="ap-chao"></span><div class="nb-tampa"><div class="ap-corpo"></div><div class="ap-tela"><picture><source srcset="aparelho-notebook-escuro.webp" media="(prefers-color-scheme: dark)"><img src="aparelho-notebook-claro.webp" alt="" width="1300" height="812" loading="lazy" decoding="async"></picture></div></div><div class="nb-base"></div></div>
+          <div class="ap ap-tablet"><span class="ap-chao"></span><div class="ap-corpo"></div><div class="ap-tela"><picture><source srcset="aparelho-tablet-escuro.webp" media="(prefers-color-scheme: dark)"><img src="aparelho-tablet-claro.webp" alt="" width="560" height="747" loading="lazy" decoding="async"></picture></div></div>
+          <div class="ap ap-celular"><span class="ap-chao"></span><div class="ap-corpo"></div><div class="ap-tela"><div class="cel-barra"><b>9:30</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><picture><source srcset="aparelho-celular-escuro.webp" media="(prefers-color-scheme: dark)"><img src="aparelho-celular-claro.webp" alt="" width="480" height="1041" loading="lazy" decoding="async"></picture></div></div>
+        </div>
+        <figcaption>Mesma conta, vários dispositivos.</figcaption>
+      </figure>
+      <ul class="ap-usos">
+        <li><b>Celular</b> Feito para ele: orçamento por voz no balcão ou na rua.</li>
+        <li><b>Computador</b> Lista, orçamento e a folha do cliente lado a lado.</li>
+        <li><b>Tablet</b> Os orçamentos à mão, numa tela maior.</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- 2 · FECHAMENTO: a tela escura com o convite grande, o fim da sequência de telas. -->
   <section class="hm-fim" id="comecar">
     <div class="wrap">
@@ -204,7 +230,7 @@
   <section class="lv-ramos lv-sup" id="ramos">
     <div class="wrap">
       <div class="lv-cabeca">
-        <p class="lv-marco"><span>06</span> · Para quem é</p>
+        <p class="lv-marco"><span>07</span> · Para quem é</p>
         <h2>Feito para quem<br><em>vive do próprio serviço</em></h2>
         <p>Oficina, salão, elétrica, assistência, ar-condicionado. Cada ramo cobra de um jeito, e o Oravio segue o seu.</p>
       </div>
@@ -294,7 +320,7 @@
   }
   // revelação suave ao rolar (sem JS ou com menos movimento, tudo já nasce visível)
   if(!('IntersectionObserver' in window)||menos.matches)return;
-  var alvos=document.querySelectorAll('.lv-cabeca,.lv-faixa-grade,.hm-fim .wrap'),pecas=document.querySelectorAll('.lv-ramo');
+  var alvos=document.querySelectorAll('.lv-cabeca,.lv-faixa-grade,.hm-fim .wrap,.familia'),pecas=document.querySelectorAll('.lv-ramo');
   document.documentElement.classList.add('js-reveal');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{threshold:.08});
   // --i = posição entre os irmãos: é o que escalona o atraso (um depois do outro, em vez de tudo de uma vez)
