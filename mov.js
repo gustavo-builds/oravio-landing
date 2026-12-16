@@ -64,6 +64,12 @@
     pecas.forEach(function(a){indice(a);a.classList.add('entra');vr.observe(a)});
   }
 
+  // 4c · as telas dos aparelhos ligam quando metade do palco aparece (um momento, não uma revelação: por isso 50%)
+  var palcos=[].slice.call(d.querySelectorAll('.aparelhos'));
+  if(palcos.length){var vl=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;vl.unobserve(e.target);
+    var p=e.target;setTimeout(function(){p.classList.add('ligada')},350)})},{threshold:.5});
+    palcos.forEach(function(p){vl.observe(p)})}
+
   // 5 · ícones de traço: desenham quando aparecem, e de novo quando o mouse passa no cartão
   var icos=[].slice.call(d.querySelectorAll('.lv-ramo-ico,.feat .ic svg,.doc h2 .h-ic svg,.faq summary .q-ic svg,.duvidas summary .q-ic svg'))
     .filter(function(s){return s.getAttribute('stroke')==='currentColor'&&!s.closest('.os-hm,.hm-fone')});

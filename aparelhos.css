@@ -98,3 +98,17 @@
   .familia{width:112%;margin-left:-6%}
 }
 /* (16/12) com "reduzir movimento" o mov.js nem liga a revelação: os aparelhos já nascem no lugar */
+
+/* (16/12) AS TELAS LIGAM: os aparelhos chegam apagados e acendem um depois do outro (notebook, tablet,
+   celular) quando metade do palco está na tela. Só opacity e transform; o mov.js põe .ligada uma vez só.
+   Sem JS ou com "reduzir movimento" as telas já nascem acesas. */
+@media (prefers-reduced-motion:no-preference){
+  .js-reveal .aparelhos .ap-tela>*{opacity:0;scale:1.04;transition:opacity .6s cubic-bezier(.22,1,.36,1),scale .75s cubic-bezier(.22,1,.36,1)}
+  .js-reveal .aparelhos.ligada .ap-tela>*{opacity:1;scale:1}
+  .ap-tela::before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;opacity:0;background:radial-gradient(120% 80% at 50% 40%,rgba(255,255,255,.55),rgba(255,255,255,.12) 60%,transparent)}
+  .aparelhos.ligada .ap-tela::before{animation:ap-acende .6s cubic-bezier(.22,1,.36,1) both}
+  @keyframes ap-acende{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+  .ap-notebook .ap-tela>*,.ap-notebook .ap-tela::before{transition-delay:0ms;animation-delay:0ms}
+  .ap-tablet .ap-tela>*,.ap-tablet .ap-tela::before{transition-delay:120ms;animation-delay:120ms}
+  .ap-celular .ap-tela>*,.ap-celular .ap-tela::before{transition-delay:240ms;animation-delay:240ms}
+}
