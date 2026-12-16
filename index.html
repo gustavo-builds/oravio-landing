@@ -65,7 +65,7 @@
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="inicio.css">
 <link rel="stylesheet" href="lava.css?v=20261216h">
-<link rel="stylesheet" href="funcoes.css?v=20261216a">
+<link rel="stylesheet" href="funcoes.css?v=20261216b">
 <!-- Com JavaScript, a revelação ao rolar e os movimentos entram em cena; sem ele, tudo já aparece. -->
 <script>document.documentElement.classList.add('js')</script>
 <!-- MEDIÇÃO DE VISITAS (Umami Cloud, sem cookies). -->
@@ -117,8 +117,8 @@
             <p class="lv-garantia">Crie a conta grátis e ative o teste do Pro quando quiser, sem cartão. Depois, assine ou siga no Básico.</p>
           </div>
           <ul class="hm-notas">
-            <li><b>Voz, texto ou foto</b><span>Conte do jeito que o cliente pediu, sem formulário.</span></li>
-            <li><b>Preço da sua tabela</b><span>Cada item sai do seu catálogo. Nada é inventado.</span></li>
+            <li data-em="3.8"><b>Voz, texto ou foto</b><span>Conte do jeito que o cliente pediu, sem formulário.</span></li>
+            <li data-em="8"><b>Preço da sua tabela</b><span>Cada item sai do seu catálogo. Nada é inventado.</span></li>
           </ul>
         </div>
       </article>
@@ -132,8 +132,8 @@
             <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula">Testar por 7 dias</a>
           </div>
           <ul class="hm-notas">
-            <li><b>Com a sua marca</b><span>Nome, contato, total e validade logo no topo.</span></li>
-            <li><b>Aviso quando ele abre</b><span>O app mostra quem viu e quem aceitou. <a data-track="aceite-exemplo" href="exemplo-aceite.html">Ver um exemplo</a></span></li>
+            <li data-em="0.2"><b>Com a sua marca</b><span>Nome, contato, total e validade logo no topo.</span></li>
+            <li data-em="7"><b>Aviso quando ele abre</b><span>O app mostra quem viu e quem aceitou. <a data-track="aceite-exemplo" href="exemplo-aceite.html">Ver um exemplo</a></span></li>
           </ul>
         </div>
       </article>
@@ -147,8 +147,8 @@
             <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula">Testar por 7 dias</a>
           </div>
           <ul class="hm-notas">
-            <li><b>Para onde vai o dinheiro</b><span>Material, seu tempo, imposto, taxas e lucro, cada um no seu lugar.</span></li>
-            <li><b>Desconto com limite</b><span>Você vê o valor abaixo do qual o serviço dá prejuízo.</span></li>
+            <li data-em="0.8"><b>Seu custo e seu tempo</b><span>Material, peças e as horas que o serviço leva. O resto o Oravio calcula.</span></li>
+            <li data-em="11"><b>Desconto com limite</b><span>Você vê para onde vai cada real e o valor abaixo do qual o serviço dá prejuízo.</span></li>
           </ul>
         </div>
       </article>
@@ -162,8 +162,8 @@
             <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula">Testar por 7 dias</a>
           </div>
           <ul class="hm-notas">
-            <li><b>Fotos e checklist</b><span>Registre como o serviço chegou e o que foi conferido.</span></li>
-            <li><b>Assinatura na entrega</b><span>O cliente assina com o dedo na hora de retirar. <a href="ordem-de-servico.html">Conhecer a OS</a></span></li>
+            <li data-em="2.8"><b>Etapa com um toque</b><span>Em serviço, pronto e entregue, direto da lista de serviços.</span></li>
+            <li data-em="8.6"><b>Fotos e checklist</b><span>O cliente vê como o serviço chegou e o que foi conferido. <a href="ordem-de-servico.html">Conhecer a OS</a></span></li>
           </ul>
         </div>
       </article>
@@ -177,13 +177,15 @@
             <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula">Testar por 7 dias</a>
           </div>
           <ul class="hm-notas">
-            <li><b>Saldo numa olhada</b><span>A lista de clientes já mostra quem está devendo.</span></li>
-            <li><b>Recibo na mão</b><span>Cada recebimento ganha um número de recibo para mandar ao cliente.</span></li>
+            <li data-em="0.2"><b>Saldo numa olhada</b><span>A lista de clientes já mostra quem está devendo.</span></li>
+            <li data-em="11.6"><b>Recibo na mão</b><span>Cada recebimento ganha um número de recibo para mandar ao cliente.</span></li>
           </ul>
         </div>
       </article>
     </div>
   </section>
+
+  <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula hm-barra">Testar por 7 dias</a>
 
   <!-- 2 · FECHAMENTO: a tela escura com o convite grande, o fim da sequência de telas. -->
   <section class="hm-fim" id="comecar">
@@ -264,16 +266,22 @@
   function tema(){return escuro.matches?'escuro':'claro'}
   function tocar(){var v=atual&&vistas[atual],vid=v&&v.querySelector('video');if(!vid||menos.matches)return;
     if(naTela&&!document.hidden){if(vid.dataset.tema!==tema()){vid.dataset.tema=tema();vid.classList.remove('tocando');vid.src='funcao-'+atual+'-'+tema()+'.mp4'}var p=vid.play();if(p)p.catch(function(){})}else vid.pause()}
-  function ativar(n){if(n===atual)return;var antes=atual&&vistas[atual];atual=n;
+  function ativar(n){if(n===atual)return;var antes=atual&&vistas[atual];atual=n;acender(n,-1);
     Object.keys(vistas).forEach(function(k){vistas[k].classList.toggle('atual',k===n)});
     telas.forEach(function(t){if(t.dataset.n===n)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});
     if(antes){var va=antes.querySelector('video');setTimeout(function(){if(atual!==antes.dataset.n){va.pause();try{va.currentTime=0}catch(e){}}},500)}
     tocar()}
-  Object.keys(vistas).forEach(function(k){var vid=vistas[k].querySelector('video');vid.loop=true;vid.addEventListener('playing',function(){vid.classList.add('tocando')})});
+  // NOTAS: cada nota tem data-em (segundo do vídeo em que aquilo acontece). Acende a última que já passou.
+  var notas={};telas.forEach(function(t){notas[t.dataset.n]=[].slice.call(t.querySelectorAll('.hm-notas li[data-em]'));if(!menos.matches)t.querySelector('.hm-notas').classList.add('sinc')});
+  function acender(n,t){var l=notas[n]||[],k=-1;l.forEach(function(li,i){if(+li.dataset.em<=t)k=i});l.forEach(function(li,i){li.classList.toggle('acesa',i===k)})}
+  Object.keys(vistas).forEach(function(k){var vid=vistas[k].querySelector('video');vid.loop=true;vid.addEventListener('playing',function(){vid.classList.add('tocando')});
+    vid.addEventListener('timeupdate',function(){if(atual===k)acender(k,vid.currentTime)})});
   if(sec&&'IntersectionObserver' in window){
     var meio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ativar(e.target.dataset.n)})},{rootMargin:'-49% 0px -49% 0px'});
     telas.forEach(function(t){meio.observe(t)});
     new IntersectionObserver(function(es){naTela=es[0].isIntersecting;tocar()}).observe(sec);
+    // o botão preso embaixo só aparece com a linha do meio da janela dentro das telas
+    new IntersectionObserver(function(es){document.documentElement.classList.toggle('em-funcoes',es[0].isIntersecting)},{rootMargin:'-50% 0px -50% 0px'}).observe(sec);
     document.addEventListener('visibilitychange',tocar);
     if(escuro.addEventListener)escuro.addEventListener('change',tocar);
     ativar('orcamento');
