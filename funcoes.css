@@ -9,6 +9,10 @@ html{scroll-snap-type:y proximity}
    cerca de 2,24 vezes a largura. Em notebook de tela baixa (650px úteis) é a altura que manda, não a largura. */
 .hm{position:relative;--nav-h:8rem;--fone-w:min(clamp(26rem,23vw,33rem),calc((100vh - var(--nav-h) - 4rem) * .446));--fone-w:min(clamp(26rem,23vw,33rem),calc((100svh - var(--nav-h) - 4rem) * .446))}
 .hm-palco{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;z-index:1;pointer-events:none;box-sizing:border-box}
+/* halo verde atrás do aparelho: discreto (o verde cheio fica para o convite e o fim) */
+.hm-fone{position:relative}
+.hm-fone::before{content:"";position:absolute;z-index:-1;inset:-18% -70%;background:radial-gradient(closest-side,color-mix(in oklch,var(--green) 22%,transparent),color-mix(in oklch,var(--green) 8%,transparent) 55%,transparent);pointer-events:none}
+@media (prefers-color-scheme:dark){.hm-fone::before{background:radial-gradient(closest-side,color-mix(in oklch,var(--green) 16%,transparent),color-mix(in oklch,var(--green) 5%,transparent) 55%,transparent)}}
 .hm-telas{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh}
 .hm-tela{min-height:100vh;min-height:100svh;display:grid;align-items:center;scroll-snap-align:start;padding:9rem 0 4rem}
 .hm-grade{display:grid;grid-template-columns:1fr var(--fone-w) 1fr;column-gap:clamp(4rem,6vw,9rem);align-items:center;width:100%}
@@ -36,27 +40,36 @@ html{scroll-snap-type:y proximity}
 /* o aparelho: moldura escura, vidro com a tela do app, ilha e barra de status por cima do vídeo */
 .hm-fone{width:var(--fone-w);padding:calc(var(--fone-w)*.034);border-radius:calc(var(--fone-w)*.16);background:#0d1210;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(13,18,16,.12),0 3rem 7rem -2rem rgba(6,40,30,.32)}
 @media (prefers-color-scheme:dark){.hm-fone{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 0 0 1px rgba(255,255,255,.06),0 3rem 7rem -2rem rgba(0,0,0,.7)}}
-.hm-vidro{position:relative;aspect-ratio:393/852;border-radius:calc(var(--fone-w)*.13);overflow:hidden;background:var(--bg);isolation:isolate}
+/* CONTRASTE (16/12/2026, pedido do dono): a tela do celular mostra o app no tema OPOSTO ao da página (página
+   escura, app claro; página clara, app escuro), para o aparelho saltar do fundo. No escuro a tela clara leva um
+   leve escurecido, como a Apple recomenda para branco em volta escura (não "acende" no meio da página). */
+.hm-vidro{position:relative;aspect-ratio:393/852;border-radius:calc(var(--fone-w)*.13);overflow:hidden;background:#141c19;isolation:isolate}
+@media (prefers-color-scheme:dark){.hm-vidro{background:#f6f8f7}.hm-vista{filter:brightness(.97)}}
 .hm-vista{position:absolute;inset:0;opacity:0;transition:opacity .45s ease-out}
 .hm-vista.atual{opacity:1;z-index:1}
 .hm-vista img,.hm-vista video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hm-vista video{opacity:0;transition:opacity .35s ease-out}
 .hm-vista video.tocando{opacity:1}
-.hm-status{position:absolute;inset:0 0 auto;z-index:3;height:5.5%;display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 11%;font-size:calc(var(--fone-w)*.045);color:#0b100e}
-@media (prefers-color-scheme:dark){.hm-status{color:#fff}}
+.hm-status{position:absolute;inset:0 0 auto;z-index:3;height:5.5%;display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 11%;font-size:calc(var(--fone-w)*.045);color:#fff}
+@media (prefers-color-scheme:dark){.hm-status{color:#0b100e}}
 .hm-status b{font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .hm-ilha{position:absolute;left:50%;top:22%;width:31%;height:62%;translate:-50% 0;border-radius:99rem;background:#000}
 .hm-icones{display:flex;gap:.35em;align-items:center}
 .hm-icones svg{height:.72em;width:auto;fill:currentColor}
 
 /* FECHAMENTO: tela escura com o convite grande */
-.hm-fim{min-height:100vh;min-height:100svh;display:grid;align-items:center;scroll-snap-align:start;background:#0b100e;color:#fff;text-align:center;padding:10rem 0}
-.hm-fim h2{font-size:clamp(4.4rem,8vw,11rem);line-height:.98;letter-spacing:-.035em;max-width:14ch;margin:0 auto;color:#fff}
-.hm-fim h2 em{color:var(--lv-g1)}
-.hm-fim p{margin:2.8rem auto 0;font-size:1.8rem;line-height:1.6;max-width:52ch;color:rgba(255,255,255,.72)}
-.hm-fim .hm-pilula-grande{margin-top:4rem;min-height:6.4rem;padding:0 4.4rem;font-size:1.7rem;color:#0b100e}
-.hm-fim .hm-depois{margin-top:1.8rem;font-size:1.4rem;color:rgba(255,255,255,.55)}
-@media (prefers-color-scheme:dark){.hm-fim{background:#050807}}
+/* FECHAMENTO: o convite é a faixa VERDE da marca (16/12/2026). Antes era preto e o verde só aparecia no rodapé.
+   Verde médio com texto quase preto: contraste de 7:1 para cima nos dois temas; no escuro o verde baixa um tom
+   (cor saturada demais "vibra" sobre fundo escuro). */
+.hm-fim{--fim-a:#3ad6a4;--fim-b:#20b788;min-height:100vh;min-height:100svh;display:grid;align-items:center;scroll-snap-align:start;background:linear-gradient(160deg,var(--fim-a),var(--fim-b));color:#0b100e;text-align:center;padding:10rem 0}
+@media (prefers-color-scheme:dark){.hm-fim{--fim-a:#2cc896;--fim-b:#1aa47b}}
+.hm-fim h2{font-size:clamp(4.4rem,8vw,11rem);line-height:.98;letter-spacing:-.035em;max-width:14ch;margin:0 auto;color:#0b100e}
+.hm-fim h2 em{color:#fff}
+.hm-fim p{margin:2.8rem auto 0;font-size:1.8rem;line-height:1.6;max-width:52ch;color:rgba(11,16,14,.8)}
+.hm-fim .hm-pilula-grande{margin-top:4rem;min-height:6.4rem;padding:0 4.4rem;font-size:1.7rem;color:#fff;background:#0b100e;box-shadow:0 1.6rem 3.2rem -1.6rem rgba(6,40,30,.6)}
+.hm-fim .hm-zap{color:#0b100e}
+.hm-fim .hm-depois{margin-top:1.8rem;font-size:1.4rem;color:rgba(11,16,14,.7)}
+.hm-fim :focus-visible{outline-color:#0b100e}
 
 /* o rodapé verde agora só traz o sobre (o convite virou a tela escura acima) */
 .lv-faixa-grade{grid-template-columns:1fr!important;max-width:72rem}
@@ -107,3 +120,21 @@ html{scroll-snap-type:y proximity}
 
 /* menos movimento: sem encaixe na rolagem e sem cruzamento */
 @media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}.hm-vista,.hm-vista video{transition:none}}
+
+/* === 16/12/2026, movimento no estilo da referência Vizcom (só o padrão, nada copiado) ===
+   1 · A seção de tom oposto ("Onde usar") e o convite verde entram como um CARTÃO de cantos redondos que se abre
+   até a borda conforme sobem: a troca de cor vira um acontecimento, não um corte seco. Só recorte (clip-path),
+   nada mexe no layout nem no encaixe da rolagem. Navegador sem suporte mostra a seção normal. */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .ap-onde,.hm-fim{animation:abre-cartao linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+    @keyframes abre-cartao{from{clip-path:inset(0 5% 0 5% round 4.8rem)}to{clip-path:inset(0 0 0 0 round 0)}}
+  }
+}
+/* 2 · Botões: no mouse, o texto rola para cima e a mesma frase sobe de baixo (o JS põe o texto num .rola). */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .lv-pilula .rola{display:inline-block;overflow:hidden;vertical-align:top}
+  .lv-pilula .rola>span{position:relative;display:block;padding:.15em 0;transition:translate .4s cubic-bezier(.22,1,.36,1)}
+  .lv-pilula .rola>span::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;left:0;top:100%;width:100%;padding:.15em 0;text-align:center}
+  .lv-pilula:hover .rola>span,.lv-pilula:focus-visible .rola>span{translate:0 -100%}
+}

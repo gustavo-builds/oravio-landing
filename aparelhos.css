@@ -1,18 +1,25 @@
+/* CONTRASTE (16/12/2026): "Onde usar" tem o tom OPOSTO ao da página (classe lv-inverso, de lava.css): página
+   clara, seção escura; página escura, seção clara. Por isso as cores dos aparelhos abaixo vêm trocadas (o jogo
+   "escuro" na base, o "claro" no prefers-color-scheme:dark), e as telas continuam no tema da página, ou seja,
+   sempre opostas ao fundo da seção. */
 /* ONDE USAR: os três aparelhos (notebook, tablet e celular) desenhados em CSS, de frente, com telas REAIS
    do app (mock, dados fictícios). É o componente .familia de estilo.css (docs/landing.md, "Caixa final"),
    trazido para a home nova: palco de 1000 x 560 unidades que escala com a largura (--u = 1/1000 da largura).
    No celular a pose muda: o celular vem maior, na frente (mobile first). */
-.ap-onde{--ap-moldura-a:#2d3433;--ap-moldura-b:#0f1413;--ap-luz:rgba(255,255,255,.7);
-  --ap-alu-1:#eef0f1;--ap-alu-2:#d0d4d6;--ap-alu-3:#a4a9ac;--ap-alu-4:#8a8f93;
-  --ap-sombra-contato:rgba(12,22,19,.72);--ap-sombra-larga:rgba(19,36,32,.26);--ap-aro:rgba(19,36,32,.22);--ap-brilho:transparent;
-  --ap-barra:#132420;--ap-recuo:contrast(.94) brightness(1.025);--ap-recuo-meio:contrast(.97) brightness(1.012);--ap-sombra-frente:rgba(12,24,21,.36);
-  --ap-fundo:radial-gradient(ellipse 50% 54% at 48% 50%,rgba(19,36,32,.16),rgba(19,36,32,.14) 17%,rgba(19,36,32,.1) 36%,rgba(19,36,32,.05) 53%,rgba(19,36,32,.016) 65%,transparent 72%);
-  min-height:100vh;min-height:100svh;display:grid;align-items:center;scroll-snap-align:start;padding:9rem 0 7rem;background:var(--surface);overflow:hidden}
-@media (prefers-color-scheme:dark){.ap-onde{--ap-moldura-a:#1c2422;--ap-moldura-b:#090c0b;--ap-luz:rgba(255,255,255,.62);
+.ap-onde{--ap-moldura-a:#1c2422;--ap-moldura-b:#090c0b;--ap-luz:rgba(255,255,255,.62);
   --ap-alu-1:#8d9397;--ap-alu-2:#70767a;--ap-alu-3:#575c60;--ap-alu-4:#43474a;
   --ap-sombra-contato:rgba(0,0,0,.92);--ap-sombra-larga:rgba(0,0,0,.62);--ap-aro:rgba(45,224,172,.18);--ap-brilho:rgba(45,224,172,.07);
   --ap-barra:#eef3f0;--ap-recuo:contrast(.92) brightness(.86);--ap-recuo-meio:contrast(.96) brightness(.93);--ap-sombra-frente:rgba(0,0,0,.6);
-  --ap-fundo:radial-gradient(ellipse 56% 55% at 49% 47%,rgba(125,188,162,.34),rgba(125,188,162,.28) 18%,rgba(125,188,162,.18) 38%,rgba(125,188,162,.09) 56%,rgba(125,188,162,.03) 68%,transparent 76%)}}
+  --ap-fundo:radial-gradient(ellipse 56% 55% at 49% 47%,rgba(125,188,162,.34),rgba(125,188,162,.28) 18%,rgba(125,188,162,.18) 38%,rgba(125,188,162,.09) 56%,rgba(125,188,162,.03) 68%,transparent 76%);
+  min-height:100vh;min-height:100svh;display:grid;align-items:center;scroll-snap-align:start;padding:9rem 0 7rem;background:var(--surface);overflow:hidden}
+@media (prefers-color-scheme:dark){.ap-onde{--ap-moldura-a:#2d3433;--ap-moldura-b:#0f1413;--ap-luz:rgba(255,255,255,.7);
+  --ap-alu-1:#eef0f1;--ap-alu-2:#d0d4d6;--ap-alu-3:#a4a9ac;--ap-alu-4:#8a8f93;
+  --ap-sombra-contato:rgba(12,22,19,.72);--ap-sombra-larga:rgba(19,36,32,.26);--ap-aro:rgba(19,36,32,.22);--ap-brilho:transparent;
+  --ap-barra:#132420;--ap-recuo:contrast(.94) brightness(1.025);--ap-recuo-meio:contrast(.97) brightness(1.012);--ap-sombra-frente:rgba(12,24,21,.36);
+  --ap-fundo:radial-gradient(ellipse 50% 54% at 48% 50%,rgba(19,36,32,.16),rgba(19,36,32,.14) 17%,rgba(19,36,32,.1) 36%,rgba(19,36,32,.05) 53%,rgba(19,36,32,.016) 65%,transparent 72%)}}
+/* o que é da TELA (barra de status e o leve recuo das telas de trás) segue o tema da página, não o da seção */
+.ap-onde{--ap-barra:#132420;--ap-recuo:contrast(.94) brightness(1.025);--ap-recuo-meio:contrast(.97) brightness(1.012)}
+@media (prefers-color-scheme:dark){.ap-onde{--ap-barra:#eef3f0;--ap-recuo:contrast(.92) brightness(.86);--ap-recuo-meio:contrast(.96) brightness(.93)}}
 .ap-onde .wrap{width:100%;display:grid;grid-template-columns:minmax(0,40rem) minmax(0,1fr);gap:5.6rem;align-items:center}
 .ap-onde .lv-cabeca{margin:0;text-align:left}
 .ap-onde .lv-cabeca h2{font-size:clamp(3rem,4.4vw,4.8rem)}
