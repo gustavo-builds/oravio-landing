@@ -112,3 +112,26 @@
   .ap-tablet .ap-tela>*,.ap-tablet .ap-tela::before{transition-delay:120ms;animation-delay:120ms}
   .ap-celular .ap-tela>*,.ap-celular .ap-tela::before{transition-delay:240ms;animation-delay:240ms}
 }
+
+/* (16/12, depois de publicar) COMPUTADOR SEM CORTE: o palco não vaza mais para a direita. Ele ocupa a coluna
+   inteira e nunca fica mais alto do que a tela deixa (notebook de 1366 x 650 em zoom 100% incluído); o --u
+   divide por 1015 porque o tablet passa 11 unidades da borda do palco. */
+@media (min-width:900px){
+  .ap-onde{padding:8.8rem 0 4.8rem}
+  .ap-onde .wrap{grid-template-columns:minmax(0,38rem) minmax(0,1fr);gap:clamp(3.2rem,4vw,5.6rem)}
+  .familia{width:min(100%,calc((100svh - 18rem) * 1000 / 720));justify-self:center}
+  .aparelhos{--u:calc(100cqw / 1015)}
+  .familia figcaption{width:80%}
+}
+/* (16/12) CELULAR SEM CORTE: os três cabem na largura da tela; o celular continua grande na frente,
+   o notebook atrás à esquerda e o tablet atrás à direita, ambos inteiros. */
+@media (max-width:899px){
+  .familia,.familia{width:100%;margin:2.4rem 0 0}
+  .aparelhos{aspect-ratio:1000/790}
+  .ap-notebook{--x:0;--y:330;--k:.98}
+  .ap-tablet{--x:690;--y:150;--k:1.13}
+  .ap-celular{--x:330;--y:40;--k:2.4}
+}
+@media (min-width:600px) and (max-width:899px){
+  .familia{width:min(100%,64rem);margin:2.4rem auto 0;justify-self:center}
+}
