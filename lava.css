@@ -322,10 +322,10 @@ html{overflow-x:clip}
 
   /* 6 · ramos: cartão sobe e o ícone acende no hover */
   .lv-ramo{transition:translate .25s var(--lv-ease),border-color .2s,box-shadow .25s}
-  .lv-ramo-ico{transition:color .2s,scale .3s cubic-bezier(.34,1.56,.64,1)}
+  .lv-ramo-ico{transition:background-color .2s,color .2s,scale .3s cubic-bezier(.34,1.56,.64,1),rotate .3s cubic-bezier(.34,1.56,.64,1)}
   @media (hover:hover){
     .lv-ramo:hover{translate:0 -.5rem;border-color:var(--green);box-shadow:0 2rem 4rem -2.4rem rgba(19,36,32,.28)}
-    .lv-ramo:hover .lv-ramo-ico{color:var(--green-text);scale:1.18}
+    .lv-ramo:hover .lv-ramo-ico{background:linear-gradient(135deg,var(--lv-g1),var(--lv-g2));color:var(--on-green);scale:1.08;rotate:-4deg}
   }
 
   /* 7 · ligados à rolagem (CSS puro, sem JS). Navegador sem suporte simplesmente ignora e fica estático. */
@@ -352,3 +352,26 @@ html{overflow-x:clip}
 @media (prefers-color-scheme:dark){.lv-inverso{--bg:#fbf8f2;--surface:#f4efe6;--superficie:#fffdf9;--line:#e4ddd0;--line-suave:rgba(60,48,30,.09);--green:#18b98a;--green-text:#0a7656;--text:#1e2620;--muted:#636459;color-scheme:light}}
 .lv-inverso .lv-painel img{filter:drop-shadow(0 2rem 3rem rgba(0,0,0,.5))}
 @media (prefers-color-scheme:dark){.lv-inverso .lv-painel img{filter:drop-shadow(0 2rem 3rem rgba(19,36,32,.16))}}
+
+/* === 16/12, seção 03 "Para quem é": mais cor e movimento === */
+/* ícone num bloquinho de verde suave (token --green-fill); no hover vira verde cheio */
+.lv-ramo-ico{box-sizing:border-box;width:5.2rem;height:5.2rem;padding:1.3rem;border-radius:1.2rem;background:var(--green-fill);color:var(--green-text)}
+/* ofícios como etiquetas, em vez de uma linha de texto solta */
+.lv-ramo small{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.lv-ramo small span{padding:.5rem 1.2rem;border:1px solid var(--line);border-radius:99rem;font-size:1.3rem;line-height:1.3;color:var(--muted)}
+/* faixa de palavras grandes cruzando a tela (enfeite: aria-hidden). Palavras em cinza suave e verde alternadas, ponto verde entre elas */
+.lv-palavras{margin:0 calc(50% - 50vw) 6.4rem;overflow:hidden;padding:.4rem 0}
+.lv-palavras-trilho{display:flex;width:max-content}
+.lv-palavras-trilho>div{display:flex;align-items:center;flex:none;gap:4rem;padding-right:4rem}
+.lv-palavras span{font-family:var(--font-titulo);font-weight:700;font-size:clamp(5.2rem,9vw,10.4rem);line-height:1.05;letter-spacing:-.03em;color:color-mix(in oklch,var(--muted) 30%,transparent);white-space:nowrap}
+.lv-palavras span:nth-of-type(even){color:var(--green-text);font-style:italic}
+.lv-palavras i{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--green)}
+@media (prefers-reduced-motion:no-preference){
+  .lv-palavras-trilho{animation:lv-corre 48s linear infinite}
+  @keyframes lv-corre{to{translate:-50% 0}}
+  /* etiquetas pipocam uma a uma depois do cartão */
+  .lv-ramo.visto small span{animation:lv-sobe .6s var(--lv-ease) backwards}
+  .lv-ramo.visto small span:nth-child(1){animation-delay:calc(var(--i,0)*90ms + .45s)}
+  .lv-ramo.visto small span:nth-child(2){animation-delay:calc(var(--i,0)*90ms + .55s)}
+  .lv-ramo.visto small span:nth-child(3){animation-delay:calc(var(--i,0)*90ms + .65s)}
+}
