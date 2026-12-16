@@ -83,11 +83,5 @@
     }
   }
 
-  // 6 · revelação suave ao rolar (sem JS ou com menos movimento, tudo já nasce visível)
-  if(!('IntersectionObserver' in window)||menos.matches)return;
-  var alvos=d.querySelectorAll('.page-top .wrap>*,.band-head,.secao-cabeca,.plano,.planos-band .lv-marco,.feat,.faq details,.duvidas details,.faixa-final .wrap>*,.secao.final .wrap>*,.doc>h2,.dois-blocos>*,.planos-os>*,figure');
-  if(!alvos.length)return;
-  raiz.classList.add('js-reveal');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{threshold:.08});
-  alvos.forEach(function(a){if(a.closest('.os-hm'))return;var i=0,n=a;while((n=n.previousElementSibling))i++;a.style.setProperty('--i',i);a.classList.add('revelar');io.observe(a)});
+  // 6 · a revelação ao rolar mudou para o mov.js (um padrão só no site, 16/12)
 })();

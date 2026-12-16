@@ -27,18 +27,21 @@
 .mv-w{display:inline-block;white-space:nowrap}
 .mv-l{display:inline-block;overflow:hidden;vertical-align:top;padding-block:.12em;margin-block:-.12em}
 .mv-l>span{display:block;position:relative}
-.mv-l>span::after{content:attr(data-c);content:attr(data-c)/"";position:absolute;left:0;top:100%;padding-top:.24em}
+.mv-l>span::after{content:attr(data-c);content:attr(data-c)/"";position:absolute;left:0;top:calc(100% + .3em)}
 
 /* ---------- 3 · tamanhos: um tamanho de botão no corpo, outro no topo ---------- */
 :is(.btn-primary,.btn-primario,.btn-ghost,.btn-contorno,.btn-escuro):not(.hm-barra):not(.cookies-acoes .btn):not(.mobile-menu .btn){
   min-height:4.8rem;padding:0 2.8rem;border-radius:99rem;font-size:1.4rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1;text-decoration:none}
 :is(.btn-primary,.btn-primario,.btn-ghost,.btn-contorno,.btn-escuro).btn-lg{min-height:5.6rem;padding:0 3.2rem;font-size:1.5rem}
 :is(.nav-cta,.topo-links) .btn:not(#x),.lv-menu .lv-aba{
-  min-height:4.2rem;padding:0 2rem;font-size:1.3rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99rem;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;line-height:1;white-space:nowrap}
+  min-height:4.2rem;padding:0 2rem;font-size:1.3rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99rem;align-items:center;justify-content:center;gap:.6rem;line-height:1;white-space:nowrap}
 .lv-menu a:not(.lv-aba),.nav-links a,.topo-links a:not(.btn){font-size:1.3rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 
 /* ---------- 2 · botões: cheio e contorno, mesmo brilho e mesma cor em todas as páginas ---------- */
 :is(.lv-pilula:not(.lv-pilula-p),.btn-primary,.btn-primario,.btn-escuro,.lv-aba,.btn-ghost,.btn-contorno){position:relative;isolation:isolate;overflow:hidden}
+/* (16/12) a barra presa embaixo no celular continua presa: o relative acima a soltava no meio da página */
+.hm-barra:is(.btn,.lv-pilula){position:fixed}
+.lv-menu .lv-aba{display:inline-flex}
 .mv-brilho{position:absolute;inset:-1px;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.5) 47%,rgba(255,255,255,.12) 56%,transparent 68%);translate:-110% 0}
 .btn-escuro .mv-brilho{background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.22) 47%,rgba(255,255,255,.06) 56%,transparent 68%)}
 .btn-ghost,.btn-contorno,.lv-topo:not(.rolou) .lv-aba,header.nav:not(.rolou) .nav-cta .btn-primary{transition:border-color .3s,background-color .3s,color .3s,box-shadow .3s}
@@ -66,14 +69,14 @@
 header.nav,.topo{transition:background-color .35s,border-color .35s,backdrop-filter .35s}
 .lv-topo.rolou,header.nav.rolou,.topo.rolou{background:transparent!important;box-shadow:none!important;border-bottom-color:transparent!important;backdrop-filter:none!important}
 .lv-topo.rolou .lv-topo-dentro,header.nav.rolou .nav-inner,.topo.rolou .topo-dentro{
-  max-width:calc(var(--maxw,112rem) - 4rem);border-radius:99rem;padding-inline:2rem .7rem;
+  max-width:calc(var(--maxw,112rem) - 4rem);border-radius:99rem;padding-inline:2rem .8rem;
   background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(1.6rem) saturate(1.4);backdrop-filter:blur(1.6rem) saturate(1.4);
   border-color:var(--line-suave);box-shadow:0 1.6rem 4rem -2rem rgba(0,0,0,.45);color:var(--text)}
 .lv-topo.rolou .lv-topo-dentro{min-height:5.8rem;margin-top:1.2rem}
 header.nav.rolou .nav-inner{height:5.8rem;margin-block:.7rem}
 .topo.rolou .topo-dentro{min-height:5.4rem;margin-block:.5rem}
 @media (max-width:899px){
-  .lv-topo.rolou .lv-topo-dentro,header.nav.rolou .nav-inner,.topo.rolou .topo-dentro{max-width:none;margin-inline:1rem;padding-inline:1.6rem .6rem}
+  .lv-topo.rolou .lv-topo-dentro,header.nav.rolou .nav-inner,.topo.rolou .topo-dentro{max-width:none;margin-inline:1rem;padding-inline:1.6rem .8rem}
 }
 /* o tema oposto da pílula: os mesmos tons do celular e das faixas alternadas */
 .lv-topo.rolou .lv-topo-dentro,header.nav.rolou .nav-inner,.topo.rolou .topo-dentro{
@@ -133,7 +136,7 @@ details[open]>summary .q-ic{background:linear-gradient(135deg,var(--mv-g1),var(-
   /* 1 · letras: cada uma sobe e a cópia vem de baixo, em onda */
   .mv-l>span{transition:translate var(--mv-dur) var(--mv-curva);transition-delay:calc(var(--k) * var(--mv-passo))}
   @media (hover:hover){
-    .mv-t:hover .mv-l>span,.mv-t:focus-visible .mv-l>span{translate:0 -100%}
+    .mv-t:hover .mv-l>span,.mv-t:focus-visible .mv-l>span{translate:0 calc(-100% - .3em)}
   }
   /* 2 · botões: sobem 2px, apertam no clique, e o brilho atravessa */
   :is(.lv-pilula:not(.lv-pilula-p),.btn-primary,.btn-primario,.btn-escuro,.btn-ghost,.btn-contorno,.lv-aba){
@@ -156,19 +159,17 @@ details[open]>summary .q-ic{background:linear-gradient(135deg,var(--mv-g1),var(-
   /* 5 · ícones: o traço se desenha */
   .mv-esp :is(path,line,polyline,polygon,circle,rect,ellipse){stroke-dasharray:1;stroke-dashoffset:1}
   @keyframes mv-traco{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-  .mv-desenha :is(path,line,polyline,polygon,circle,rect,ellipse){stroke-dasharray:1;animation:mv-traco 1.1s var(--mv-curva) both;animation-delay:calc(var(--j,0) * 70ms)}
+  .mv-desenha :is(path,line,polyline,polygon,circle,rect,ellipse){stroke-dasharray:1;animation:mv-traco var(--rv-dur-g) var(--rv-curva) both;animation-delay:min(calc(var(--j,0) * var(--rv-passo)),var(--rv-teto))}
 
   /* 6 · títulos: as palavras sobem de trás de uma máscara */
-  .mv-pw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em;padding-inline:.04em;margin-inline:-.04em}
-  .mv-pi{display:inline-block;transition:translate .9s var(--mv-curva),opacity .9s var(--mv-curva);transition-delay:calc(var(--k) * 45ms)}
-  .mv-titulo:not(.mv-visto) .mv-pi{translate:0 108%;opacity:0}
+  /* (16/12) sem máscara: a palavra sobe só 18px e aparece; a máscara cortava o topo e o salto de 108% parecia um tranco */
+  .mv-pw{display:inline-block}
+  .mv-pi{display:inline-block;transition:translate var(--rv-dur) var(--rv-curva),opacity var(--rv-dur) var(--rv-curva);transition-delay:min(calc(var(--k) * var(--rv-passo)),var(--rv-teto))}
+  .mv-titulo:not(.mv-visto) .mv-pi{translate:0 var(--rv-dist);opacity:0}
+  .mv-titulo.mv-anima .mv-pi{will-change:opacity,transform}
 
-  /* 7 · marca-texto: a palavra em destaque do título ganha um traço verde que se desenha depois que as palavras sobem */
-  .mv-titulo em{background-image:linear-gradient(var(--mv-marca,color-mix(in srgb,var(--mv-g1) 30%,transparent)),var(--mv-marca,color-mix(in srgb,var(--mv-g1) 30%,transparent)));background-repeat:no-repeat;background-position:0 88%;background-size:0% .28em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s var(--mv-curva) .55s}
-  .mv-titulo.mv-visto em{background-size:100% .28em}
-  /* em com display:table some com os espaços entre palavras quebradas: troca por bloco do tamanho do texto */
+  /* 7 · (16/12) o marca-texto saiu: o itálico verde já destaca a palavra, e o traço pesava nas faixas coloridas */
   @media (max-width:899px){.ap-onde .lv-cabeca h2.mv-titulo em{display:block;width:fit-content}}
-  .hm-fim .mv-titulo em,.hm-fim h2.mv-titulo em{--mv-marca:rgba(255,255,255,.28)}
 
   /* 8 · ímã: o botão principal chega um pouco perto do cursor (só com mouse) */
   @media (hover:hover) and (pointer:fine){
@@ -177,3 +178,16 @@ details[open]>summary .q-ic{background:linear-gradient(135deg,var(--mv-g1),var(-
   }
 }
 @media (prefers-reduced-motion:reduce){.mv-brilho{display:none}}
+
+/* ─── REVELAÇÃO AO ROLAR (16/12/2026) ─────────────────────────────────────────────────────────────────
+   Um padrão só no site inteiro. O gatilho é do mov.js (5% visível, margem de 30px embaixo, uma vez só).
+   600ms para blocos e cartões, 750ms para aparelhos e imagens grandes; sobe 18px; cascata de 70ms por
+   item até 240ms; só opacity e translate (transformação, vai direto pra GPU). Ao terminar, o mov.js tira
+   as classes e o will-change, e o elemento volta a ser ele mesmo (o hover dos cartões não briga com isto). */
+:root{--rv-curva:cubic-bezier(.22,1,.36,1);--rv-dur:.6s;--rv-dur-g:.75s;--rv-dist:18px;--rv-passo:70ms;--rv-teto:240ms}
+@media (prefers-reduced-motion:no-preference){
+  .js-reveal .revelar{opacity:0;translate:0 var(--rv-dist);transition:opacity var(--rv-dur) var(--rv-curva),translate var(--rv-dur) var(--rv-curva);transition-delay:min(calc(var(--i,0) * var(--rv-passo)),var(--rv-teto))}
+  .js-reveal .revelar.revelar-g{translate:0 20px;scale:.98;transition:opacity var(--rv-dur-g) var(--rv-curva),translate var(--rv-dur-g) var(--rv-curva),scale var(--rv-dur-g) var(--rv-curva);transition-delay:0s}
+  .js-reveal .revelar.visto{opacity:1;translate:0 0;scale:1}
+}
+@media print{.js-reveal .revelar{opacity:1!important;translate:none!important;scale:none!important}}

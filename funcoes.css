@@ -127,7 +127,6 @@ html{scroll-snap-type:y proximity}
    nada mexe no layout nem no encaixe da rolagem. Navegador sem suporte mostra a seção normal. */
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
-    .ap-onde,.hm-fim{animation:abre-cartao linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-    @keyframes abre-cartao{from{clip-path:inset(0 5% 0 5% round 4.8rem)}to{clip-path:inset(0 0 0 0 round 0)}}
+    /* (16/12) desligado: clip-path repinta a faixa inteira a cada quadro da rolagem, e era o que mais engasgava no celular */
   }
 }

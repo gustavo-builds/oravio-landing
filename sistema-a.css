@@ -1,0 +1,99 @@
+/* SISTEMA A, "ferramenta de bancada" (16/12/2026), por cima do layout de hoje.
+   Entra por último em todas as páginas e só troca as decisões visuais; nenhuma seção muda de lugar.
+   - Letra: a do próprio aparelho (a mesma cadeia do app), títulos em 800 com espaçamento fechado.
+     Etiquetas, números de seção e selos em letra mono, caixa alta e espaçada. Sem serifa, sem letra à mão.
+   - Cor: grafite e quase branco, linhas de 1px; o verde da marca só em ação, destaque e estado.
+   - Forma: 6px em botões, abas e etiquetas; 8px em cartões e painéis. Sem pílula.
+   - Profundidade: linha de 1px e vidro no topo; as sombras grandes saem. */
+
+:root{
+  --font-titulo:var(--font-sans);
+  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono","Liberation Mono",monospace;
+  --a-r:.6rem; --a-r-cartao:.8rem;
+  --bg:#f5f6f5; --surface:#eceeed; --surface-alt:#eceeed; --superficie:#ffffff; --seg-ativo:#ffffff;
+  --line:#dfe3e1; --line-suave:rgba(11,13,12,.08); --line-forte:#c3cac7; --trilho:#c3cac7;
+  --text:#0b0d0c; --muted:#565e5a;
+  --green:#18b98a; --green-text:#0a7656; --brand:#18b98a; --green-fill:#e3f5ee; --on-green:#0b1d17;
+  --faixa:#eceeed;
+  --eyebrow-bg:transparent; --eyebrow-borda:var(--line-forte);
+  --plano-fundo:#ffffff; --plano-pro-fundo:#ffffff; --plano-sombra:none;
+  --btn-escuro-fundo:#0b0d0c; --btn-escuro-texto:#f1f3f2;
+  --nav-fundo:rgba(245,246,245,.86);
+  --radius:var(--a-r-cartao); --radius-lg:var(--a-r-cartao); --r-cartao:var(--a-r-cartao); --r-campo:var(--a-r);
+  --shadow:none; --shadow-sm:none; --shadow-card:none; --papel-sombra:none;
+  --lv-g1:#18b98a; --lv-g2:#0f8f69;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b0d0c; --surface:#121614; --surface-alt:#0f1211; --superficie:#121614; --seg-ativo:#1f2523;
+    --line:#1f2523; --line-suave:rgba(241,243,242,.07); --line-forte:#2e3633; --trilho:#2e3633;
+    --text:#f1f3f2; --muted:#a3aba7;
+    --green:#2de0ac; --green-text:#2de0ac; --green-fill:rgba(45,224,172,.1); --on-green:#06261c;
+    --faixa:#121614;
+    --plano-fundo:#121614; --plano-pro-fundo:#121614;
+    --btn-escuro-fundo:#f1f3f2; --btn-escuro-texto:#0b0d0c;
+    --nav-fundo:rgba(11,13,12,.82);
+    --lv-g1:#2de0ac; --lv-g2:#0d6b50;
+  }
+}
+
+/* LETRA: títulos secos e pesados; o destaque é verde, sem itálico */
+h1,h2,h3,.plano-preco,.lv-palavras span,.lv-convite h3,.faixa-final .help-contact h3,.passo h3,.passo-num,.demo-titulo,.total strong{
+  font-family:var(--font-sans);font-weight:800;letter-spacing:-.04em}
+h1{line-height:.98}
+h2{line-height:1.02}
+h3{letter-spacing:-.02em}
+h1 em,h2 em,h3 em,.lv-cabeca em,.lv-sobre em{font-style:normal;color:var(--green-text)}
+.plano-preco,.total strong{font-variant-numeric:tabular-nums}
+
+/* LETRA MONO: o que é rótulo, número de seção ou selo */
+.lv-marco,.kicker,.eyebrow,.step-n,.plano-selo,.lv-pro,.familia figcaption,.foot-col h4,.indice p,.fala-quem,.lv-ramo small span{
+  font-family:var(--font-mono);font-weight:500;font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase}
+.lv-marco span{color:var(--green-text)}
+
+/* FORMA: 6px em tudo que se clica ou se marca, 8px em cartões */
+:is(.btn,.btn-primary,.btn-primario,.btn-ghost,.btn-contorno,.btn-escuro,.lv-pilula,.lv-aba,.lv-menu .lv-aba,.nav-cta .btn,.topo-links .btn):not(#x),
+.lv-pro,.lv-num,.lv-ramo small span,.eyebrow,.planos-todos li,.aba-ativa,.ciclo button,.ciclo-trilho,.ciclo-trilho::before,
+.busca-duvidas input,.nav-links a,.hamburger,.feat .ic,.lv-ramo-ico,.faq summary .q-ic,.duvidas summary .q-ic,.doc h2 .h-ic,.lv-lista li,.lv-aviso-flutua{
+  border-radius:var(--a-r)}
+.lv-cartao,.lv-painel,.lv-ramo,.feat,.plano,.faq details,.duvidas details,.cookies,.help-contact,.cta-box,.doc-cta,.doc-highlight,.recurso,.ramos,.comparar-col.comparar-gratis,.dica{
+  border-radius:var(--a-r-cartao)}
+/* o topo vira barra reta quando rola (era pílula) */
+.lv-topo.rolou .lv-topo-dentro,header.nav.rolou .nav-inner,.topo.rolou .topo-dentro{border-radius:var(--a-r-cartao)}
+
+/* PROFUNDIDADE: linha no lugar de sombra */
+.lv-cartao,.lv-ramo,.feat,.plano,.lv-painel{box-shadow:none;border:1px solid var(--line)}
+@media (hover:hover){.lv-cartao:hover,.lv-ramo:hover,.plano:hover,.feat:hover{box-shadow:none;border-color:var(--line-forte)}}
+
+/* BOTÕES: cheio verde com texto escuro, contorno de 1px; sem gradiente dentro do botão */
+.lv-pilula:not(.lv-pilula-p),.btn-primary,.btn-primario,.lv-topo.rolou .lv-aba,header.nav.rolou .nav-cta .btn-primary,.topo.rolou .topo-links .btn{
+  background:var(--green);color:var(--on-green);border-color:transparent}
+.btn-ghost,.btn-contorno{background:transparent;border:1px solid var(--line-forte);color:var(--text)}
+
+/* ajustes depois de olhar as telas (16/12) */
+/* a letra seca é mais larga que a serifa: o título das telas fecha mais e diminui um passo para não entrar no aparelho */
+.hm-texto h1,.hm-texto h2{letter-spacing:-.045em;font-size:clamp(3.6rem,4vw,5.6rem)}
+@media (max-width:900px){.hm-texto h1,.hm-texto h2{font-size:clamp(2.8rem,7.6vw,4rem)}}
+/* em faixa verde o destaque segue a cor do texto da faixa (verde em verde some) */
+.lv-sobre em,.faixa-final em,.lv-convite em{color:inherit}
+/* a faixa no tom oposto ("Onde usar") usa o grafite e o quase branco da A, não o creme de antes */
+.lv-inverso{--bg:#0b0d0c;--surface:#121614;--superficie:#121614;--line:#1f2523;--line-suave:rgba(241,243,242,.07);--green:#2de0ac;--green-text:#2de0ac;--text:#f1f3f2;--muted:#a3aba7}
+@media (prefers-color-scheme:dark){.lv-inverso{--bg:#f5f6f5;--surface:#eceeed;--superficie:#ffffff;--line:#dfe3e1;--line-suave:rgba(11,13,12,.08);--green:#18b98a;--green-text:#0a7656;--text:#0b0d0c;--muted:#565e5a}}
+/* o convite do fim é o verde da marca liso; o botão preto perde a sombra */
+.hm-fim{--fim-a:#18b98a;--fim-b:#18b98a}
+@media (prefers-color-scheme:dark){.hm-fim{--fim-a:#2de0ac;--fim-b:#2de0ac}}
+.hm-fim .lv-pilula.hm-pilula-grande{box-shadow:none;background:#0b0d0c;color:#f1f3f2}
+/* no topo da OS o título é longo: com a letra seca ele desce um passo para não virar coluna de 7 linhas */
+.os-hm .hm-texto h1{font-size:clamp(3rem,2.9vw,4.4rem);max-width:19ch}
+@media (max-width:900px){.os-hm .hm-texto h1{font-size:clamp(2.6rem,7vw,3.4rem)}}
+/* faixas alternadas e a barra do topo ao rolar: mesmo tom oposto, agora nas cores da A (sai o creme) */
+.faixa:not(.faixa-final):not(.page-top),.secao-alt{--bg:#0b0d0c;--surface:#121614;--surface-alt:#0f1211;--superficie:#121614;--line:#1f2523;--line-suave:rgba(241,243,242,.07);--green:#2de0ac;--green-text:#2de0ac;--green-fill:rgba(45,224,172,.1);--text:#f1f3f2;--muted:#a3aba7}
+.lv-topo.rolou .lv-topo-dentro,header.nav.rolou .nav-inner,.topo.rolou .topo-dentro{
+  --bg:#0b0d0c;--surface:#121614;--superficie:#121614;--surface-alt:#1f2523;--text:#f1f3f2;--muted:#a3aba7;
+  --green:#2de0ac;--green-text:#2de0ac;--green-fill:rgba(45,224,172,.1);--line:rgba(241,243,242,.18);--line-suave:rgba(241,243,242,.1);--on-green:#06261c}
+@media (prefers-color-scheme:dark){
+  .faixa:not(.faixa-final):not(.page-top),.secao-alt{--bg:#f5f6f5;--surface:#eceeed;--surface-alt:#eceeed;--superficie:#ffffff;--line:#dfe3e1;--line-suave:rgba(11,13,12,.08);--green:#18b98a;--green-text:#0a7656;--green-fill:#e3f5ee;--text:#0b0d0c;--muted:#565e5a}
+  .lv-topo.rolou .lv-topo-dentro,header.nav.rolou .nav-inner,.topo.rolou .topo-dentro{
+    --bg:#f5f6f5;--surface:#fff;--superficie:#fff;--surface-alt:#eceeed;--text:#0b0d0c;--muted:#565e5a;
+    --green:#18b98a;--green-text:#0a7656;--green-fill:#e3f5ee;--line:rgba(11,13,12,.16);--line-suave:rgba(11,13,12,.08);--on-green:#0b1d17;box-shadow:none}
+}

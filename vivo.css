@@ -16,15 +16,12 @@
    (o mesmo da home). Só recorte: nada mexe no layout. */
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
-    .faixa:not(.page-top),.secao-alt,.secao.final{animation:abre-cartao linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-    @keyframes abre-cartao{from{clip-path:inset(0 5% 0 5% round 4.8rem)}to{clip-path:inset(0 0 0 0 round 0)}}
+    /* (16/12) desligado: clip-path repinta a faixa inteira a cada quadro da rolagem, e era o que mais engasgava no celular */
   }
 }
 
 
-/* 4 · Revelação ao rolar: um depois do outro (--i é a posição entre os irmãos). */
-.js-reveal .revelar{opacity:0;translate:0 2.4rem;transition:opacity .6s ease-out,translate .7s cubic-bezier(.22,1,.36,1);transition-delay:calc(min(var(--i,0),6) * 70ms)}
-.js-reveal .revelar.visto{opacity:1;translate:0 0}
+/* 4 · Revelação ao rolar: mudou para o mov.css (um padrão só no site, 16/12). */
 
 /* 5 · Dúvidas que abrem deslizando (navegadores novos; nos outros abrem como antes). */
 @supports (interpolate-size:allow-keywords){
@@ -112,10 +109,3 @@
 /* o halo atrás do celular passa da largura da tela no celular: corta na borda da página (como na home) */
 .os-hm{overflow-x:clip}
 .btn.hm-barra{box-sizing:border-box}
-/* no celular o cartão abre de mais perto da borda, para o recorte não encostar no texto */
-@media (max-width:640px) and (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .faixa:not(.page-top),.secao-alt,.secao.final{animation-name:abre-cartao-estreito}
-    @keyframes abre-cartao-estreito{from{clip-path:inset(0 2.5% 0 2.5% round 3.2rem)}to{clip-path:inset(0 0 0 0 round 0)}}
-  }
-}
