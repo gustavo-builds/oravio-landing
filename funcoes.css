@@ -5,8 +5,10 @@ html{scroll-snap-type:y proximity}
 @media (min-width:900px){.lv-menu a:not(.ativo):not(.lv-aba){color:var(--text)}}
 @media (min-width:900px) and (prefers-color-scheme:dark){.lv-menu a:not(.ativo):not(.lv-aba){color:var(--text)}}
 
-.hm{position:relative;--fone-w:clamp(26rem,23vw,33rem)}
-.hm-palco{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;z-index:1;pointer-events:none}
+/* O aparelho cabe na altura que sobra sob o menu (8rem) com folga de 3rem: a altura total do aparelho é
+   cerca de 2,24 vezes a largura. Em notebook de tela baixa (650px úteis) é a altura que manda, não a largura. */
+.hm{position:relative;--nav-h:8rem;--fone-w:min(clamp(26rem,23vw,33rem),calc((100vh - var(--nav-h) - 4rem) * .446));--fone-w:min(clamp(26rem,23vw,33rem),calc((100svh - var(--nav-h) - 4rem) * .446))}
+.hm-palco{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;z-index:1;pointer-events:none;box-sizing:border-box}
 .hm-telas{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh}
 .hm-tela{min-height:100vh;min-height:100svh;display:grid;align-items:center;scroll-snap-align:start;padding:9rem 0 4rem}
 .hm-grade{display:grid;grid-template-columns:1fr var(--fone-w) 1fr;column-gap:clamp(4rem,6vw,9rem);align-items:center;width:100%}
@@ -60,6 +62,27 @@ html{scroll-snap-type:y proximity}
 .lv-faixa-grade{grid-template-columns:1fr!important;max-width:72rem}
 
 /* TELA ESTREITA: texto em cima, celular embaixo, ainda fixo; as notas laterais saem */
+/* COMPUTADOR: só a tela da vez aparece. Título, notas e vídeo trocam juntos no meio da rolagem, e a tela
+   cabe na altura da janela (o título encolhe pela altura em notebook de tela baixa). */
+@media (min-width:900px){
+  /* nas telas de função a rolagem sempre para numa tela inteira, nunca entre duas */
+  html.em-funcoes{scroll-snap-type:y mandatory}
+  .hm-palco{padding:var(--nav-h) 0 1rem}
+  .hm-tela{padding:calc(var(--nav-h) + 2rem) 0 3rem}
+  .hm-texto h1,.hm-texto h2{font-size:clamp(3.4rem,min(4.6vw,8.2svh),6.4rem)}
+  .js .hm-tela .hm-texto,.js .hm-tela .hm-notas{transition:opacity .4s ease-out}
+  .js .hm-tela:not([aria-current]) .hm-texto,.js .hm-tela:not([aria-current]) .hm-notas{opacity:0}
+}
+@media (min-width:900px) and (max-height:760px){
+  .hm-texto .lv-marco{margin-bottom:1rem}
+  .hm-desc{margin-top:1.2rem;font-size:1.55rem;line-height:1.5}
+  .hm-sub{margin-top:1rem;font-size:1.5rem}
+  .hm-sub+.hm-desc{margin-top:.8rem}
+  .hm-texto .lv-pilula{margin-top:1.8rem}
+  .hm-texto .lv-garantia{margin-top:1rem}
+  .hm-notas{gap:2.4rem}
+  .hm-tela{padding:calc(var(--nav-h) + 1.2rem) 0 1.6rem}
+}
 @media (max-width:899px){
   .hm{--fone-w:min(78vw,calc((100svh - 31rem)*.46))}
   .hm-palco{place-items:end center;padding-bottom:8.8rem;z-index:3}
