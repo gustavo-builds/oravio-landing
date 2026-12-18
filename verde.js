@@ -50,13 +50,15 @@
         barras: [42, 56, 64, 54, 70, 60, 76, 66, 82, 72, 86, 78, 92, 84], hoje: 31,
         fiado: 'R$ 640,00', fiadoSub: 'Maria do Carmo · há 9 dias',
         os: '4 para entregar', osSub: 'entregas da semana fechadas',
-        aceite: 'Rafael aceitou', aceiteSub: 'OS aberta · entrega na segunda' },
+        aceite: 'Rafael aceitou', aceiteSub: 'OS aberta · entrega na segunda',
+        aviso: 'Rafael aceitou pelo link · <b class="num">R$ 320,00</b>' },
       { nome: 'Dezembro', inteiro: '38.640', variacao: '↑ 18% vs novembro · dia 18 ainda',
         meta: 'Ticket médio de <strong>R$ 920</strong> · 42 serviços fechados em 18 dias',
         barras: [48, 62, 55, 74, 66, 82, 60, 90, 72, 96, 80, 92, 86, 100], hoje: 18,
         fiado: 'R$ 890,00', fiadoSub: 'Beatriz · há 5 dias',
         os: '5 para entregar', osSub: '3 entregas até sexta',
-        aceite: 'Beatriz aceitou', aceiteSub: 'OS aberta · entrega amanhã' }
+        aceite: 'Beatriz aceitou', aceiteSub: 'OS aberta · entrega amanhã',
+        aviso: 'Beatriz aceitou pelo link · <b class="num">R$ 890,00</b>' }
     ];
     var atual = 1;
     var barras = $$('.barras i', cartao), dias = $$('.dias i', cartao);
@@ -68,6 +70,7 @@
       poe('mes-nome', m.nome); poe('c-inteiro', m.inteiro); poe('c-variacao', m.variacao); poe('c-meta', m.meta, true);
       poe('c-fiado', m.fiado); poe('c-fiado-sub', m.fiadoSub); poe('c-os', m.os); poe('c-os-sub', m.osSub);
       poe('c-aceite', m.aceite); poe('c-aceite-sub', m.aceiteSub);
+      poe('aviso-aceite', '<span class="aviso-ponto" aria-hidden="true"></span>' + m.aviso, true);
       var maior = Math.max.apply(null, m.barras);
       barras.forEach(function (b, k) { b.style.setProperty('--h', m.barras[k] + '%'); b.classList.toggle('maior', m.barras[k] === maior); });
       dias.forEach(function (d, k) { var dia = k + 1; d.className = dia === m.hoje ? 'hoje' : (dia < m.hoje ? 'foi' : ''); });
@@ -75,6 +78,7 @@
     };
     var troca = function (i) {
       if (i === atual || i < 0 || i >= meses.length) return;
+      if (chegaAceite) chegaAceite(true);
       if (reduzido) { aplica(i); return; }
       cartao.classList.add('trocando');
       setTimeout(function () { aplica(i); cartao.classList.remove('trocando'); }, 160);
@@ -86,6 +90,52 @@
        não reacender os pontinhos com atraso */
     var hero = $('.hero');
     if (hero) setTimeout(function () { hero.classList.add('pronto'); }, reduzido ? 0 : 1800);
+
+    /* O ACEITE DA BEATRIZ, uma vez (pacote de 18/12, noite). Depois que a entrada assenta, desce
+       o aviso "Beatriz aceitou pelo link" e dezembro sobe esses R$ 890: de 37.750 para 38.640,
+       numa troca só, SEM contador, com a barrinha de hoje crescendo junto. Não repete.
+       O HTML já traz o estado final, que é o que aparece sem JavaScript e com "reduzir movimento".
+       Conta do "antes": 37.750 / 41 serviços = R$ 921 de ticket; 37.750 / 32.760 = +15%. */
+    var aviso = $('#aviso-aceite'), chegaAceite = null;
+    if (aviso && !reduzido) {
+      poe('c-inteiro', '37.750');
+      poe('c-variacao', '↑ 15% vs novembro · dia 18 ainda');
+      poe('c-meta', 'Ticket médio de <strong>R$ 921</strong> · 41 serviços fechados em 18 dias', true);
+      poe('c-aceite', 'Aguardando Beatriz'); poe('c-aceite-sub', 'orçamento enviado hoje');
+      if (barras.length) barras[barras.length - 1].style.setProperty('--h', '88%');
+      aviso.classList.add('antes');
+      var espera = null, chegou = false;
+      chegaAceite = function (direto) {
+        if (chegou) return;
+        chegou = true; clearTimeout(espera);
+        aviso.classList.remove('antes');
+        if (direto) { aplica(atual); return; }
+        setTimeout(function () {
+          cartao.classList.add('subindo');
+          setTimeout(function () { aplica(atual); cartao.classList.remove('subindo'); }, 160);
+        }, 350);
+      };
+      espera = setTimeout(function () { chegaAceite(false); }, 2000);
+    }
+  }
+
+  /* ---- SEM INTERNET: a cena roda uma vez quando entra na tela ---- */
+  var telaOff = $('#offline-tela');
+  if (telaOff && !reduzido && 'IntersectionObserver' in window) {
+    var passosOff = $$('.offline-passos li');
+    var marcaOff = function (estado) {
+      telaOff.setAttribute('data-estado', estado);
+      passosOff.forEach(function (li) { li.classList.toggle('agora', li.getAttribute('data-passo') === estado); });
+    };
+    marcaOff('antes');
+    var vigia = new IntersectionObserver(function (itens) {
+      if (!itens[0].isIntersecting) return;
+      vigia.disconnect();
+      setTimeout(function () { marcaOff('sem-sinal'); }, 300);
+      setTimeout(function () { marcaOff('salvo'); }, 1500);
+      setTimeout(function () { marcaOff('voltou'); }, 3000);
+    }, { threshold: 0.5 });
+    vigia.observe(telaOff);
   }
 
   /* ---- demonstração: texto, áudio ou foto viram o mesmo orçamento de exemplo ---- */

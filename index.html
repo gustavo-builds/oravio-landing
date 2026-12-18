@@ -26,7 +26,7 @@
 <link rel="canonical" href="https://oravio.com.br/">
 <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="verde.css?v=20261218b">
+<link rel="stylesheet" href="verde.css?v=20261218c">
 <!-- Medição de visitas (Umami, sem cookies). O ID não é segredo. Toques nos botões: medicao.js. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="9f0b3a62-4182-475e-bf6d-a09412da9a50" data-domains="oravio.com.br,www.oravio.com.br"></script>
 <script type="application/ld+json">
@@ -113,6 +113,7 @@
           </div>
           <span class="exemplo">valores de exemplo</span>
         </div>
+        <p class="aviso-aceite" id="aviso-aceite"><span class="aviso-ponto" aria-hidden="true"></span>Beatriz aceitou pelo link · <b class="num">R$ 890,00</b></p>
         <div class="cartao-meio">
           <div>
             <p class="cartao-rotulo">Faturamento do mês <span class="variacao num" id="c-variacao">↑ 18% vs novembro · dia 18 ainda</span></p>
@@ -141,6 +142,38 @@
         </a>
       </div>
       <p class="ramos-linha">Feito para <a href="app-orcamento-oficina-mecanica.html">oficina</a>, <a href="app-orcamento-ar-condicionado.html">ar-condicionado</a>, <a href="app-orcamento-assistencia-tecnica.html">assistência técnica</a>, <a href="app-orcamento-eletricista.html">eletricista</a> e quem mais trabalha com peça e mão de obra.</p>
+    </div>
+  </section>
+
+  <!-- 1b. SEM INTERNET (pacote de 18/12, noite). Roda uma vez quando entra na tela: o sinal cai,
+       o orçamento é montado pelo catálogo e fica "Salvo no aparelho", o sinal volta e ele sobe
+       sozinho (a marca some). É o que o app faz hoje: docs/offline.md no repositório do app
+       ("O que dá pra fazer sem rede"); as frases da cena são as do app ("Sem conexão desde 14:32",
+       "Salvo no aparelho"). Voz e foto precisam de internet, e o texto diz isso.
+       O HTML traz o estado FINAL (data-estado="voltou"): sem JavaScript ou com "reduzir
+       movimento", a cena aparece parada no fim e os três passos contam a história. -->
+  <section class="faixa-offline" id="sem-internet" aria-labelledby="titulo-offline">
+    <div class="wrap">
+      <div class="offline">
+        <div class="offline-texto">
+          <p class="rotulo">Sem internet</p>
+          <h2 class="titulo-medio" id="titulo-offline">Caiu o sinal? <span class="tom">O orçamento sai igual.</span></h2>
+          <ol class="offline-passos">
+            <li data-passo="sem-sinal"><b>O sinal cai</b> no fundo da oficina ou na casa do cliente.</li>
+            <li data-passo="salvo"><b>Você monta pelo catálogo</b> e salva. Fica guardado no aparelho.</li>
+            <li data-passo="voltou"><b>O sinal volta</b> e ele sobe sozinho, sem você fazer nada.</li>
+          </ol>
+          <p class="offline-nota">Voz e foto precisam de internet. Pelo catálogo, dá para montar sem sinal.</p>
+        </div>
+        <div class="offline-tela" id="offline-tela" data-estado="voltou" aria-hidden="true">
+          <div class="ot-topo"><b>Orçamentos</b><span class="ot-sinal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="M12 20h.01"/></svg>Sem conexão desde 14:32</span></div>
+          <ul class="ot-lista">
+            <li><span><b>Rafael</b><small>Revisão de ar split</small></span><span class="ot-dir"><b class="num">R$ 320,00</b></span></li>
+            <li><span><b>Maria do Carmo</b><small>Limpeza de condensador</small></span><span class="ot-dir"><b class="num">R$ 180,00</b></span></li>
+            <li class="ot-novo"><span><b>Beatriz</b><small>Compressor, gás e mão de obra</small></span><span class="ot-dir"><b class="num">R$ 890,00</b><em class="ot-marca">Salvo no aparelho</em></span></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -222,6 +255,36 @@
           </ul>
         </div>
       </div>
+
+      <!-- O LADO DO CLIENTE: o que a Beatriz recebe. Fiel à página de aceite do app
+           (src/app/o/[token] no repositório do app): nome e logo de quem mandou, itens, total,
+           "Aceitar orçamento" e, embaixo, "Ao aceitar, … vê a sua resposta no app."
+           A conversa é genérica de propósito: nenhuma marca de aplicativo de mensagem. -->
+      <div class="cliente" aria-labelledby="titulo-cliente">
+        <div class="cliente-texto">
+          <p class="rotulo">Do lado do cliente</p>
+          <h3 class="titulo-medio" id="titulo-cliente">O que a Beatriz <span class="tom">recebe no celular.</span></h3>
+          <p class="lead">Um link na conversa. Ela abre, vê os itens e o total com a sua logo e aceita com um toque. Você é avisado no app, e o aceite vira ordem de serviço.</p>
+          <a class="btn btn-contorno" data-track="aceite-exemplo" href="exemplo-aceite.html">Aceitar como cliente, no exemplo</a>
+        </div>
+        <div class="cliente-telas" aria-hidden="true">
+          <div class="cl-conversa">
+            <p class="cl-quem">Sua Loja · conversa</p>
+            <p class="cl-balao">Oi, Beatriz! Segue o orçamento da troca do compressor. É só abrir e aceitar por aqui:<span class="cl-link">app.oravio.com.br/o/…</span></p>
+          </div>
+          <div class="cl-pagina">
+            <div class="cl-cabeca"><span class="cl-logo" aria-hidden="true">SL</span><span><b>Sua Loja</b><small>Orçamento para Beatriz</small></span></div>
+            <ul class="cl-itens">
+              <li><span>Compressor 1/5 HP</span><span class="num">R$ 520,00</span></li>
+              <li><span>Carga de gás R134a</span><span class="num">R$ 120,00</span></li>
+              <li><span>Mão de obra: troca e teste</span><span class="num">R$ 250,00</span></li>
+            </ul>
+            <p class="cl-total"><span>Total</span><b class="num">R$ 890,00</b></p>
+            <span class="cl-aceitar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Aceitar orçamento</span>
+            <p class="cl-nota">Ao aceitar, Sua Loja vê a sua resposta no app.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -258,6 +321,50 @@
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/></svg></span><div><b>Calculadora de preço</b><p>Seus custos e o lucro que você quer, para não cobrar no chute.</p></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="m2 2 20 20"/></svg></span><div><b>Funciona sem sinal</b><p>Abre e salva sem internet, e envia quando a conexão volta. Só voz e foto precisam de rede.</p></div></li>
       </ul>
+
+      <!-- CELULAR E COMPUTADOR. O app é um site: abre no navegador do celular (Android ou iPhone),
+           do tablet e do computador, e no celular instala na tela inicial. NÃO prometer loja: o
+           app da Play Store está só em teste fechado (docs/estado-do-produto.md no repositório do
+           app, 18/12) e não há app na App Store. No computador, o registro abre por cima da
+           lista, como folha (PR #288 do app, "folhas empilhadas"). -->
+      <div class="aparelhos" aria-labelledby="titulo-aparelhos">
+        <div class="aparelhos-texto">
+          <p class="rotulo">Celular e computador</p>
+          <h3 class="titulo-medio" id="titulo-aparelhos">Começa no balcão, <span class="tom">termina no computador.</span></h3>
+          <p class="lead">A mesma conta no celular, no tablet e no computador. Abre no navegador, Android ou iPhone, e no celular você instala na tela inicial, como um app. O que salva num aparece no outro.</p>
+        </div>
+        <div class="aparelhos-cena" aria-hidden="true">
+          <div class="ap-pc">
+            <div class="ap-pc-tela">
+              <div class="ap-lista">
+                <p class="ap-titulo">Orçamentos</p>
+                <span class="ap-linha"><b>Rafael</b><i class="num">R$ 320,00</i></span>
+                <span class="ap-linha"><b>Maria do Carmo</b><i class="num">R$ 180,00</i></span>
+                <span class="ap-linha"><b>Beatriz</b><i class="num">R$ 890,00</i></span>
+                <span class="ap-linha"><b>João Paulo</b><i class="num">R$ 1.240,00</i></span>
+              </div>
+              <div class="ap-folha">
+                <p class="ap-folha-topo"><b>Beatriz</b><span class="ap-aceito">Aceito</span></p>
+                <span class="ap-item"><span>Compressor 1/5 HP</span><i class="num">R$ 520,00</i></span>
+                <span class="ap-item"><span>Carga de gás R134a</span><i class="num">R$ 120,00</i></span>
+                <span class="ap-item"><span>Mão de obra: troca e teste</span><i class="num">R$ 250,00</i></span>
+                <span class="ap-total"><span>Total</span><b class="num">R$ 890,00</b></span>
+              </div>
+            </div>
+            <div class="ap-pc-base"></div>
+          </div>
+          <div class="ap-cel">
+            <div class="ap-cel-tela">
+              <p class="ap-folha-topo"><b>Beatriz</b><span class="ap-aceito">Aceito</span></p>
+              <span class="ap-resumo">3 itens · OS aberta</span>
+              <span class="ap-item"><span>Compressor</span><i class="num">R$ 520,00</i></span>
+              <span class="ap-item"><span>Gás R134a</span><i class="num">R$ 120,00</i></span>
+              <span class="ap-item"><span>Mão de obra</span><i class="num">R$ 250,00</i></span>
+              <span class="ap-total"><span>Total</span><b class="num">R$ 890,00</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -397,7 +504,7 @@
     <div class="rodape-fim"><span>© 2026 Oravio. Todos os direitos reservados.</span><span>oravio.com.br</span></div>
   </div>
 </footer>
-<script src="verde.js?v=20261218b" defer></script>
+<script src="verde.js?v=20261218c" defer></script>
 <script src="suporte.js" defer></script>
 <script src="origem.js" defer></script>
 <script src="medicao.js?v=20261218a" defer></script>
