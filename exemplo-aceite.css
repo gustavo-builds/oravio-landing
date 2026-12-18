@@ -6,6 +6,13 @@
    Tudo em rem (régua da landing). Cores dos tokens do estilo.css; o canhoto é papel claro nos
    dois temas, como no app (--color-papel-*), por isso as cores dele são fixas.
    ============================================================ */
+/* PONTE PARA O VISUAL VERDE (18/12/2026): esta página deixou o estilo.css. Os nomes antigos que ela usa
+   apontam agora para os tokens do verde.css, e 1rem volta a valer 10px só aqui. */
+html{font-size:62.5%}
+.ex-pagina{--bg:var(--fundo);--text:var(--texto-1);--muted:var(--texto-2);--line:var(--separador);--superficie:var(--superficie);
+  --surface:var(--superficie-2);--green:var(--acao);--on-green:var(--acao-texto);--green-fill:var(--acao-suave);--green-text:var(--acao-suave-texto);
+  --eyebrow-borda:var(--separador);--anel:var(--destaque);--font-titulo:inherit;--shadow-card:none;--ease-out:var(--ease);font-size:1.6rem}
+.ex-cartao,.ex-confirma{border:1px solid var(--separador)}
 .ex-pagina{background:var(--bg);color:var(--text)}
 
 .ex-aviso{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:1.2rem 2rem;background:var(--green-fill);border-bottom:1px solid var(--eyebrow-borda);font-size:1.4rem;line-height:1.4}
@@ -16,7 +23,7 @@
 .ex-coluna{max-width:58rem;margin:0 auto}
 
 .ex-quem{text-align:center;padding-bottom:2.4rem}
-.ex-quem h1{font-family:var(--font-titulo);font-size:2.6rem;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+.ex-quem h1{font-family:var(--font-titulo);font-size:2.6rem;font-weight:500;line-height:1.2;margin:0;text-wrap:balance}
 .ex-quem p{margin:.4rem 0 0;font-size:1.4rem;color:var(--muted);text-wrap:balance}
 
 .ex-cartao{overflow:hidden;border-radius:2.4rem;background:var(--superficie);box-shadow:var(--shadow-card)}
@@ -42,7 +49,7 @@
 /* O canhoto: papel claro e tintas fixas, nos dois temas. */
 .ex-canhoto{position:relative;padding:2.8rem 2rem 2.4rem;background:#e6f7f1;color:#132420}
 .ex-canhoto .ex-rotulo{color:#5f6e66}
-.ex-total{margin:.4rem 0 0;font-family:var(--font-titulo);font-size:3.4rem;font-weight:700;line-height:1.1;color:#0b7d5c;font-variant-numeric:tabular-nums}
+.ex-total{margin:.4rem 0 0;font-family:var(--font-titulo);font-size:3.4rem;font-weight:500;line-height:1.1;color:#14201b;font-variant-numeric:tabular-nums}
 .ex-canhoto dl{margin:1.6rem 0 0;display:flex;flex-direction:column;gap:1.2rem}
 .ex-canhoto dl div{display:block}
 .ex-canhoto dt{font-size:1.2rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5f6e66}
@@ -73,7 +80,7 @@
 .ex-aceito .ex-item-nome{font-weight:600}
 
 .ex-depois{margin-top:3.2rem;padding-top:2.4rem;border-top:1px solid var(--line)}
-.ex-depois h2{font-family:var(--font-titulo);font-size:2.2rem;font-weight:600;line-height:1.25;margin:0}
+.ex-depois h2{font-family:var(--font-titulo);font-size:2.2rem;font-weight:500;line-height:1.25;margin:0}
 .ex-depois p{margin:1.2rem 0 0;font-size:1.6rem;text-wrap:pretty}
 .ex-depois .btn{margin-top:2rem;width:100%;min-height:5.2rem}
 .ex-depois .ex-apoio{text-align:center}

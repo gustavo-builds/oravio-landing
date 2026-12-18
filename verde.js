@@ -1,0 +1,158 @@
+/* O script do visual verde (18/12/2026), o mesmo em todas as páginas.
+   Cada parte só liga se a peça existir na página. Sem JavaScript, tudo continua legível:
+   o cartão fica em dezembro, a demonstração mostra o orçamento pronto e os planos ficam no mensal.
+   Nada roda em laço: cada movimento acontece uma vez, por toque. Com "reduzir movimento",
+   as trocas são instantâneas. */
+(function () {
+  'use strict';
+  var reduzido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  document.documentElement.classList.add('js');
+
+  /* ---- topo: menu do celular e a linha que aparece ao rolar ---- */
+  var topo = $('.topo'), botao = $('.menu-botao'), menu = $('#menu');
+  if (botao && menu) {
+    botao.addEventListener('click', function () {
+      var abrir = botao.getAttribute('aria-expanded') !== 'true';
+      botao.setAttribute('aria-expanded', String(abrir));
+      botao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+      menu.hidden = !abrir;
+    });
+    $$('a', menu).forEach(function (a) {
+      a.addEventListener('click', function () { botao.setAttribute('aria-expanded', 'false'); menu.hidden = true; });
+    });
+  }
+  if (topo) {
+    var marcaRolagem = function () { topo.classList.toggle('rolou', window.scrollY > 8); };
+    window.addEventListener('scroll', marcaRolagem, { passive: true });
+    marcaRolagem();
+  }
+
+  /* ---- cartão-herói: trocar o mês de exemplo ---- */
+  var cartao = $('#cartao');
+  if (cartao) {
+    var meses = [
+      { nome: 'Novembro', inteiro: '32.760', variacao: '↑ 12% vs outubro · mês fechado',
+        meta: 'Ticket médio de <strong>R$ 840</strong> · 39 serviços fechados no mês',
+        barras: [42, 56, 64, 54, 70, 60, 76, 66, 82, 72, 86, 78, 92, 84], hoje: 31,
+        fiado: 'R$ 640,00', fiadoSub: 'Maria do Carmo · há 9 dias',
+        os: '4 para entregar', osSub: 'entregas da semana fechadas',
+        aceite: 'Rafael aceitou', aceiteSub: 'OS aberta · entrega na segunda' },
+      { nome: 'Dezembro', inteiro: '38.640', variacao: '↑ 18% vs novembro · dia 18 ainda',
+        meta: 'Ticket médio de <strong>R$ 920</strong> · 42 serviços fechados em 18 dias',
+        barras: [48, 62, 55, 74, 66, 82, 60, 90, 72, 96, 80, 92, 86, 100], hoje: 18,
+        fiado: 'R$ 890,00', fiadoSub: 'Beatriz · há 5 dias',
+        os: '5 para entregar', osSub: '3 entregas até sexta',
+        aceite: 'Beatriz aceitou', aceiteSub: 'OS aberta · entrega amanhã' }
+    ];
+    var atual = 1;
+    var montante = $('.montante', cartao), barras = $$('.barras i', cartao), dias = $$('.dias i', cartao);
+    var antes = $('#mes-antes'), depois = $('#mes-depois');
+    var poe = function (id, texto, html) { var el = $('#' + id); if (el) { if (html) el.innerHTML = texto; else el.textContent = texto; } };
+    var aplica = function (i) {
+      atual = i;
+      var m = meses[i];
+      poe('mes-nome', m.nome); poe('c-inteiro', m.inteiro); poe('c-variacao', m.variacao); poe('c-meta', m.meta, true);
+      poe('c-fiado', m.fiado); poe('c-fiado-sub', m.fiadoSub); poe('c-os', m.os); poe('c-os-sub', m.osSub);
+      poe('c-aceite', m.aceite); poe('c-aceite-sub', m.aceiteSub);
+      var maior = Math.max.apply(null, m.barras);
+      barras.forEach(function (b, k) { b.style.setProperty('--h', m.barras[k] + '%'); b.classList.toggle('maior', m.barras[k] === maior); });
+      dias.forEach(function (d, k) { var dia = k + 1; d.className = dia === m.hoje ? 'hoje' : (dia < m.hoje ? 'foi' : ''); });
+      antes.disabled = i === 0; depois.disabled = i === meses.length - 1;
+    };
+    var troca = function (i) {
+      if (i === atual || i < 0 || i >= meses.length) return;
+      if (reduzido) { aplica(i); return; }
+      montante.classList.add('trocando');
+      setTimeout(function () { aplica(i); montante.classList.remove('trocando'); }, 200);
+    };
+    antes.addEventListener('click', function () { troca(atual - 1); });
+    depois.addEventListener('click', function () { troca(atual + 1); });
+    aplica(atual);
+  }
+
+  /* ---- demonstração: texto, áudio ou foto viram o mesmo orçamento de exemplo ---- */
+  var demo = $('#demo');
+  if (demo) {
+    var resultado = $('#resultado'), montando = $('#montando'), espera = null;
+    var esconde = function () { resultado.hidden = true; resultado.classList.remove('entrou'); };
+    var monta = function () {
+      esconde();
+      montando.classList.add('ativo');
+      clearTimeout(espera);
+      espera = setTimeout(function () {
+        montando.classList.remove('ativo');
+        resultado.hidden = false;
+        if (!reduzido) { void resultado.offsetWidth; resultado.classList.add('entrou'); }
+        resultado.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'nearest' });
+      }, reduzido ? 50 : 800);
+      if (window.umami && typeof window.umami.track === 'function') window.umami.track('demo', { secao: 'demonstracao' });
+    };
+    esconde();
+    /* as abas */
+    var abas = $$('[role="tab"]', demo);
+    var escolhe = function (aba) {
+      abas.forEach(function (a) {
+        var sim = a === aba;
+        a.setAttribute('aria-selected', String(sim));
+        a.tabIndex = sim ? 0 : -1;
+        $('#' + a.getAttribute('aria-controls')).hidden = !sim;
+      });
+      esconde(); paraGravacao();
+    };
+    abas.forEach(function (a, k) {
+      a.addEventListener('click', function () { escolhe(a); });
+      a.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? k + 1 : e.key === 'ArrowLeft' ? k - 1 : null;
+        if (n === null) return;
+        e.preventDefault();
+        var alvo = abas[(n + abas.length) % abas.length]; escolhe(alvo); alvo.focus();
+      });
+    });
+    $$('[data-montar]', demo).forEach(function (b) { b.addEventListener('click', monta); });
+    /* o áudio, simulado: ninguém precisa dar permissão ao microfone para ver a prova */
+    var gravador = $('#gravador'), tempo = $('#tempo'), estado = $('#estado'), relogio = null, fim = null;
+    var paraGravacao = function () {
+      clearInterval(relogio); clearTimeout(fim);
+      if (!gravador) return;
+      gravador.classList.remove('gravando', 'cancelando');
+      tempo.textContent = '0:00'; estado.textContent = 'Pronto para gravar';
+    };
+    var grava = function (cancelar) {
+      paraGravacao(); esconde();
+      var s = 0;
+      gravador.classList.add('gravando');
+      estado.textContent = 'Gravando…';
+      relogio = setInterval(function () { s++; tempo.textContent = '0:0' + Math.min(s, 9); }, 1000);
+      fim = setTimeout(function () {
+        clearInterval(relogio);
+        if (cancelar) {
+          gravador.classList.add('cancelando');
+          estado.textContent = 'Deslizou: áudio cancelado, nada foi enviado';
+          setTimeout(function () { gravador.classList.remove('gravando', 'cancelando'); tempo.textContent = '0:00'; }, reduzido ? 0 : 900);
+        } else {
+          gravador.classList.remove('gravando');
+          estado.textContent = 'Soltou: montando o orçamento';
+          monta();
+        }
+      }, reduzido ? 300 : 2600);
+    };
+    var bGrava = $('#simular-gravacao'), bCancela = $('#simular-cancelamento');
+    if (bGrava) bGrava.addEventListener('click', function () { grava(false); });
+    if (bCancela) bCancela.addEventListener('click', function () { grava(true); });
+  }
+
+  /* ---- planos: mensal ou anual ---- */
+  var ciclo = $('#ciclo');
+  if (ciclo) {
+    var botoes = $$('button', ciclo);
+    botoes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var anual = b.getAttribute('data-ciclo') === 'anual';
+        botoes.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        $$('[data-mensal]').forEach(function (el) { el.textContent = el.getAttribute(anual ? 'data-anual' : 'data-mensal'); });
+      });
+    });
+  }
+})();

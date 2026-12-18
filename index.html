@@ -2,17 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oravio — Orçamentos e Ordens de Serviço pelo celular</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b100e" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Orçamentos e Ordens de Serviço para oficinas, assistências e prestadores. Monte o orçamento na hora, mande com a sua logo pelo WhatsApp e acompanhe a OS até a entrega. Comece grátis e teste o Pro por 7 dias.">
-<meta property="og:title" content="Oravio — Orçamentos e Ordens de Serviço">
-<meta property="og:description" content="Do pedido ao serviço entregue, direto pelo celular. Comece grátis e teste o Pro por 7 dias.">
+<meta name="theme-color" content="#f4f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1a16" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Fale o pedido e o orçamento sai pronto, com peça, mão de obra e os preços da sua tabela. Aprovou, vira ordem de serviço até a entrega. Para oficina, assistência técnica, ar-condicionado e eletricista. Teste o Pro por 7 dias, sem cartão.">
+<meta property="og:title" content="Oravio — Fale o pedido. O orçamento sai pronto.">
+<meta property="og:description" content="Orçamento por voz, texto ou foto com os preços da sua tabela, link para o cliente aceitar e ordem de serviço até a entrega. Teste o Pro por 7 dias, sem cartão.">
 <meta property="og:url" content="https://oravio.com.br">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -24,9 +24,10 @@
 <meta property="og:image:alt" content="O cliente perguntou quanto fica? Mande o orçamento pronto, na hora. Ao lado, a pergunta no WhatsApp e a folha do orçamento">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://oravio.com.br/">
-<!-- Dados estruturados: ajudam o Google a entender "Oravio" como marca (não só como
-     palavra na página) e são a base do Painel de Conhecimento. O sameAs liga a marca
-     ao Instagram oficial. -->
+<link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="verde.css?v=20261218a">
+<!-- Medição de visitas (Umami, sem cookies). O ID não é segredo. Toques nos botões: medicao.js. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="9f0b3a62-4182-475e-bf6d-a09412da9a50" data-domains="oravio.com.br,www.oravio.com.br"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -62,272 +63,341 @@
   ]
 }
 </script>
-<link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="inicio.css?v=20261216r">
-<link rel="stylesheet" href="lava.css?v=20261216r">
-<link rel="stylesheet" href="funcoes.css?v=20261216r">
-<link rel="stylesheet" href="aparelhos.css?v=20261216t">
-<link rel="stylesheet" href="mov.css?v=20261216r">
-<link rel="stylesheet" href="sistema-a.css?v=20261216d">
-<!-- Com JavaScript, a revelação ao rolar e os movimentos entram em cena; sem ele, tudo já aparece. -->
-<script>document.documentElement.classList.add('js')</script>
-<!-- MEDIÇÃO DE VISITAS (Umami Cloud, sem cookies). -->
-<script defer src="https://cloud.umami.is/script.js" data-website-id="9f0b3a62-4182-475e-bf6d-a09412da9a50" data-domains="oravio.com.br,www.oravio.com.br"></script>
 </head>
 <body>
-
-<!-- TOPO: por cima da forma verde do herói. O último item é uma aba clara, como no modelo. -->
-<header class="lv-topo">
-  <div class="wrap lv-topo-dentro">
-<a href="#" class="marca" aria-label="Oravio, página inicial"><svg width="30" height="30" viewBox="0 0 512 512" aria-hidden="true"><path d="M 115.2 0 L 396.8 0 C 460.5056 0 512 51.4944 512 115.2 L 512 396.8 C 512 460.5056 460.5056 512 396.8 512 L 115.2 512 C 51.4944 512 0 460.5056 0 396.8 L 0 115.2 C 0 51.4944 51.4944 0 115.2 0 Z" fill="#18b98a"></path><rect x="120.7" y="137.2" width="102.6" height="153.6" rx="12" fill="#ffffff"></rect><rect x="281.8" y="54.5" width="102.6" height="236.2" rx="12" fill="#ffffff"></rect><path d="M56 299 C156 480 356 480 456 299 C356 404 156 404 56 299 Z" fill="#ffffff"></path></svg> <svg viewBox="76 464 250.181 62.823" width="82.27" height="20.66" fill="none" aria-hidden="true"><path d="M100.233 480.592C103.887 480.592 107.129 481.184 109.959 482.367C112.841 483.499 115.285 485.068 117.292 487.075C119.299 489.082 120.842 491.424 121.923 494.1C123.003 496.724 123.544 499.503 123.544 502.436V504.211C123.544 507.093 123.029 509.846 122 512.471C120.971 515.043 119.453 517.333 117.446 519.34C115.491 521.347 113.072 522.942 110.19 524.126C107.309 525.258 103.99 525.823 100.233 525.823C96.5285 525.823 93.2351 525.258 90.3535 524.126C87.4719 522.942 85.0274 521.347 83.0205 519.34C81.0653 517.333 79.5731 515.043 78.5439 512.471C77.5148 509.846 77 507.093 77 504.211V502.436C77 499.503 77.5148 496.724 78.5439 494.1C79.6246 491.424 81.168 489.082 83.1748 487.075C85.2331 485.068 87.7034 483.499 90.585 482.367C93.4666 481.184 96.6828 480.592 100.233 480.592ZM100.233 491.012C97.9693 491.012 96.0138 491.552 94.3672 492.633C92.7205 493.713 91.4598 495.181 90.585 497.033C89.7617 498.834 89.3496 500.944 89.3496 503.362C89.3496 505.626 89.7617 507.685 90.585 509.537C91.4083 511.39 92.6434 512.83 94.29 513.859C95.9367 514.889 97.9178 515.403 100.233 515.403C102.652 515.403 104.659 514.889 106.254 513.859C107.849 512.83 109.059 511.39 109.882 509.537C110.757 507.685 111.194 505.626 111.194 503.362C111.194 500.944 110.757 498.834 109.882 497.033C109.007 495.181 107.746 493.713 106.1 492.633C104.504 491.552 102.549 491.012 100.233 491.012Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path><path d="M179.71 481.363C184.032 481.363 187.661 481.981 190.594 483.216C193.578 484.451 195.842 486.329 197.386 488.851C198.929 491.321 199.701 494.511 199.701 498.422V524.357H189.898V516.205C189.554 517.292 189.117 518.285 188.586 519.186C187.454 521.192 185.859 522.736 183.801 523.816C181.794 524.897 179.324 525.438 176.391 525.438C173.355 525.437 170.679 524.897 168.363 523.816C166.099 522.736 164.324 521.192 163.037 519.186C161.751 517.127 161.107 514.683 161.107 511.853C161.107 508.765 161.906 506.243 163.501 504.288C165.096 502.281 167.334 500.815 170.216 499.889C173.097 498.911 176.416 498.422 180.173 498.422H187.814V498.268C187.814 496.106 187.3 494.486 186.271 493.405C185.241 492.325 183.595 491.784 181.331 491.784C180.199 491.784 178.706 491.81 176.854 491.861C175.001 491.913 173.097 491.99 171.142 492.093C169.186 492.196 167.411 492.298 165.816 492.401V481.981C167 481.879 168.389 481.776 169.984 481.673C171.579 481.57 173.226 481.492 174.924 481.44C176.622 481.389 178.218 481.363 179.71 481.363ZM180.096 505.292C177.934 505.292 176.262 505.832 175.078 506.913C173.946 507.942 173.381 509.357 173.381 511.158C173.381 512.856 173.946 514.246 175.078 515.326C176.262 516.355 177.934 516.87 180.096 516.87C181.485 516.87 182.72 516.638 183.801 516.175C184.933 515.66 185.859 514.811 186.579 513.628C187.299 512.444 187.712 510.798 187.814 508.688V505.292H180.096Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path><path d="M158.252 492.17H155.165C151.769 492.17 149.144 493.096 147.292 494.948C145.439 496.749 144.513 499.375 144.513 502.822V524.357H132.163V482.059H141.966V496.02C142.435 492.034 143.619 488.821 145.517 486.381C148.09 483.139 151.795 481.519 156.632 481.519H158.252V492.17Z" fill="currentColor"></path><path d="M226.687 514.091H228.513L236.287 482.059H248.174L237.213 524.357H217.607L204.949 482.059H217.685L226.687 514.091Z" fill="currentColor"></path><path d="M301.87 480.592C305.524 480.592 308.766 481.184 311.596 482.367C314.477 483.499 316.922 485.068 318.929 487.075C320.936 489.082 322.479 491.424 323.56 494.1C324.64 496.724 325.181 499.503 325.181 502.436V504.211C325.181 507.093 324.666 509.846 323.637 512.471C322.608 515.043 321.09 517.333 319.083 519.34C317.128 521.347 314.709 522.942 311.827 524.126C308.946 525.258 305.626 525.823 301.87 525.823C298.165 525.823 294.872 525.258 291.99 524.126C289.109 522.942 286.664 521.347 284.657 519.34C282.702 517.333 281.21 515.043 280.181 512.471C279.151 509.846 278.637 507.093 278.637 504.211V502.436C278.637 499.503 279.152 496.724 280.181 494.1C281.261 491.424 282.805 489.082 284.812 487.075C286.87 485.068 289.34 483.499 292.222 482.367C295.103 481.184 298.32 480.592 301.87 480.592ZM296.004 492.633C297.651 491.552 299.606 491.012 301.87 491.012C304.186 491.012 306.141 491.552 307.736 492.633C309.383 493.713 310.644 495.181 311.519 497.033C312.393 498.834 312.831 500.944 312.831 503.362C312.831 505.626 312.393 507.685 311.519 509.537C310.695 511.39 309.486 512.83 307.891 513.859C306.295 514.888 304.289 515.403 301.87 515.403C299.555 515.403 297.573 514.889 295.927 513.859C294.28 512.83 293.045 511.39 292.222 509.537C291.398 507.685 290.987 505.626 290.987 503.362C290.987 500.944 291.398 498.834 292.222 497.033C293.096 495.181 294.357 493.713 296.004 492.633Z" fill="#18b98a" fill-rule="evenodd" clip-rule="evenodd"></path><path d="M269.839 524.357H257.489V491.167H251.854V482.059H269.839V524.357Z" fill="#18b98a"></path><path d="M262.274 465C264.59 465 266.289 465.618 267.369 466.853C268.501 468.036 269.067 469.58 269.067 471.483C269.067 473.336 268.501 474.88 267.369 476.115C266.289 477.299 264.59 477.891 262.274 477.891C259.959 477.891 258.235 477.299 257.103 476.115C256.022 474.88 255.481 473.336 255.481 471.483C255.482 469.58 256.022 468.036 257.103 466.853C258.235 465.618 259.959 465 262.274 465Z" fill="#18b98a"></path></svg></a>
-    <nav class="lv-menu" aria-label="Principal">
-      <a href="#funcoes">Como funciona</a>
-      <a href="#tela-link">Recursos</a>
-      <a href="#ramos">Para quem é</a>
-      <a href="planos.html">Planos</a>
-      <a href="ajuda.html">Ajuda</a>
-      <a href="https://app.oravio.com.br" class="lv-aba">Entrar</a>
-    </nav>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap topo-dentro">
+    <a href="index.html" class="marca" aria-label="Oravio, página inicial"><svg width="30" height="30" viewBox="0 0 512 512" aria-hidden="true"><path d="M 115.2 0 L 396.8 0 C 460.5056 0 512 51.4944 512 115.2 L 512 396.8 C 512 460.5056 460.5056 512 396.8 512 L 115.2 512 C 51.4944 512 0 460.5056 0 396.8 L 0 115.2 C 0 51.4944 51.4944 0 115.2 0 Z" fill="#18b98a"></path><rect x="120.7" y="137.2" width="102.6" height="153.6" rx="12" fill="#ffffff"></rect><rect x="281.8" y="54.5" width="102.6" height="236.2" rx="12" fill="#ffffff"></rect><path d="M56 299 C156 480 356 480 456 299 C356 404 156 404 56 299 Z" fill="#ffffff"></path></svg> <svg viewBox="76 464 250.181 62.823" width="82.27" height="20.66" fill="none" aria-hidden="true"><path d="M100.233 480.592C103.887 480.592 107.129 481.184 109.959 482.367C112.841 483.499 115.285 485.068 117.292 487.075C119.299 489.082 120.842 491.424 121.923 494.1C123.003 496.724 123.544 499.503 123.544 502.436V504.211C123.544 507.093 123.029 509.846 122 512.471C120.971 515.043 119.453 517.333 117.446 519.34C115.491 521.347 113.072 522.942 110.19 524.126C107.309 525.258 103.99 525.823 100.233 525.823C96.5285 525.823 93.2351 525.258 90.3535 524.126C87.4719 522.942 85.0274 521.347 83.0205 519.34C81.0653 517.333 79.5731 515.043 78.5439 512.471C77.5148 509.846 77 507.093 77 504.211V502.436C77 499.503 77.5148 496.724 78.5439 494.1C79.6246 491.424 81.168 489.082 83.1748 487.075C85.2331 485.068 87.7034 483.499 90.585 482.367C93.4666 481.184 96.6828 480.592 100.233 480.592ZM100.233 491.012C97.9693 491.012 96.0138 491.552 94.3672 492.633C92.7205 493.713 91.4598 495.181 90.585 497.033C89.7617 498.834 89.3496 500.944 89.3496 503.362C89.3496 505.626 89.7617 507.685 90.585 509.537C91.4083 511.39 92.6434 512.83 94.29 513.859C95.9367 514.889 97.9178 515.403 100.233 515.403C102.652 515.403 104.659 514.889 106.254 513.859C107.849 512.83 109.059 511.39 109.882 509.537C110.757 507.685 111.194 505.626 111.194 503.362C111.194 500.944 110.757 498.834 109.882 497.033C109.007 495.181 107.746 493.713 106.1 492.633C104.504 491.552 102.549 491.012 100.233 491.012Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path><path d="M179.71 481.363C184.032 481.363 187.661 481.981 190.594 483.216C193.578 484.451 195.842 486.329 197.386 488.851C198.929 491.321 199.701 494.511 199.701 498.422V524.357H189.898V516.205C189.554 517.292 189.117 518.285 188.586 519.186C187.454 521.192 185.859 522.736 183.801 523.816C181.794 524.897 179.324 525.438 176.391 525.438C173.355 525.437 170.679 524.897 168.363 523.816C166.099 522.736 164.324 521.192 163.037 519.186C161.751 517.127 161.107 514.683 161.107 511.853C161.107 508.765 161.906 506.243 163.501 504.288C165.096 502.281 167.334 500.815 170.216 499.889C173.097 498.911 176.416 498.422 180.173 498.422H187.814V498.268C187.814 496.106 187.3 494.486 186.271 493.405C185.241 492.325 183.595 491.784 181.331 491.784C180.199 491.784 178.706 491.81 176.854 491.861C175.001 491.913 173.097 491.99 171.142 492.093C169.186 492.196 167.411 492.298 165.816 492.401V481.981C167 481.879 168.389 481.776 169.984 481.673C171.579 481.57 173.226 481.492 174.924 481.44C176.622 481.389 178.218 481.363 179.71 481.363ZM180.096 505.292C177.934 505.292 176.262 505.832 175.078 506.913C173.946 507.942 173.381 509.357 173.381 511.158C173.381 512.856 173.946 514.246 175.078 515.326C176.262 516.355 177.934 516.87 180.096 516.87C181.485 516.87 182.72 516.638 183.801 516.175C184.933 515.66 185.859 514.811 186.579 513.628C187.299 512.444 187.712 510.798 187.814 508.688V505.292H180.096Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path><path d="M158.252 492.17H155.165C151.769 492.17 149.144 493.096 147.292 494.948C145.439 496.749 144.513 499.375 144.513 502.822V524.357H132.163V482.059H141.966V496.02C142.435 492.034 143.619 488.821 145.517 486.381C148.09 483.139 151.795 481.519 156.632 481.519H158.252V492.17Z" fill="currentColor"></path><path d="M226.687 514.091H228.513L236.287 482.059H248.174L237.213 524.357H217.607L204.949 482.059H217.685L226.687 514.091Z" fill="currentColor"></path><path d="M301.87 480.592C305.524 480.592 308.766 481.184 311.596 482.367C314.477 483.499 316.922 485.068 318.929 487.075C320.936 489.082 322.479 491.424 323.56 494.1C324.64 496.724 325.181 499.503 325.181 502.436V504.211C325.181 507.093 324.666 509.846 323.637 512.471C322.608 515.043 321.09 517.333 319.083 519.34C317.128 521.347 314.709 522.942 311.827 524.126C308.946 525.258 305.626 525.823 301.87 525.823C298.165 525.823 294.872 525.258 291.99 524.126C289.109 522.942 286.664 521.347 284.657 519.34C282.702 517.333 281.21 515.043 280.181 512.471C279.151 509.846 278.637 507.093 278.637 504.211V502.436C278.637 499.503 279.152 496.724 280.181 494.1C281.261 491.424 282.805 489.082 284.812 487.075C286.87 485.068 289.34 483.499 292.222 482.367C295.103 481.184 298.32 480.592 301.87 480.592ZM296.004 492.633C297.651 491.552 299.606 491.012 301.87 491.012C304.186 491.012 306.141 491.552 307.736 492.633C309.383 493.713 310.644 495.181 311.519 497.033C312.393 498.834 312.831 500.944 312.831 503.362C312.831 505.626 312.393 507.685 311.519 509.537C310.695 511.39 309.486 512.83 307.891 513.859C306.295 514.888 304.289 515.403 301.87 515.403C299.555 515.403 297.573 514.889 295.927 513.859C294.28 512.83 293.045 511.39 292.222 509.537C291.398 507.685 290.987 505.626 290.987 503.362C290.987 500.944 291.398 498.834 292.222 497.033C293.096 495.181 294.357 493.713 296.004 492.633Z" fill="#18b98a" fill-rule="evenodd" clip-rule="evenodd"></path><path d="M269.839 524.357H257.489V491.167H251.854V482.059H269.839V524.357Z" fill="#18b98a"></path><path d="M262.274 465C264.59 465 266.289 465.618 267.369 466.853C268.501 468.036 269.067 469.58 269.067 471.483C269.067 473.336 268.501 474.88 267.369 476.115C266.289 477.299 264.59 477.891 262.274 477.891C259.959 477.891 258.235 477.299 257.103 476.115C256.022 474.88 255.481 473.336 255.481 471.483C255.482 469.58 256.022 468.036 257.103 466.853C258.235 465.618 259.959 465 262.274 465Z" fill="#18b98a"></path></svg></a>
+    <nav class="topo-links" aria-label="Principal"><a href="index.html#como-funciona" aria-current="page">Como funciona</a><a href="planos.html">Planos</a><a href="ordem-de-servico.html">Ordem de serviço</a><a href="ajuda.html">Ajuda</a></nav>
+    <div class="topo-acoes">
+      <a class="btn btn-leve" href="https://app.oravio.com.br/login">Entrar</a>
+      <a class="btn btn-primario" data-track="cta-signup" href="https://app.oravio.com.br/cadastro">Testar por 7 dias</a>
+      <button type="button" class="menu-botao" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+    </div>
   </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden><a href="index.html#como-funciona">Como funciona</a><a href="planos.html">Planos</a><a href="ordem-de-servico.html">Ordem de serviço</a><a href="ajuda.html">Ajuda</a><a href="https://app.oravio.com.br/login">Entrar</a><a class="btn btn-primario" data-track="cta-signup" href="https://app.oravio.com.br/cadastro">Testar por 7 dias</a></nav>
 </header>
+<main id="conteudo">
 
-<main>
-  <!-- 1 · FUNÇÕES, no molde de telas que encaixam na rolagem: o celular fica fixo no meio e cada tela que passa
-       troca o vídeo dentro dele. Os vídeos são o app de verdade gravado contra dados fictícios (Frio Certo
-       Climatização). Sem JS, cada tela mostra o pôster do seu momento principal. -->
-  <section class="hm" id="funcoes" aria-label="O que o Oravio faz">
-    <div class="hm-palco" aria-hidden="true">
-      <div class="hm-fone">
-        <div class="hm-vidro">
-          <div class="hm-vista atual" data-n="orcamento"><picture><source srcset="funcao-orcamento-claro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-orcamento-escuro.webp" width="600" height="1300" alt=""></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-          <div class="hm-vista" data-n="link"><picture><source srcset="funcao-link-claro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-link-escuro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-          <div class="hm-vista" data-n="os"><picture><source srcset="funcao-os-claro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-os-escuro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-          <div class="hm-vista" data-n="calc"><picture><source srcset="funcao-calc-claro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-calc-escuro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-          <div class="hm-vista" data-n="caderno"><picture><source srcset="funcao-caderno-claro.webp" media="(prefers-color-scheme: dark)"><img src="funcao-caderno-escuro.webp" width="600" height="1300" alt="" loading="lazy"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-          <div class="hm-status"><b>9:30</b><i class="hm-ilha"></i><span class="hm-icones"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div>
+  <!-- 1. O HERÓI. O Início do app, ampliado. Os números são de EXEMPLO, e o rótulo "valores de
+       exemplo" fica dentro do cartão, colado neles, em qualquer largura: sem o rótulo à vista,
+       R$ 38.640 vira promessa de renda. Contas: 920 × 42 = 38.640 (dezembro, dia 18) e
+       840 × 39 = 32.760 (novembro). O fiado da Beatriz (R$ 890) é o mesmo orçamento da demonstração.
+       Sem JavaScript, o cartão fica parado em dezembro. -->
+  <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+    <div class="wrap">
+      <div class="hero-intro">
+        <h1 id="titulo-hero">Fale o pedido.<br>O orçamento <span class="tom">sai pronto.</span></h1>
+        <div>
+          <p class="hero-sub">No balcão ou na casa do cliente, você fala e o Oravio monta o orçamento com peça, mão de obra e <strong>os preços da sua tabela</strong>. Aprovou, vira ordem de serviço até a entrega, sem formulário e sem planilha.</p>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sem cartão para testar</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>7 dias de Pro, com tudo liberado</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Básico de R$ 0 para conhecer</li>
+          </ul>
         </div>
       </div>
-    </div>
 
-    <div class="hm-telas">
-      <article class="hm-tela" id="tela-orcamento" data-n="orcamento">
-        <div class="wrap hm-grade">
-          <div class="hm-texto">
-            <p class="lv-marco"><span>01</span> · Orçamento por voz</p>
-            <h1>Feche em segundos, <em>não dias</em>.</h1>
-            <p class="hm-sub">App de orçamento e <span class="hm-longo">ordem de serviço</span><span class="hm-curto">OS</span> para oficina, assistência, elétrica, ar-condicionado e salão.</p>
-            <p class="hm-desc">Fale o pedido do cliente. O Oravio monta o orçamento com os preços da sua tabela, e você manda o PDF com a sua logo pelo WhatsApp.</p>
-            <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula" id="heroi-acao">Testar por 7 dias</a>
-            <p class="lv-garantia">Crie a conta grátis e ative o teste do Pro quando quiser, sem cartão. Depois, assine ou siga no Básico.</p>
+      <div class="cartao" id="cartao" role="group" aria-label="Exemplo do Início do app: faturamento de uma oficina fictícia">
+        <div class="cartao-topo">
+          <div class="seletor-mes">
+            <button type="button" id="mes-antes" aria-label="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <span class="mes-nome" id="mes-nome" aria-live="polite">Dezembro</span>
+            <button type="button" id="mes-depois" aria-label="Próximo mês" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
-          <ul class="hm-notas">
-            <li data-em="2"><b>Voz, texto ou foto</b><span>Conte do jeito que o cliente pediu, sem formulário.</span></li>
-            <li data-em="6"><b>Preço da sua tabela</b><span>Cada item sai do seu catálogo. Nada é inventado.</span></li>
-          </ul>
+          <span class="exemplo">valores de exemplo</span>
         </div>
-      </article>
+        <div class="cartao-meio">
+          <div>
+            <p class="cartao-rotulo">Faturamento do mês <span class="variacao num" id="c-variacao">↑ 18% vs novembro · dia 18 ainda</span></p>
+            <p class="montante num"><span class="moeda">R$</span><span class="inteiro" id="c-inteiro">38.640</span><span class="centavos">,00</span></p>
+            <p class="cartao-meta" id="c-meta">Ticket médio de <strong>R$ 920</strong> · 42 serviços fechados em 18 dias</p>
+          </div>
+          <div aria-hidden="true">
+            <div class="barras"><i style="--h:48%"></i><i style="--h:62%"></i><i style="--h:55%"></i><i style="--h:74%"></i><i style="--h:66%"></i><i style="--h:82%"></i><i style="--h:60%"></i><i style="--h:90%"></i><i style="--h:72%"></i><i style="--h:96%"></i><i style="--h:80%"></i><i style="--h:92%"></i><i style="--h:86%"></i><i style="--h:100%" class="maior"></i></div>
+            <div class="barras-legenda"><span>dia 1</span><span>hoje</span></div>
+          </div>
+        </div>
+        <div class="dias" aria-hidden="true"><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="foi"></i><i class="hoje"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="cartao-pe">
+          <p class="chip receber"><span class="chip-rotulo">Fiado a receber</span><span class="chip-valor num" id="c-fiado">R$ 890,00</span><span class="chip-sub" id="c-fiado-sub">Beatriz · há 5 dias</span></p>
+          <p class="chip"><span class="chip-rotulo">Ordens de serviço</span><span class="chip-valor" id="c-os">5 para entregar</span><span class="chip-sub" id="c-os-sub">3 entregas até sexta</span></p>
+          <p class="chip"><span class="chip-rotulo">Último aceite</span><span class="chip-valor" id="c-aceite">Beatriz aceitou</span><span class="chip-sub" id="c-aceite-sub">OS aberta · entrega amanhã</span></p>
+        </div>
+      </div>
 
-      <article class="hm-tela" id="tela-link" data-n="link">
-        <div class="wrap hm-grade">
-          <div class="hm-texto">
-            <p class="lv-marco"><span>02</span> · Link de aceite <span class="lv-pro">Pro</span></p>
-            <h2>O cliente aceita <em>no celular</em>.</h2>
-            <p class="hm-desc">Mande o link. Ele abre, confere item por item e aprova com um toque. Você fica sabendo na hora, sem cobrar resposta.</p>
-            <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula">Testar por 7 dias</a>
-          </div>
-          <ul class="hm-notas">
-            <li data-em="0.2"><b>Com a sua marca</b><span>Nome, contato, total e validade logo no topo.</span></li>
-            <li data-em="7"><b>Aviso quando ele abre</b><span>O app mostra quem viu e quem aceitou. <a data-track="aceite-exemplo" href="exemplo-aceite.html">Ver um exemplo</a></span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="hm-tela" id="tela-os" data-n="os">
-        <div class="wrap hm-grade">
-          <div class="hm-texto">
-            <p class="lv-marco"><span>03</span> · Ordem de serviço <span class="lv-pro">Pro</span></p>
-            <h2>Do aceite <em>à entrega</em>.</h2>
-            <p class="hm-desc">Aprovado, o orçamento vira OS. Você marca cada etapa e o cliente acompanha pelo link, sem ligar para perguntar.</p>
-            <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula">Testar por 7 dias</a>
-          </div>
-          <ul class="hm-notas">
-            <li data-em="2.8"><b>Etapa com um toque</b><span>Em serviço, pronto e entregue, direto da lista de serviços.</span></li>
-            <li data-em="8.6"><b>Fotos e checklist</b><span>O cliente vê como o serviço chegou e o que foi conferido. <a href="ordem-de-servico.html">Conhecer a OS</a></span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="hm-tela" id="tela-calc" data-n="calc">
-        <div class="wrap hm-grade">
-          <div class="hm-texto">
-            <p class="lv-marco"><span>04</span> · Calculadora de preço</p>
-            <h2>Cobre o preço <em>certo</em>.</h2>
-            <p class="hm-desc">Diga quanto gasta, quanto tempo leva e quanto quer ganhar. O Oravio mostra o preço e até onde dá para dar desconto sem prejuízo.</p>
-            <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula">Testar por 7 dias</a>
-          </div>
-          <ul class="hm-notas">
-            <li data-em="0.8"><b>Seu custo e seu tempo</b><span>Material, peças e as horas que o serviço leva. O resto o Oravio calcula.</span></li>
-            <li data-em="11"><b>Desconto com limite</b><span>Você vê para onde vai cada real e o valor abaixo do qual o serviço dá prejuízo.</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="hm-tela" id="tela-caderno" data-n="caderno">
-        <div class="wrap hm-grade">
-          <div class="hm-texto">
-            <p class="lv-marco"><span>05</span> · Caderno do fiado</p>
-            <h2>Quem deve, <em>quanto e desde quando</em>.</h2>
-            <p class="hm-desc">Cada cliente tem o seu caderno. Recebeu uma parte? Anote, e o saldo se ajusta na hora.</p>
-            <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula">Testar por 7 dias</a>
-          </div>
-          <ul class="hm-notas">
-            <li data-em="0.2"><b>Saldo numa olhada</b><span>A lista de clientes já mostra quem está devendo.</span></li>
-            <li data-em="11.6"><b>Recibo na mão</b><span>Cada recebimento ganha um número de recibo para mandar ao cliente.</span></li>
-          </ul>
-        </div>
-      </article>
+      <div class="hero-acoes">
+        <a class="barra-voz" href="#demonstracao" aria-label="Descreva o orçamento: ver a demonstração por texto, áudio ou foto">
+          <span class="dica">Descreva o orçamento…</span>
+          <span class="bt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span>
+          <span class="bt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
+          <span class="bt mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v3"/></svg></span>
+        </a>
+        <a class="btn btn-primario" data-track="cta-signup" href="https://app.oravio.com.br/cadastro">Testar por 7 dias</a>
+        <p class="preco-linha"><strong>Pro R$ 34,90/mês</strong><span>sem cartão para testar</span></p>
+      </div>
+      <p class="ramos-linha">Feito para <a href="app-orcamento-oficina-mecanica.html">oficina</a>, <a href="app-orcamento-ar-condicionado.html">ar-condicionado</a>, <a href="app-orcamento-assistencia-tecnica.html">assistência técnica</a>, <a href="app-orcamento-eletricista.html">eletricista</a> e quem mais trabalha com peça e mão de obra.</p>
     </div>
   </section>
 
-  <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula hm-barra">Testar por 7 dias</a>
-
-  <!-- ONDE USAR: feito para o celular, abre também no computador e no tablet, com a mesma conta. Os três
-       aparelhos são CSS (aparelhos.css) com telas reais do app (mock, dados fictícios). -->
-  <section class="ap-onde lv-inverso" id="onde-usar" aria-labelledby="onde-usar-titulo">
+  <!-- 2. A HISTÓRIA DA BEATRIZ: demonstração + os 3 passos, contados uma vez só.
+       A foto é de uma ANOTAÇÃO: o app lê print de conversa, anotação e formulário, e não reconhece
+       aparelho (api/mensagem/processar-imagem no repositório do app). O áudio é simulado por botões:
+       o gesto de segurar briga com a rolagem no celular e ninguém precisa liberar o microfone.
+       A conta: 520 + 120 + 250 = 890, e "do seu catálogo" porque o item fora do catálogo soma zero
+       no app (lib/total-orcamento.ts): a IA não inventa preço. -->
+  <section class="secao secao-alt" id="demonstracao" aria-labelledby="titulo-demo">
     <div class="wrap">
-      <div class="ap-texto">
-        <div class="lv-cabeca">
-          <p class="lv-marco"><span>06</span> · Onde usar</p>
-          <h2 id="onde-usar-titulo">Fez no celular? <em>Já está no computador.</em></h2>
-          <p>É a mesma conta no celular, no computador e no tablet. Monte o orçamento no balcão e acompanhe tudo de onde estiver.</p>
-        </div>
-        <ul class="ap-usos">
-          <li><b>Celular</b> O orçamento por voz, no balcão ou na rua.</li>
-          <li><b>Tablet</b> Quem aceitou, o que falta receber e a OS.</li>
-          <li><b>Computador</b> O mês inteiro numa tela só.</li>
-        </ul>
+      <div class="cabeca" id="como-funciona">
+        <p class="rotulo">Como funciona</p>
+        <h2 class="titulo" id="titulo-demo">Conte do seu jeito.<br><span class="tom">Texto, áudio ou foto.</span></h2>
+        <p class="lead">Você conta o pedido como contaria para um ajudante, e ele vira orçamento com os preços do seu catálogo. Experimente com o exemplo da Beatriz.</p>
       </div>
-      <figure class="familia" role="img" aria-label="O Oravio aberto no tablet, no notebook e no celular, com a mesma conta">
-        <div class="aparelhos">
-          <div class="ap ap-tablet"><span class="ap-chao"></span><div class="ap-corpo"></div><div class="ap-tela"><picture><source srcset="aparelho-tablet-escuro.webp?v=20261216b" media="(prefers-color-scheme: dark)"><img src="aparelho-tablet-claro.webp?v=20261216b" alt="" width="1640" height="2360" loading="lazy" decoding="async"></picture></div></div>
-          <div class="ap ap-notebook"><span class="ap-chao"></span><div class="nb-tampa"><div class="ap-corpo"></div><div class="ap-tela"><picture><source srcset="aparelho-notebook-escuro.webp?v=20261216b" media="(prefers-color-scheme: dark)"><img src="aparelho-notebook-claro.webp?v=20261216b" alt="" width="2240" height="1400" loading="lazy" decoding="async"></picture></div></div><div class="nb-base"></div></div>
-          <div class="ap ap-celular"><span class="ap-chao"></span><div class="ap-corpo"></div><div class="ap-tela"><div class="cel-barra"><b>9:30</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><picture><source srcset="aparelho-celular-escuro.webp?v=20261216b" media="(prefers-color-scheme: dark)"><img src="aparelho-celular-claro.webp?v=20261216b" alt="" width="786" height="1704" loading="lazy" decoding="async"></picture></div></div>
+      <div class="demo-grade">
+        <div class="painel" id="demo">
+          <div class="abas" role="tablist" aria-label="Como contar o pedido">
+            <button type="button" role="tab" id="aba-texto" aria-controls="painel-texto" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Texto</button>
+            <button type="button" role="tab" id="aba-audio" aria-controls="painel-audio" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v3"/></svg>Áudio</button>
+            <button type="button" role="tab" id="aba-foto" aria-controls="painel-foto" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Foto</button>
+          </div>
+          <div class="aba" role="tabpanel" id="painel-texto" aria-labelledby="aba-texto">
+            <label class="campo-rotulo" for="pedido">Escreva o pedido como você falaria (exemplo, pode editar)</label>
+            <textarea class="pedido" id="pedido" rows="3">Troca do compressor da geladeira da Beatriz, com gás novo e limpeza do condensador. Mão de obra inclusa.</textarea>
+            <div class="aba-acoes"><button type="button" class="btn btn-acao" data-montar>Montar orçamento</button></div>
+            <p class="nota-pequena">Aqui o orçamento sai sempre do mesmo exemplo. No app, ele lê o que você escreveu.</p>
+          </div>
+          <div class="aba" role="tabpanel" id="painel-audio" aria-labelledby="aba-audio" hidden>
+            <div class="gravador" id="gravador">
+              <span class="ponto" aria-hidden="true"></span>
+              <span class="tempo" id="tempo">0:00</span>
+              <span class="estado" id="estado" aria-live="polite">Pronto para gravar</span>
+              <span class="mic-grande" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v3"/></svg></span>
+            </div>
+            <div class="aba-acoes">
+              <button type="button" class="btn btn-acao" id="simular-gravacao">Simular gravação</button>
+              <button type="button" class="btn btn-contorno" id="simular-cancelamento">Simular cancelamento</button>
+            </div>
+            <p class="nota-pequena">No app, você segura o microfone e fala. Errou? Deslize para a esquerda e o áudio é cancelado, igual ao WhatsApp.</p>
+          </div>
+          <div class="aba" role="tabpanel" id="painel-foto" aria-labelledby="aba-foto" hidden>
+            <div class="foto">
+              <div class="anotacao" role="img" aria-label="Foto de exemplo: anotação em papel com o pedido da Beatriz">
+                <b>Beatriz · geladeira</b><br>trocar compressor 1/5<br>gás R134a<br>limpar condensador<br>+ mão de obra
+              </div>
+              <div>
+                <p class="foto-legenda">Foto de uma anotação (ilustração de exemplo). O Oravio lê anotação, print de conversa e formulário.</p>
+                <p class="foto-aviso" style="margin-top:10px">Li a anotação. Confira os itens antes de enviar.</p>
+              </div>
+            </div>
+            <div class="aba-acoes"><button type="button" class="btn btn-acao" data-montar>Usar esta foto</button></div>
+          </div>
+          <p class="montando" id="montando" role="status"><i aria-hidden="true"></i>Montando com os preços da sua tabela…</p>
+          <div class="resultado" id="resultado" aria-live="polite">
+            <div class="resultado-topo"><h3>Orçamento pronto para conferir</h3><span>Beatriz · exemplo, valores fictícios</span></div>
+            <ul class="itens">
+              <li><span><span class="nome">Compressor 1/5 HP</span><span class="origem">do seu catálogo</span></span><span class="preco">R$ 520,00</span></li>
+              <li><span><span class="nome">Carga de gás R134a</span><span class="origem">do seu catálogo</span></span><span class="preco">R$ 120,00</span></li>
+              <li><span><span class="nome">Mão de obra: troca e teste</span><span class="origem">seu preço padrão</span></span><span class="preco">R$ 250,00</span></li>
+            </ul>
+            <p class="total"><span>Total</span><b class="num">R$ 890,00</b></p>
+            <p class="prova">Preço da sua tabela, nada inventado. Você ajusta antes de enviar.</p>
+            <div class="aba-acoes"><a class="btn btn-contorno" data-track="aceite-exemplo" href="exemplo-aceite.html">Ver como o cliente aceita</a></div>
+          </div>
         </div>
-        <figcaption>Mesma conta, vários dispositivos.</figcaption>
-      </figure>
+
+        <div>
+          <ol class="passos">
+            <li><span class="n">1</span><h3>Conte o pedido</h3><p>Por áudio, texto ou foto, do jeito que o cliente te contou. Na bancada, na rua, entre um serviço e outro.</p></li>
+            <li><span class="n">2</span><h3>Confira os itens</h3><p>Peça e mão de obra com os preços do seu catálogo. Você ajusta e só envia quando estiver certo.</p></li>
+            <li><span class="n">3</span><h3>Aprovou? Vira OS</h3><p>PDF com a sua logo e link para o cliente aceitar no celular. Aceitou, vira ordem de serviço até a entrega.</p></li>
+          </ol>
+          <ul class="provas">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span><b>O preço vem da sua tabela.</b> A IA não inventa valor: o que não está no catálogo fica sem preço para você conferir.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span><b>Você confere antes de enviar.</b> Item por item. Nada sai sem o seu OK.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span><b>Errou o áudio?</b> Deslize e cancele, do jeito que o seu dedo já sabe.</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 2 · FECHAMENTO: a tela escura com o convite grande, o fim da sequência de telas. -->
-  <section class="hm-fim" id="comecar">
+  <!-- 3. A OPERAÇÃO. A OS é a peça principal; o resto numa grade menor. Só entra o que o app faz
+       hoje (dúvida 8, 18/12): saíram "cobrança em três tons", "relatório do mês" e "pacotes".
+       OS: fotos de entrada + checklist, etapas, "pronto para retirar" no link do cliente e
+       assinatura de retirada (docs/manual-do-usuario.md no repositório do app). -->
+  <section class="secao" id="operacao" aria-labelledby="titulo-operacao">
     <div class="wrap">
-      <h2>Teste na prática <em>por 7 dias</em>.</h2>
-      <p>Crie a conta grátis e ative os 7 dias do Pro no app quando tiver um cliente para atender: orçamento por voz, link de aceite e a Ordem de Serviço completa na sua rotina. Sem compromisso e sem cartão.</p>
-      <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="lv-pilula hm-pilula-grande">Criar conta e testar</a>
-      <a data-track="whatsapp" href="https://wa.me/558688197951?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Oravio." class="hm-zap">Tirar dúvida no WhatsApp</a>
-      <p class="hm-depois">Depois dos 7 dias, assine o Pro por R$&nbsp;34,90/mês ou continue no Básico. Se paga no primeiro serviço fechado do mês.</p>
-    </div>
-  </section>
-
-  <!-- 3 · PARA QUEM É (seção 03, superfície de contraste): no lugar dos depoimentos do modelo (o Oravio não
-       tem depoimento real para mostrar, e não se inventa). Grade à vista de cartões neutros, sem carrossel. -->
-  <section class="lv-ramos lv-sup" id="ramos">
-    <div class="wrap">
-      <div class="lv-cabeca">
-        <p class="lv-marco"><span>07</span> · Para quem é</p>
-        <h2>Feito para quem<br><em>vive do próprio serviço</em></h2>
-        <p>Oficina, salão, elétrica, assistência, ar-condicionado. Cada ramo cobra de um jeito, e o Oravio segue o seu.</p>
+      <div class="cabeca">
+        <p class="rotulo">Do aceite ao pago</p>
+        <h2 class="titulo" id="titulo-operacao">A operação completa,<br><span class="tom">no mesmo lugar.</span></h2>
+        <p class="lead">O Pro leva o trabalho inteiro: orçamento aprovado, ordem de serviço e entrega. Sem caderno, sem planilha, sem caçar conversa antiga.</p>
       </div>
-      <div class="lv-palavras" aria-hidden="true"><div class="lv-palavras-trilho"><div><span>Oficina</span><i></i><span>Salão</span><i></i><span>Elétrica</span><i></i><span>Assistência</span><i></i><span>Ar-condicionado</span><i></i></div><div><span>Oficina</span><i></i><span>Salão</span><i></i><span>Elétrica</span><i></i><span>Assistência</span><i></i><span>Ar-condicionado</span><i></i></div></div></div>
-      <ul class="lv-ramos-grade">
-        <li class="lv-ramo"><svg class="lv-ramo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><h3>Oficina mecânica</h3><p>Peça e mão de obra no mesmo orçamento, com o preço da sua casa.</p><small><span>Revisão</span><span>Freio</span><span>Suspensão</span></small></li>
-        <li class="lv-ramo"><svg class="lv-ramo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg><h3>Salão e estética</h3><p>Pacote de serviços somado na hora, com o PIX no próprio PDF.</p><small><span>Corte</span><span>Coloração</span><span>Tratamento</span></small></li>
-        <li class="lv-ramo"><svg class="lv-ramo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><h3>Eletricista</h3><p>Ponto, material e visita listados sem esquecer nada.</p><small><span>Instalação</span><span>Quadro</span><span>Reparo</span></small></li>
-        <li class="lv-ramo"><svg class="lv-ramo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><h3>Assistência técnica</h3><p>Fotos de entrada e etiqueta QR para cada aparelho no balcão.</p><small><span>Celular</span><span>Notebook</span><span>Eletro</span></small></li>
-        <li class="lv-ramo"><svg class="lv-ramo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></svg><h3>Ar-condicionado</h3><p>Instalação, tubulação e suporte com o preço certo, ali no local.</p><small><span>Instalação</span><span>Limpeza</span><span>Carga</span></small></li>
+      <div class="os">
+        <div>
+          <span class="selo">Pro</span>
+          <h3 style="margin-top:12px">Ordem de serviço, do balcão até a entrega</h3>
+          <p>Aprovou, virou OS. O cliente acompanha a etapa por um link e para de ligar para perguntar.</p>
+          <a class="btn btn-contorno" href="ordem-de-servico.html">Ver a ordem de serviço</a>
+        </div>
+        <ol class="etapas">
+          <li><span class="marco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><b>Entrada</b><span>Fotos de como chegou e checklist. Acabou o “já veio assim”.</span></li>
+          <li class="agora"><span class="marco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><b>Na bancada</b><span>Cada etapa aparece no link do cliente.</span></li>
+          <li><span class="marco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><b>Pronto para retirar</b><span>O cliente vê no link que já pode buscar.</span></li>
+          <li><span class="marco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><b>Entregue com assinatura</b><span>Quem retira assina na tela.</span></li>
+        </ol>
+      </div>
+      <ul class="modulos">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div><b>Link de aceite <span class="selo">Pro</span></b><p>O cliente vê o orçamento e aceita no celular. Você é avisado.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><div><b>PDF com a sua logo e PIX</b><p>Itens separados, total e QR Code do PIX, pronto para o WhatsApp.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><div><b>Caderno do fiado</b><p>Quem deve, quanto e desde quando, com lembrete pronto para você revisar e enviar.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15h3M7 11h7M7 7h10"/></svg></span><div><b>Catálogo com seus preços</b><p>Peças e mão de obra guardadas uma vez. O orçamento puxa o valor sozinho.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/></svg></span><div><b>Calculadora de preço</b><p>Seus custos e o lucro que você quer, para não cobrar no chute.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="m2 2 20 20"/></svg></span><div><b>Funciona sem sinal</b><p>Abre e salva sem internet, e envia quando a conexão volta. Só voz e foto precisam de rede.</p></div></li>
       </ul>
     </div>
   </section>
 
-  <!-- 4 · FAIXA DIAGONAL: o sobre. O rodapé fica dentro dela. -->
-  <section class="lv-faixa" id="final">
-    <div class="wrap lv-faixa-grade">
-      <div class="lv-sobre">
-        <h2>Sobre o <em>Oravio</em></h2>
-        <p>O Oravio é feito para quem trabalha em pé: na oficina, no salão, na obra, no balcão. Gente sem tempo para planilha, que precisa responder o cliente na hora.</p>
-        <p>Aqui o orçamento tem a sua cara: o seu preço, a sua logo, o seu jeito de cobrar. Aprovado, ele vira Ordem de Serviço e segue até a entrega.</p>
-        <div class="lv-redes">
-          <a href="https://www.instagram.com/oravio.app" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
-          <a href="https://wa.me/558688197951?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Oravio." aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
-          <a href="https://oravio.com.br/ajuda.html" aria-label="Ajuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></a>
+  <!-- 4. PARA QUEM É. Os quatro ramos com página levam a ela. Salão e marcenaria ainda não têm
+       página (pendente com o Gustavo em 18/12): ficam na lista sem link. -->
+  <section class="secao secao-alt" id="para-quem" aria-labelledby="titulo-ramos">
+    <div class="wrap">
+      <div class="cabeca">
+        <p class="rotulo">Para quem é</p>
+        <h2 class="titulo" id="titulo-ramos">Feito para quem<br><span class="tom">trabalha com as mãos.</span></h2>
+        <p class="lead">Se o seu dia é balcão, peça, mão de obra e entrega, e o cliente pede preço pelo WhatsApp, o Oravio foi pensado para a sua rotina.</p>
+      </div>
+      <ul class="ramos">
+        <li><a href="app-orcamento-oficina-mecanica.html"><b>Oficina e auto center <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></b><p>Peça e mão de obra no mesmo orçamento, aceite antes de abrir o carro e OS até a entrega.</p></a></li>
+        <li><a href="app-orcamento-ar-condicionado.html"><b>Ar-condicionado e refrigeração <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></b><p>Instalação, limpeza e troca de compressor orçadas na casa do cliente.</p></a></li>
+        <li><a href="app-orcamento-assistencia-tecnica.html"><b>Assistência técnica <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></b><p>Orçamento no balcão, OS na bancada e “pronto para retirar” no link do cliente.</p></a></li>
+        <li><a href="app-orcamento-eletricista.html"><b>Eletricista e encanador <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></b><p>Conte o serviço por áudio no caminho e chegue com o preço já enviado.</p></a></li>
+        <li><div class="ramo"><b>Salão e barbearia</b><p>Fiado dos clientes fiéis e lembrete gentil, sem constrangimento.</p></div></li>
+        <li><div class="ramo"><b>Marcenaria e serralheria</b><p>Material e mão de obra num PDF com a sua logo, aceito pelo celular.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. PLANOS. Os números repetem a vitrine do app (src/lib/ciclos.ts e
+       src/components/secao-plano.tsx). Mudou lá, muda aqui, em planos.html e no llms.txt no mesmo dia.
+       Postura de 14/12: o Pro é a vitrine; o Básico de R$ 0 é só a porta de entrada. Todos os
+       botões levam ao cadastro: a conta nasce no Básico e o teste do Pro é ativado no app. -->
+  <section class="secao" id="planos" aria-labelledby="titulo-planos">
+    <div class="wrap">
+      <div class="cabeca">
+        <p class="rotulo">Planos</p>
+        <h2 class="titulo" id="titulo-planos">Ferramenta de trabalho,<br><span class="tom">preço na página.</span></h2>
+        <p class="lead">O Pro se paga no primeiro serviço fechado do mês. Teste por 7 dias, sem cartão: ative quando tiver um cliente para atender.</p>
+      </div>
+      <div class="ciclo" id="ciclo" role="group" aria-label="Ciclo de pagamento">
+        <button type="button" data-ciclo="mensal" aria-pressed="true">Mensal</button>
+        <button type="button" data-ciclo="anual" aria-pressed="false">Anual · 2 meses grátis</button>
+      </div>
+      <div class="cartoes-plano">
+        <article class="plano-c vitrine">
+          <h3>Pro <span class="selo">Operação completa</span></h3>
+          <p class="para">Para levar o orçamento aprovado até a ordem de serviço entregue.</p>
+          <p class="preco num"><span class="moeda">R$</span><span class="v" data-mensal="34,90" data-anual="29,08">34,90</span><span class="p">/mês</span></p>
+          <p class="obs" data-mensal="ou R$ 29,08/mês no anual (R$ 349,00 por ano)" data-anual="R$ 349,00 por ano, ou R$ 34,90 no mensal">ou R$ 29,08/mês no anual (R$ 349,00 por ano)</p>
+          <p class="frase">Se paga no primeiro serviço fechado do mês.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Orçamento por voz, texto e foto: 300 com IA e 60 leituras de foto por mês</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Link para o cliente aceitar no celular</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ordem de serviço com fotos de entrada e assinatura de retirada</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Catálogo sem limite e PDF só com a sua marca</li>
+          </ul>
+          <a class="btn btn-primario" data-track="cta-signup" href="https://app.oravio.com.br/cadastro">Testar por 7 dias</a>
+        </article>
+        <article class="plano-c">
+          <h3>Equipe</h3>
+          <p class="para">Tudo do Pro, para até 3 pessoas.</p>
+          <p class="preco num"><span class="moeda">R$</span><span class="v" data-mensal="59,90" data-anual="49,92">59,90</span><span class="p">/mês</span></p>
+          <p class="obs" data-mensal="ou R$ 49,92/mês no anual (R$ 599,00 por ano)" data-anual="R$ 599,00 por ano, ou R$ 59,90 no mensal">ou R$ 49,92/mês no anual (R$ 599,00 por ano)</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Balcão e ordens de serviço divididos entre até 3 pessoas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>900 orçamentos com IA e 180 leituras de foto por mês, para todos</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>O teste é para 1 pessoa; as outras entram quando você assina</li>
+          </ul>
+          <a class="btn btn-acao" data-track="cta-signup" href="https://app.oravio.com.br/cadastro">Testar por 7 dias</a>
+        </article>
+        <article class="plano-c">
+          <h3>Básico</h3>
+          <p class="para">A porta de entrada, para conhecer o Oravio.</p>
+          <p class="preco num"><span class="moeda">R$</span><span class="v">0</span><span class="p">/mês</span></p>
+          <p class="obs">Sem mensalidade e sem cartão</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Orçamentos montados à mão, sem limite</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Catálogo com até 30 itens</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>PDF com a sua logo, PIX e o selo “Feito no Oravio”</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Calculadora de preço e caderno do fiado</li>
+          </ul>
+          <a class="btn btn-contorno" data-track="cta-signup" href="https://app.oravio.com.br/cadastro">Começar no Básico</a>
+        </article>
+      </div>
+      <ul class="garantias">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>PIX ou cartão</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>Sem fidelidade: cancele quando quiser</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reembolso de 100% até 7 dias após a primeira cobrança</li>
+      </ul>
+      <a class="mais" href="planos.html">Ver todos os detalhes dos planos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </section>
+
+  <!-- 6. DÚVIDAS. Só as 5 que decidem; a lista completa (e o FAQPage do Google) fica em planos.html,
+       num lugar só, para não sair do ar desatualizada. -->
+  <section class="secao secao-alt" id="duvidas" aria-labelledby="titulo-duvidas">
+    <div class="wrap">
+      <div class="cabeca">
+        <p class="rotulo">Dúvidas</p>
+        <h2 class="titulo" id="titulo-duvidas">Perguntas de quem<br><span class="tom">está na bancada.</span></h2>
+      </div>
+      <div class="duvidas">
+        <details><summary>Precisa de cartão para testar?</summary><p class="resp">Não. Você cria a conta, que começa no Básico, e ativa os 7 dias do Pro no app quando tiver um cliente para atender. Sem cartão, uma vez por conta, com tudo liberado.</p></details>
+        <details><summary>O preço pode sair errado?</summary><p class="resp">O preço vem do seu catálogo: a IA monta os itens, mas não inventa valor. O que não está cadastrado fica sem preço para você conferir. E nada é enviado sem você revisar.</p></details>
+        <details><summary>O que acontece depois dos 7 dias?</summary><p class="resp">Você decide: assina o Pro ou fica no Básico. Se não assinar, a conta volta sozinha para o Básico, sem cobrança e sem apagar seus orçamentos, clientes e catálogo.</p></details>
+        <details><summary>Funciona no meu celular, e sem sinal?</summary><p class="resp">Funciona no navegador do celular, Android ou iPhone, e no computador, e dá para instalar na tela inicial. Sem sinal, abre, mostra seus dados e salva o orçamento; só transformar voz ou foto em orçamento precisa de internet.</p></details>
+        <details><summary>Consigo cancelar quando quiser?</summary><p class="resp">Sim, sem fidelidade e sem multa. Você usa até o fim do período pago e a conta volta para o Básico. E se assinar e não servir, devolvemos 100% da primeira cobrança se você pedir em até 7 dias.</p></details>
+      </div>
+      <a class="mais" href="ajuda.html">Mais respostas na Ajuda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </section>
+
+  <!-- 7. A CHAMADA FINAL, com o rosto do Oravio parado (nada em laço). -->
+  <section class="secao final" id="final" aria-labelledby="titulo-final">
+    <div class="wrap final-dentro">
+      <svg class="rosto" viewBox="0 0 512 512" aria-hidden="true"><path d="M115.2 0h281.6C460.5 0 512 51.5 512 115.2v281.6c0 63.7-51.5 115.2-115.2 115.2H115.2C51.5 512 0 460.5 0 396.8V115.2C0 51.5 51.5 0 115.2 0Z" fill="#18b98a"/><rect x="120.7" y="137.2" width="102.6" height="153.6" rx="12" fill="#fff"/><rect x="281.8" y="54.5" width="102.6" height="236.2" rx="12" fill="#fff"/><path d="M56 299C156 480 356 480 456 299 356 404 156 404 56 299Z" fill="#fff"/></svg>
+      <div>
+        <h2 id="titulo-final">Feito para quem trabalha em pé.</h2>
+        <p>Teste o Pro por 7 dias: monte o primeiro orçamento falando, mande o link, abra a OS e responda “quanto fica?” no balcão, não no fim do dia.</p>
+        <div class="final-acoes">
+          <a class="btn btn-primario btn-grande" data-track="cta-signup" href="https://app.oravio.com.br/cadastro">Testar por 7 dias</a>
+          <a class="btn btn-contorno btn-grande" data-track="whatsapp" href="https://wa.me/558688197951?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Oravio.">Tirar dúvida no WhatsApp</a>
         </div>
-<svg class="lv-selo" viewBox="52 50 408 390" aria-hidden="true"><rect x="120.7" y="137.2" width="102.6" height="153.6" rx="12" fill="currentColor"></rect><rect x="281.8" y="54.5" width="102.6" height="236.2" rx="12" fill="currentColor"></rect><path d="M56 299 C156 480 356 480 456 299 C356 404 156 404 56 299 Z" fill="currentColor"></path></svg>
+        <p class="letra">Pro R$ 34,90/mês · teste de 7 dias sem cartão · Básico de R$ 0 para conhecer</p>
       </div>
     </div>
-    <footer class="wrap lv-rodape">
-      <p>Oravio · Orçamentos e Ordens de Serviço para oficinas, assistências e prestadores. Do pedido ao serviço entregue, direto pelo celular.</p>
-      <nav aria-label="Rodapé">
-        <a href="planos.html">Planos</a>
-        <a href="ordem-de-servico.html">Ordem de serviço</a>
-        <a href="ajuda.html">Ajuda</a>
-        <a href="app-orcamento-oficina-mecanica.html">Orçamento para oficina</a>
-        <a href="app-orcamento-assistencia-tecnica.html">Orçamento para assistência</a>
-        <a href="app-orcamento-eletricista.html">Orçamento para eletricista</a>
-        <a href="app-orcamento-ar-condicionado.html">Orçamento para ar-condicionado</a>
-        <a href="orcamento-oficina-whatsapp.html">Orçamento pelo WhatsApp</a>
-        <a href="https://www.instagram.com/oravio.app">Instagram</a>
-        <a href="https://app.oravio.com.br/privacidade">Privacidade</a>
-        <a href="https://app.oravio.com.br/termos">Termos</a>
-      </nav>
-    </footer>
   </section>
 </main>
-
-<script>
-(function(){
-  // topo preso no alto: transparente sobre a primeira tela, com fundo assim que a página rola
-  var topo=document.querySelector('.lv-topo');document.documentElement.classList.add('topo-fixo');
-  function rolou(){topo.classList.toggle('rolou',scrollY>24)}
-  rolou();addEventListener('scroll',rolou,{passive:true});
-  var menos=matchMedia('(prefers-reduced-motion: reduce)'),escuro=matchMedia('(prefers-color-scheme: dark)');
-  // TELAS: o celular fixo mostra a função da tela que está no meio da janela. O vídeo dela (funcao-<nome>-<tema>.mp4)
-  // só carrega quando a tela chega, toca do começo, e para fora da seção ou com a aba escondida. Com "reduzir
-  // movimento" ficam os pôsteres, trocando com a rolagem, sem vídeo.
-  var sec=document.getElementById('funcoes'),telas=[].slice.call(document.querySelectorAll('.hm-tela')),vistas={},atual=null,naTela=false;
-  document.querySelectorAll('.hm-vista').forEach(function(v){vistas[v.dataset.n]=v});
-  function tema(){return escuro.matches?'claro':'escuro'}
-  function tocar(){var v=atual&&vistas[atual],vid=v&&v.querySelector('video');if(!vid||menos.matches)return;
-    if(naTela&&!document.hidden){if(vid.dataset.tema!==tema()){vid.dataset.tema=tema();vid.classList.remove('tocando');vid.src='funcao-'+atual+'-'+tema()+'.mp4'}var p=vid.play();if(p)p.catch(function(){})}else vid.pause()}
-  // MEDIÇÃO: um evento no Umami na primeira vez que cada tela vira a da vez (tela-orcamento ... tela-caderno),
-  // para ver até onde quem chega rola antes de desistir. Sem Umami na página, nada acontece.
-  var medidas={};function medir(nome){if(medidas[nome])return;medidas[nome]=1;if(window.umami&&typeof window.umami.track==='function')window.umami.track(nome)}
-  function ativar(n){if(n===atual)return;var antes=atual&&vistas[atual];atual=n;acender(n,-1);medir('tela-'+n);
-    Object.keys(vistas).forEach(function(k){vistas[k].classList.toggle('atual',k===n)});
-    telas.forEach(function(t){if(t.dataset.n===n)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});
-    if(antes){var va=antes.querySelector('video');setTimeout(function(){if(atual!==antes.dataset.n){va.pause();try{va.currentTime=0}catch(e){}}},500)}
-    tocar()}
-  // NOTAS: cada nota tem data-em (segundo do vídeo em que aquilo acontece). Acende a última que já passou.
-  var notas={};telas.forEach(function(t){notas[t.dataset.n]=[].slice.call(t.querySelectorAll('.hm-notas li[data-em]'));if(!menos.matches)t.querySelector('.hm-notas').classList.add('sinc')});
-  function acender(n,t){var l=notas[n]||[],k=-1;l.forEach(function(li,i){if(+li.dataset.em<=t)k=i});l.forEach(function(li,i){li.classList.toggle('acesa',i===k)})}
-  Object.keys(vistas).forEach(function(k){var vid=vistas[k].querySelector('video');vid.loop=true;vid.addEventListener('playing',function(){vid.classList.add('tocando')});
-    vid.addEventListener('timeupdate',function(){if(atual===k)acender(k,vid.currentTime)})});
-  if(sec&&'IntersectionObserver' in window){
-    var meio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ativar(e.target.dataset.n)})},{rootMargin:'-49% 0px -49% 0px'});
-    telas.forEach(function(t){meio.observe(t)});
-    new IntersectionObserver(function(es){naTela=es[0].isIntersecting;tocar()}).observe(sec);
-    var fim=document.getElementById('comecar');if(fim)new IntersectionObserver(function(es){if(es[0].isIntersecting)medir('tela-convite')},{threshold:.5}).observe(fim);
-    // o botão preso embaixo só aparece com a linha do meio da janela dentro das telas
-    new IntersectionObserver(function(es){document.documentElement.classList.toggle('em-funcoes',es[0].isIntersecting)},{rootMargin:'-50% 0px -50% 0px'}).observe(sec);
-    document.addEventListener('visibilitychange',tocar);
-    if(escuro.addEventListener)escuro.addEventListener('change',tocar);
-    ativar('orcamento');
-  }
-  // a revelação ao rolar mora no mov.js (um padrão só no site, 16/12)
-})();
-</script>
-<script src="mov.js?v=20261216s" defer></script>
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <a href="index.html" class="marca" aria-label="Oravio, página inicial"><svg width="30" height="30" viewBox="0 0 512 512" aria-hidden="true"><path d="M 115.2 0 L 396.8 0 C 460.5056 0 512 51.4944 512 115.2 L 512 396.8 C 512 460.5056 460.5056 512 396.8 512 L 115.2 512 C 51.4944 512 0 460.5056 0 396.8 L 0 115.2 C 0 51.4944 51.4944 0 115.2 0 Z" fill="#18b98a"></path><rect x="120.7" y="137.2" width="102.6" height="153.6" rx="12" fill="#ffffff"></rect><rect x="281.8" y="54.5" width="102.6" height="236.2" rx="12" fill="#ffffff"></rect><path d="M56 299 C156 480 356 480 456 299 C356 404 156 404 56 299 Z" fill="#ffffff"></path></svg> <svg viewBox="76 464 250.181 62.823" width="82.27" height="20.66" fill="none" aria-hidden="true"><path d="M100.233 480.592C103.887 480.592 107.129 481.184 109.959 482.367C112.841 483.499 115.285 485.068 117.292 487.075C119.299 489.082 120.842 491.424 121.923 494.1C123.003 496.724 123.544 499.503 123.544 502.436V504.211C123.544 507.093 123.029 509.846 122 512.471C120.971 515.043 119.453 517.333 117.446 519.34C115.491 521.347 113.072 522.942 110.19 524.126C107.309 525.258 103.99 525.823 100.233 525.823C96.5285 525.823 93.2351 525.258 90.3535 524.126C87.4719 522.942 85.0274 521.347 83.0205 519.34C81.0653 517.333 79.5731 515.043 78.5439 512.471C77.5148 509.846 77 507.093 77 504.211V502.436C77 499.503 77.5148 496.724 78.5439 494.1C79.6246 491.424 81.168 489.082 83.1748 487.075C85.2331 485.068 87.7034 483.499 90.585 482.367C93.4666 481.184 96.6828 480.592 100.233 480.592ZM100.233 491.012C97.9693 491.012 96.0138 491.552 94.3672 492.633C92.7205 493.713 91.4598 495.181 90.585 497.033C89.7617 498.834 89.3496 500.944 89.3496 503.362C89.3496 505.626 89.7617 507.685 90.585 509.537C91.4083 511.39 92.6434 512.83 94.29 513.859C95.9367 514.889 97.9178 515.403 100.233 515.403C102.652 515.403 104.659 514.889 106.254 513.859C107.849 512.83 109.059 511.39 109.882 509.537C110.757 507.685 111.194 505.626 111.194 503.362C111.194 500.944 110.757 498.834 109.882 497.033C109.007 495.181 107.746 493.713 106.1 492.633C104.504 491.552 102.549 491.012 100.233 491.012Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path><path d="M179.71 481.363C184.032 481.363 187.661 481.981 190.594 483.216C193.578 484.451 195.842 486.329 197.386 488.851C198.929 491.321 199.701 494.511 199.701 498.422V524.357H189.898V516.205C189.554 517.292 189.117 518.285 188.586 519.186C187.454 521.192 185.859 522.736 183.801 523.816C181.794 524.897 179.324 525.438 176.391 525.438C173.355 525.437 170.679 524.897 168.363 523.816C166.099 522.736 164.324 521.192 163.037 519.186C161.751 517.127 161.107 514.683 161.107 511.853C161.107 508.765 161.906 506.243 163.501 504.288C165.096 502.281 167.334 500.815 170.216 499.889C173.097 498.911 176.416 498.422 180.173 498.422H187.814V498.268C187.814 496.106 187.3 494.486 186.271 493.405C185.241 492.325 183.595 491.784 181.331 491.784C180.199 491.784 178.706 491.81 176.854 491.861C175.001 491.913 173.097 491.99 171.142 492.093C169.186 492.196 167.411 492.298 165.816 492.401V481.981C167 481.879 168.389 481.776 169.984 481.673C171.579 481.57 173.226 481.492 174.924 481.44C176.622 481.389 178.218 481.363 179.71 481.363ZM180.096 505.292C177.934 505.292 176.262 505.832 175.078 506.913C173.946 507.942 173.381 509.357 173.381 511.158C173.381 512.856 173.946 514.246 175.078 515.326C176.262 516.355 177.934 516.87 180.096 516.87C181.485 516.87 182.72 516.638 183.801 516.175C184.933 515.66 185.859 514.811 186.579 513.628C187.299 512.444 187.712 510.798 187.814 508.688V505.292H180.096Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path><path d="M158.252 492.17H155.165C151.769 492.17 149.144 493.096 147.292 494.948C145.439 496.749 144.513 499.375 144.513 502.822V524.357H132.163V482.059H141.966V496.02C142.435 492.034 143.619 488.821 145.517 486.381C148.09 483.139 151.795 481.519 156.632 481.519H158.252V492.17Z" fill="currentColor"></path><path d="M226.687 514.091H228.513L236.287 482.059H248.174L237.213 524.357H217.607L204.949 482.059H217.685L226.687 514.091Z" fill="currentColor"></path><path d="M301.87 480.592C305.524 480.592 308.766 481.184 311.596 482.367C314.477 483.499 316.922 485.068 318.929 487.075C320.936 489.082 322.479 491.424 323.56 494.1C324.64 496.724 325.181 499.503 325.181 502.436V504.211C325.181 507.093 324.666 509.846 323.637 512.471C322.608 515.043 321.09 517.333 319.083 519.34C317.128 521.347 314.709 522.942 311.827 524.126C308.946 525.258 305.626 525.823 301.87 525.823C298.165 525.823 294.872 525.258 291.99 524.126C289.109 522.942 286.664 521.347 284.657 519.34C282.702 517.333 281.21 515.043 280.181 512.471C279.151 509.846 278.637 507.093 278.637 504.211V502.436C278.637 499.503 279.152 496.724 280.181 494.1C281.261 491.424 282.805 489.082 284.812 487.075C286.87 485.068 289.34 483.499 292.222 482.367C295.103 481.184 298.32 480.592 301.87 480.592ZM296.004 492.633C297.651 491.552 299.606 491.012 301.87 491.012C304.186 491.012 306.141 491.552 307.736 492.633C309.383 493.713 310.644 495.181 311.519 497.033C312.393 498.834 312.831 500.944 312.831 503.362C312.831 505.626 312.393 507.685 311.519 509.537C310.695 511.39 309.486 512.83 307.891 513.859C306.295 514.888 304.289 515.403 301.87 515.403C299.555 515.403 297.573 514.889 295.927 513.859C294.28 512.83 293.045 511.39 292.222 509.537C291.398 507.685 290.987 505.626 290.987 503.362C290.987 500.944 291.398 498.834 292.222 497.033C293.096 495.181 294.357 493.713 296.004 492.633Z" fill="#18b98a" fill-rule="evenodd" clip-rule="evenodd"></path><path d="M269.839 524.357H257.489V491.167H251.854V482.059H269.839V524.357Z" fill="#18b98a"></path><path d="M262.274 465C264.59 465 266.289 465.618 267.369 466.853C268.501 468.036 269.067 469.58 269.067 471.483C269.067 473.336 268.501 474.88 267.369 476.115C266.289 477.299 264.59 477.891 262.274 477.891C259.959 477.891 258.235 477.299 257.103 476.115C256.022 474.88 255.481 473.336 255.481 471.483C255.482 469.58 256.022 468.036 257.103 466.853C258.235 465.618 259.959 465 262.274 465Z" fill="#18b98a"></path></svg></a>
+        <p>Orçamento e ordem de serviço pelo celular, para quem trabalha em pé.</p>
+      </div>
+      <div class="rodape-colunas">
+        <div><h4>Produto</h4><a href="index.html#como-funciona">Como funciona</a><a href="planos.html">Planos</a><a href="ordem-de-servico.html">Ordem de serviço</a><a href="exemplo-aceite.html" data-track="aceite-exemplo">Exemplo de aceite</a><a href="https://app.oravio.com.br/login">Entrar</a></div>
+        <div><h4>Para quem é</h4><a href="app-orcamento-oficina-mecanica.html">Oficina mecânica</a><a href="app-orcamento-ar-condicionado.html">Ar-condicionado</a><a href="app-orcamento-assistencia-tecnica.html">Assistência técnica</a><a href="app-orcamento-eletricista.html">Eletricista</a><a href="orcamento-oficina-whatsapp.html">Orçamento pelo WhatsApp</a></div>
+        <div><h4>Ajuda</h4><a href="ajuda.html">Central de ajuda</a><a data-track="whatsapp" href="https://wa.me/558688197951?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Oravio.">WhatsApp</a><a href="https://www.instagram.com/oravio.app">Instagram</a><a href="https://app.oravio.com.br/privacidade">Privacidade</a><a href="https://app.oravio.com.br/termos">Termos</a><a href="#" data-cookies-abrir hidden>Cookies</a></div>
+      </div>
+    </div>
+    <div class="rodape-fim"><span>© 2026 Oravio. Todos os direitos reservados.</span><span>oravio.com.br</span></div>
+  </div>
+</footer>
+<script src="verde.js?v=20261218a" defer></script>
+<script src="suporte.js" defer></script>
 <script src="origem.js" defer></script>
-<script src="medicao.js" defer></script>
+<script src="medicao.js?v=20261218a" defer></script>
 <script src="rastreio.js" defer></script>
 </body>
 </html>
