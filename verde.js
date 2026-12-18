@@ -89,7 +89,7 @@
     /* a entrada do herói (verde.css) roda uma vez; depois sai de cena, para uma troca de mês
        não reacender os pontinhos com atraso */
     var hero = $('.hero');
-    if (hero) setTimeout(function () { hero.classList.add('pronto'); }, reduzido ? 0 : 1800);
+    if (hero) setTimeout(function () { hero.classList.add('pronto'); }, reduzido ? 0 : 900);
 
     /* O ACEITE DA BEATRIZ, uma vez (pacote de 18/12, noite). Depois que a entrada assenta, desce
        o aviso "Beatriz aceitou pelo link" e dezembro sobe esses R$ 890: de 37.750 para 38.640,
@@ -110,12 +110,13 @@
         chegou = true; clearTimeout(espera);
         aviso.classList.remove('antes');
         if (direto) { aplica(atual); return; }
+        aviso.classList.add('acendeu');
         setTimeout(function () {
           cartao.classList.add('subindo');
           setTimeout(function () { aplica(atual); cartao.classList.remove('subindo'); }, 160);
         }, 350);
       };
-      espera = setTimeout(function () { chegaAceite(false); }, 2000);
+      espera = setTimeout(function () { chegaAceite(false); }, 1400);
     }
   }
 
@@ -125,7 +126,8 @@
     var passosOff = $$('.offline-passos li');
     var marcaOff = function (estado) {
       telaOff.setAttribute('data-estado', estado);
-      passosOff.forEach(function (li) { li.classList.toggle('agora', li.getAttribute('data-passo') === estado); });
+      var passo = estado === 'subindo' ? 'voltou' : estado;
+      passosOff.forEach(function (li) { li.classList.toggle('agora', li.getAttribute('data-passo') === passo); });
     };
     marcaOff('antes');
     var vigia = new IntersectionObserver(function (itens) {
@@ -133,7 +135,8 @@
       vigia.disconnect();
       setTimeout(function () { marcaOff('sem-sinal'); }, 300);
       setTimeout(function () { marcaOff('salvo'); }, 1500);
-      setTimeout(function () { marcaOff('voltou'); }, 3000);
+      setTimeout(function () { marcaOff('subindo'); }, 3000);
+      setTimeout(function () { marcaOff('voltou'); }, 4600);
     }, { threshold: 0.5 });
     vigia.observe(telaOff);
   }
@@ -184,7 +187,7 @@
     var paraGravacao = function () {
       clearInterval(relogio); clearTimeout(fim);
       if (!gravador) return;
-      gravador.classList.remove('gravando', 'cancelando');
+      gravador.classList.remove('gravando', 'cancelando', 'soltou');
       tempo.textContent = '0:00'; estado.textContent = 'Pronto para gravar';
     };
     var grava = function (cancelar) {
@@ -198,9 +201,10 @@
         if (cancelar) {
           gravador.classList.add('cancelando');
           estado.textContent = 'Deslizou: áudio cancelado, nada foi enviado';
-          setTimeout(function () { gravador.classList.remove('gravando', 'cancelando'); tempo.textContent = '0:00'; }, reduzido ? 0 : 900);
+          setTimeout(function () { gravador.classList.remove('gravando', 'cancelando'); tempo.textContent = '0:00'; }, reduzido ? 0 : 600);
         } else {
           gravador.classList.remove('gravando');
+          if (!reduzido) { gravador.classList.remove('soltou'); void gravador.offsetWidth; gravador.classList.add('soltou'); }
           estado.textContent = 'Soltou: montando o orçamento';
           monta();
         }
@@ -235,6 +239,8 @@
      Só a primeira tela do celular vem com a imagem pronta. As outras recebem o endereço na
      hora de aparecer (e a seguinte, logo depois), e a troca espera a imagem estar pronta,
      para nunca mostrar o quadro vazio. Setas do teclado nos pontinhos, como numa lista de abas. */
+  /* fica numa função própria: os nomes daqui (abas, atual, troca) já existem lá em cima */
+  (function () {
   var telas = $('#ap-telas');
   if (telas) {
     var paineis = $$('.ap-tela', telas), abas = $$('[role="tab"]', telas), troca = $('#ap-troca', telas);
@@ -324,4 +330,5 @@
       olho.observe(telas);
     }
   }
+  })();
 })();
