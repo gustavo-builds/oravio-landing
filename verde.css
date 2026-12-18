@@ -68,7 +68,6 @@ ul{margin:0;padding:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;
   font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;text-align:center;border:1.5px solid transparent;
   transition:background-color .18s var(--ease),transform .12s var(--ease),border-color .18s var(--ease)}
-.btn:active{transform:scale(.97)}
 .btn-primario,.btn-primary{background:var(--destaque);color:var(--destaque-texto)}
 .btn-primario:hover,.btn-primary:hover{background:var(--destaque-press)}
 .btn-acao,.btn-escuro{background:var(--acao);color:var(--acao-texto)}
@@ -88,7 +87,7 @@ ul{margin:0;padding:0}
 .topo-links a{padding:12px 14px;border-radius:999px;text-decoration:none;font-size:15.5px;font-weight:500;color:var(--texto-2)}
 .topo-links a:hover,.topo-links a[aria-current]{color:var(--texto-1);background:var(--superficie-2)}
 .topo-acoes{display:flex;align-items:center;gap:6px;margin-left:auto}
-.topo-acoes .btn{font-size:15px;min-height:44px;padding:10px 16px}
+.topo-acoes .btn{font-size:15px;min-height:48px;padding:10px 18px}
 .topo-acoes .btn-primario{display:none}
 .menu-botao{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;align-content:center;gap:6px}
 .menu-botao span{display:block;width:20px;height:2px;border-radius:2px;background:var(--texto-1);transition:transform .2s var(--ease)}
@@ -108,7 +107,7 @@ ul{margin:0;padding:0}
 .secao{padding:72px 0}
 @media (min-width:960px){.secao{padding:112px 0}}
 .secao-alt{background:var(--superficie)}
-.rotulo{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--icone);letter-spacing:.01em;margin-bottom:14px}
+.rotulo{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--acao-suave-texto);letter-spacing:.01em;margin-bottom:14px}
 .titulo{font-size:clamp(32px,5vw,54px);font-weight:500;letter-spacing:-.035em;line-height:1.06}
 .titulo .tom{color:var(--texto-3)}
 .lead{font-size:18px;color:var(--texto-2);margin-top:16px;max-width:620px}
@@ -122,6 +121,7 @@ ul{margin:0;padding:0}
 @media (min-width:960px){.hero-intro{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px 64px;align-items:end;margin-bottom:40px}}
 .hero h1{font-size:clamp(42px,7vw,84px);font-weight:400;line-height:1.02;letter-spacing:-.045em}
 .hero h1 .tom{color:var(--icone);font-weight:500}
+.hero h1 .linha{display:block}
 .hero-sub{font-size:17.5px;color:var(--texto-2);max-width:500px}
 .hero-sub strong{color:var(--texto-1);font-weight:600}
 .checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;list-style:none;font-size:14.5px;font-weight:500;color:var(--texto-2)}
@@ -133,7 +133,7 @@ ul{margin:0;padding:0}
 @media (min-width:960px){.cartao{border-radius:36px;padding:32px 38px 30px}}
 .cartao-topo{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
 .seletor-mes{display:inline-flex;align-items:center;gap:2px;background:var(--heroi-chip);border-radius:999px;padding:2px}
-.seletor-mes button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--heroi-texto);transition:background-color .18s var(--ease)}
+.seletor-mes button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--heroi-texto);transition:background-color .18s var(--ease)}
 .seletor-mes button svg{width:18px;height:18px}
 .seletor-mes button:hover:not(:disabled){background:rgba(255,255,255,.12)}
 .seletor-mes button:disabled{opacity:.3;cursor:default}
@@ -143,8 +143,11 @@ ul{margin:0;padding:0}
 @media (min-width:960px){.cartao-meio{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px 64px;align-items:end;margin-top:26px}}
 .cartao-rotulo{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:15px;font-weight:500;color:var(--heroi-texto-2)}
 .variacao{font-size:12.5px;font-weight:600;color:var(--heroi-destaque);background:rgba(92,234,193,.14);padding:4px 10px;border-radius:999px;white-space:nowrap}
-.montante{display:flex;align-items:baseline;gap:8px;margin-top:6px;line-height:1;transition:opacity .2s var(--ease)}
-.montante.trocando{opacity:0}
+.montante{display:flex;align-items:baseline;gap:8px;margin-top:6px;line-height:1}
+/* troca de mês: os textos saem e voltam num crossfade curto (160ms, 6px); as barrinhas mudam de
+   altura e os pontinhos de cor ao mesmo tempo. Nada de contador: o número troca inteiro. */
+.cartao-meio>div:first-child,.chip-valor,.chip-sub,.mes-nome{transition:opacity .16s var(--ease),transform .16s var(--ease)}
+.cartao.trocando .cartao-meio>div:first-child,.cartao.trocando .chip-valor,.cartao.trocando .chip-sub,.cartao.trocando .mes-nome{opacity:0;transform:translateY(6px)}
 .montante .moeda{font-size:clamp(20px,2.6vw,30px);font-weight:500;color:var(--heroi-centavos)}
 .montante .inteiro{font-size:clamp(60px,15vw,122px);font-weight:400;letter-spacing:-.05em}
 .montante .centavos{font-size:clamp(20px,3vw,34px);font-weight:400;color:var(--heroi-centavos)}
@@ -156,7 +159,7 @@ ul{margin:0;padding:0}
 .barras i.maior{background:var(--heroi-destaque)}
 .barras-legenda{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;font-weight:500;color:var(--heroi-texto-2)}
 .dias{display:grid;grid-template-columns:repeat(31,1fr);margin-top:22px;padding-top:20px;border-top:1px solid var(--heroi-trilho)}
-.dias i{justify-self:center;width:5px;height:5px;border-radius:50%;background:var(--heroi-trilho)}
+.dias i{justify-self:center;width:5px;height:5px;border-radius:50%;background:var(--heroi-trilho);transition:background-color .3s var(--ease)}
 @media (min-width:600px){.dias i{width:7px;height:7px}}
 .dias i.foi{background:var(--heroi-destaque)}
 .dias i.hoje{background:var(--heroi-texto);box-shadow:0 0 0 3px rgba(92,234,193,.4)}
@@ -180,12 +183,17 @@ ul{margin:0;padding:0}
 .barra-voz .bt svg{width:20px;height:20px}
 .barra-voz .bt.mic{background:var(--destaque);color:var(--destaque-texto)}
 @media (max-width:380px){.barra-voz .bt:not(.mic){display:none}}
-.hero-acoes .btn{min-height:60px;padding:16px 30px;font-size:17px}
+/* botão e preço na primeira tela (refino de 18/12): ficam junto do subtítulo, antes do cartão,
+   para o preço do Pro e o teste aparecerem sem rolar no celular e no notebook de 768px */
+.hero-cta{display:grid;gap:10px;margin-top:22px}
+.hero-cta .btn{min-height:60px;padding:16px 30px;font-size:17px;white-space:nowrap;flex:0 0 auto}
+@media (min-width:520px){.hero-cta{display:flex;align-items:center;gap:18px}}
 .preco-linha{display:flex;flex-direction:column;font-size:14.5px;color:var(--texto-2);text-align:center}
 .preco-linha strong{color:var(--texto-1);font-size:16px;font-weight:600}
-@media (min-width:960px){.preco-linha{text-align:left}}
+@media (min-width:520px){.preco-linha{text-align:left}}
 .ramos-linha{margin-top:28px;font-size:15px;color:var(--texto-2)}
-.ramos-linha a{color:var(--texto-1);font-weight:500}
+.ramos-linha a{color:var(--texto-1);font-weight:500;padding:15px 0;-webkit-tap-highlight-color:transparent}
+.ramos-linha{line-height:2}
 
 /* ---------- demonstração ---------- */
 .demo-grade{display:grid;gap:32px}
@@ -193,7 +201,7 @@ ul{margin:0;padding:0}
 .painel{background:var(--superficie);border:1px solid var(--separador);border-radius:var(--raio-folha);padding:18px}
 @media (min-width:600px){.painel{padding:24px}}
 .abas{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--superficie-2);border-radius:999px;padding:4px}
-.abas button{min-height:44px;border-radius:999px;font-size:15px;font-weight:500;color:var(--texto-2);display:inline-flex;align-items:center;justify-content:center;gap:6px;
+.abas button{min-height:48px;border-radius:999px;font-size:15px;font-weight:500;color:var(--texto-2);display:inline-flex;align-items:center;justify-content:center;gap:6px;
   transition:background-color .18s var(--ease),color .18s var(--ease)}
 .abas button svg{width:17px;height:17px}
 .abas button[aria-selected="true"]{background:var(--superficie);color:var(--texto-1);box-shadow:0 0 0 1px var(--separador)}
@@ -282,13 +290,16 @@ ul{margin:0;padding:0}
 .ramos li{display:flex}
 .ramos a,.ramos .ramo{flex:1;display:block;background:var(--superficie);border:1px solid var(--separador);border-radius:var(--raio-cartao);padding:20px;text-decoration:none;transition:border-color .18s var(--ease)}
 .ramos a:hover{border-color:var(--icone)}
+/* Salão e Marcenaria ainda não têm página: ficam na lista sem cara de cartão clicável
+   (fundo chapado, sem borda, sem seta, sem hover). Decisão do Gustavo, 18/12. */
+.ramos .ramo{background:var(--superficie-2);border-color:transparent;cursor:default}
 .ramos b{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:17px}
 .ramos b svg{width:18px;height:18px;color:var(--icone);flex:0 0 auto}
 .ramos p{font-size:15px;color:var(--texto-2);margin-top:4px}
 
 /* ---------- planos ---------- */
 .ciclo{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--superficie-2);border-radius:999px;padding:4px;margin-bottom:24px}
-.ciclo button{min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;color:var(--texto-2)}
+.ciclo button{min-height:48px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;color:var(--texto-2)}
 .ciclo button[aria-pressed="true"]{background:var(--superficie);color:var(--texto-1);box-shadow:0 0 0 1px var(--separador)}
 .cartoes-plano{display:grid;gap:14px}
 @media (min-width:960px){.cartoes-plano{grid-template-columns:1.15fr 1fr 1fr;align-items:stretch}}
@@ -359,7 +370,7 @@ ul{margin:0;padding:0}
 .rodape-colunas{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 @media (min-width:700px){.rodape-colunas{grid-template-columns:repeat(3,1fr)}}
 .rodape h4{font-size:14px;font-weight:600;color:var(--texto-2);margin-bottom:6px}
-.rodape-colunas a{display:flex;align-items:center;min-height:40px;text-decoration:none;color:var(--texto-1)}
+.rodape-colunas a{display:flex;align-items:center;min-height:48px;text-decoration:none;color:var(--texto-1)}
 .rodape-colunas a:hover{text-decoration:underline}
 .rodape-fim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:36px;padding-top:20px;border-top:1px solid var(--separador);color:var(--texto-2);font-size:14px}
 
@@ -372,7 +383,7 @@ ul{margin:0;padding:0}
 .page-top .rotulo{margin:0 0 14px;font-size:14px}
 .page-top .nota-pequena{font-size:14.5px;margin-top:14px}
 .pt-picto{display:none}
-.lv-marco{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--icone);margin:40px 0 14px}
+.lv-marco{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--acao-suave-texto);margin:40px 0 14px}
 .lv-marco span{font-variant-numeric:tabular-nums}
 .band{padding:48px 0}
 @media (min-width:960px){.band{padding:72px 0}}
@@ -467,7 +478,63 @@ ul{margin:0;padding:0}
 .cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:var(--superficie);border:1px solid var(--separador);border-radius:20px;padding:16px;font-size:15px;max-width:560px;margin:0 auto}
 .cookies button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--acao);color:var(--acao-texto);font-weight:600;margin:10px 8px 0 0}
 
+/* ENTRADA DO HERÓI (refino de 18/12, referência aprovada pelo Gustavo): uma vez, ao abrir.
+   Título por linha → subtítulo → checks → botão e preço → cartão subindo 20px, cada peça em
+   600ms com 70ms entre elas; depois as barrinhas sobem da base e os pontinhos do mês acendem em
+   sequência. O número NÃO conta do zero: chega pronto com o cartão.
+   Só existe com JavaScript (classe .js, posta por verde.js) e sem "reduzir movimento": sem uma
+   coisa ou outra, nada começa escondido e a página abre no estado final.
+   Só transform e opacity (a cor dos pontinhos é a exceção: 18 pontos de 5px). */
+@media (prefers-reduced-motion:no-preference){
+  .js .hero:not(.pronto) h1 .linha,.js .hero:not(.pronto) .hero-sub,.js .hero:not(.pronto) .checks,.js .hero:not(.pronto) .hero-cta,.js .hero:not(.pronto) .cartao{animation:subir .6s var(--ease) both}
+  .js .hero:not(.pronto) h1 .linha:nth-child(2){animation-delay:70ms}
+  .js .hero:not(.pronto) .hero-sub{animation-delay:140ms}
+  .js .hero:not(.pronto) .checks{animation-delay:210ms}
+  .js .hero:not(.pronto) .hero-cta{animation-delay:280ms}
+  .js .hero:not(.pronto) .cartao{--sobe:20px;animation-duration:.7s;animation-delay:350ms}
+  .js .hero:not(.pronto) .barras{overflow:hidden}
+  .js .hero:not(.pronto) .barras i{animation:crescer .5s var(--ease) both;animation-delay:calc(560ms + var(--n,0) * 28ms)}
+  .js .hero:not(.pronto) .dias i.foi,.js .hero:not(.pronto) .dias i.hoje{animation:acender .3s var(--ease) both;animation-delay:calc(700ms + var(--n,0) * 18ms)}
+}
+@keyframes subir{from{opacity:0;transform:translateY(var(--sobe,12px))}}
+@keyframes crescer{from{transform:translateY(100%)}}
+@keyframes acender{from{background:var(--heroi-trilho);box-shadow:none}}
+
+/* MICROINTERAÇÕES (refino de 18/12). Todas curtas, todas uma vez por toque, e todas viram
+   troca instantânea com "reduzir movimento" (regra geral logo abaixo). */
+/* dúvidas abrem com a altura animada (Chrome e Android; nos outros navegadores abrem na hora) */
+:root{interpolate-size:allow-keywords}
+.duvidas details::details-content,.faq details::details-content{height:0;overflow:clip;transition:height .2s var(--ease),content-visibility .2s allow-discrete}
+.duvidas details[open]::details-content,.faq details[open]::details-content{height:auto}
+/* abas da demonstração e ciclo mensal/anual: o fundo claro desliza até a opção escolhida.
+   Sem JavaScript, o botão escolhido mantém o fundo próprio (regras de sempre). */
+.js .abas,.js .ciclo{position:relative;isolation:isolate}
+.js .abas::before,.js .ciclo::before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--superficie);box-shadow:0 0 0 1px var(--separador);
+  transform:translateX(calc(var(--i,0) * (100% + 4px)));transition:transform .24s var(--ease)}
+.js .abas::before{width:calc((100% - 16px) / 3)}
+.js .ciclo::before{width:calc((100% - 12px) / 2)}
+.js .abas button[aria-selected="true"],.js .ciclo button[aria-pressed="true"]{background:transparent;box-shadow:none}
+.abas button,.ciclo button{transition:color .2s var(--ease)}
+/* preço mensal/anual: crossfade curto, sem mudar a altura do cartão */
+.plano-c .preco .v,.plano-c .obs{transition:opacity .14s var(--ease)}
+.planos-trocando .plano-c .preco .v,.planos-trocando .plano-c .obs[data-mensal]{opacity:0}
+/* cartões que levam a algum lugar sobem 2px no mouse; o toque não tem hover */
+.ramos a,.plano-c{transition:transform .2s var(--ease),border-color .18s var(--ease)}
+@media (hover:hover){.ramos a:hover,.plano-c:hover{transform:translateY(-2px)}}
+.btn:active,.abas button:active,.ciclo button:active,.seletor-mes button:active,.barra-voz:active{transform:scale(.98)}
+.seletor-mes button,.barra-voz{transition:background-color .18s var(--ease),border-color .18s var(--ease),transform .12s var(--ease)}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* 404 próprio (refino de 18/12) */
+.nao-achei h1{font-size:clamp(38px,6.4vw,68px);font-weight:400;letter-spacing:-.04em;line-height:1.04}
+.nao-achei h1 .tom{color:var(--icone);font-weight:500}
+.nao-achei-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.nao-achei-acoes .btn{min-height:56px;padding:14px 26px}
+.nao-achei-preco{margin-top:12px;text-align:left}
+.nao-achei-sub{font-size:22px;margin:56px 0 16px}
+.nao-achei-ajuda{margin-top:28px;color:var(--texto-2)}
+.nao-achei-ajuda a{color:var(--texto-1);font-weight:500;padding:14px 0}

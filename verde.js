@@ -29,6 +29,18 @@
     marcaRolagem();
   }
 
+  /* ---- topo: "Como funciona" só fica marcado enquanto a seção está no meio da tela
+     (antes ficava marcado o tempo todo, até no rodapé) ---- */
+  var secaoComo = $('#como-funciona') && ($('#como-funciona').closest('section') || $('#como-funciona')), linkComo = $('.topo-links a[href$="#como-funciona"]');
+  if (secaoComo && linkComo && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (itens) {
+      itens.forEach(function (it) {
+        if (it.isIntersecting) linkComo.setAttribute('aria-current', 'true');
+        else linkComo.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' }).observe(secaoComo);
+  }
+
   /* ---- cartão-herói: trocar o mês de exemplo ---- */
   var cartao = $('#cartao');
   if (cartao) {
@@ -47,7 +59,7 @@
         aceite: 'Beatriz aceitou', aceiteSub: 'OS aberta · entrega amanhã' }
     ];
     var atual = 1;
-    var montante = $('.montante', cartao), barras = $$('.barras i', cartao), dias = $$('.dias i', cartao);
+    var barras = $$('.barras i', cartao), dias = $$('.dias i', cartao);
     var antes = $('#mes-antes'), depois = $('#mes-depois');
     var poe = function (id, texto, html) { var el = $('#' + id); if (el) { if (html) el.innerHTML = texto; else el.textContent = texto; } };
     var aplica = function (i) {
@@ -64,12 +76,16 @@
     var troca = function (i) {
       if (i === atual || i < 0 || i >= meses.length) return;
       if (reduzido) { aplica(i); return; }
-      montante.classList.add('trocando');
-      setTimeout(function () { aplica(i); montante.classList.remove('trocando'); }, 200);
+      cartao.classList.add('trocando');
+      setTimeout(function () { aplica(i); cartao.classList.remove('trocando'); }, 160);
     };
     antes.addEventListener('click', function () { troca(atual - 1); });
     depois.addEventListener('click', function () { troca(atual + 1); });
     aplica(atual);
+    /* a entrada do herói (verde.css) roda uma vez; depois sai de cena, para uma troca de mês
+       não reacender os pontinhos com atraso */
+    var hero = $('.hero');
+    if (hero) setTimeout(function () { hero.classList.add('pronto'); }, reduzido ? 0 : 1800);
   }
 
   /* ---- demonstração: texto, áudio ou foto viram o mesmo orçamento de exemplo ---- */
@@ -93,6 +109,8 @@
     /* as abas */
     var abas = $$('[role="tab"]', demo);
     var escolhe = function (aba) {
+      var trilho = $('.abas', demo);
+      if (trilho) trilho.style.setProperty('--i', abas.indexOf(aba));
       abas.forEach(function (a) {
         var sim = a === aba;
         a.setAttribute('aria-selected', String(sim));
@@ -150,8 +168,15 @@
     botoes.forEach(function (b) {
       b.addEventListener('click', function () {
         var anual = b.getAttribute('data-ciclo') === 'anual';
+        if (b.getAttribute('aria-pressed') === 'true') return;
         botoes.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        $$('[data-mensal]').forEach(function (el) { el.textContent = el.getAttribute(anual ? 'data-anual' : 'data-mensal'); });
+        ciclo.style.setProperty('--i', botoes.indexOf(b));
+        var poePrecos = function () {
+          $$('[data-mensal]').forEach(function (el) { el.textContent = el.getAttribute(anual ? 'data-anual' : 'data-mensal'); });
+        };
+        if (reduzido) { poePrecos(); return; }
+        document.body.classList.add('planos-trocando');
+        setTimeout(function () { poePrecos(); document.body.classList.remove('planos-trocando'); }, 140);
       });
     });
   }
