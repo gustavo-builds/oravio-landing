@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Página não encontrada — Oravio</title>
+<script>
+/* ENDEREÇO COM BARRA NO FIM (/planos/): o GitHub Pages procura planos/index.html, não acha e
+   mostra esta página. Aqui ela manda para o endereço sem a barra (/planos), que o Pages serve
+   como planos.html. Só para as páginas que existem: o resto continua sendo 404 de verdade.
+   Também aceita /planos.html/. Mantém ?busca e #âncora. Roda antes de desenhar a página. */
+(function () {
+  var paginas = ['ajuda', 'app-orcamento-ar-condicionado', 'app-orcamento-assistencia-tecnica',
+    'app-orcamento-eletricista', 'app-orcamento-oficina-mecanica', 'exemplo-aceite', 'index',
+    'orcamento-oficina-whatsapp', 'ordem-de-servico', 'planos', 'privacidade', 'termos'];
+  var m = location.pathname.match(/^\/([a-z0-9-]+)(?:\.html)?\/+$/);
+  if (m && paginas.indexOf(m[1]) >= 0) {
+    location.replace('/' + (m[1] === 'index' ? '' : m[1]) + location.search + location.hash);
+  }
+})();
+</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
