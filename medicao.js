@@ -21,6 +21,10 @@
     if (!alvo) return;
     var marca = alvo.getAttribute('data-track');
     if (!EVENTOS[marca] || !window.umami || typeof window.umami.track !== 'function') return;
-    window.umami.track(marca);
+    // Desde 18/12/2026 o toque leva junto a seção em que aconteceu (id da <section>, ou "topo"/"rodape"),
+    // para o Umami mostrar qual parte da página converte. Ex.: cta-signup com secao=planos.
+    var caixa = alvo.closest('section[id], header, footer, nav');
+    var secao = caixa ? (caixa.id || (caixa.tagName === 'FOOTER' ? 'rodape' : 'topo')) : 'pagina';
+    window.umami.track(marca, { secao: secao });
   });
 })();
