@@ -657,3 +657,15 @@ ul{margin:0;padding:0}
 @media (max-width:599px){.ap-resumo{display:block}.ap-cel{right:0}}
 @media (max-width:599px){.ap-pc-base{margin:0 -3%}}
 .barra-voz .dica{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* "Testar o Pro por 7 dias" (18/12, noite): o texto ficou maior. No topo, numa linha só; no
+   herói do celular, o botão ocupa a largura e perde um pouco da folga lateral */
+.topo-acoes .btn{white-space:nowrap}
+@media (min-width:960px) and (max-width:1099px){.topo-links a{padding-left:10px;padding-right:10px}.topo-acoes .btn{padding-left:14px;padding-right:14px}}
+@media (max-width:519px){.hero-cta .btn{width:100%;padding-left:20px;padding-right:20px}}
+/* faixa sem internet em telas de 320 a 380: a pílula "Sem conexão" não pode alargar a grade */
+.offline>*{min-width:0}
+.ot-topo{flex-wrap:wrap}
+.ot-sinal{margin-left:auto}
+.ot-lista,.ot-lista li{min-width:0}
+.ot-lista li>span:first-child{flex:1 1 auto}
+@media (max-width:359px){.offline{padding:20px 14px}.offline-tela{padding:12px}.ot-lista li{padding:10px 12px}}
