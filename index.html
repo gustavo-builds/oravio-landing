@@ -26,7 +26,7 @@
 <link rel="canonical" href="https://oravio.com.br/">
 <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="verde.css?v=20261218f">
+<link rel="stylesheet" href="verde.css?v=20261218g">
 <!-- Medição de visitas (Umami, sem cookies). O ID não é segredo. Toques nos botões: medicao.js. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="9f0b3a62-4182-475e-bf6d-a09412da9a50" data-domains="oravio.com.br,www.oravio.com.br"></script>
 <script type="application/ld+json">
@@ -325,42 +325,82 @@
       <!-- CELULAR E COMPUTADOR. O app é um site: abre no navegador do celular (Android ou iPhone),
            do tablet e do computador, e no celular instala na tela inicial. NÃO prometer loja: o
            app da Play Store está só em teste fechado (docs/estado-do-produto.md no repositório do
-           app, 18/12) e não há app na App Store. No computador, o registro abre por cima da
-           lista, como folha (PR #288 do app, "folhas empilhadas"). -->
+           app, 18/12) e não há app na App Store. -->
       <div class="aparelhos" aria-labelledby="titulo-aparelhos">
         <div class="aparelhos-texto">
           <p class="rotulo">Celular e computador</p>
           <h3 class="titulo-medio" id="titulo-aparelhos">Começa no balcão, <span class="tom">termina no computador.</span></h3>
           <p class="lead">A mesma conta no celular, no tablet e no computador. Abre no navegador, Android ou iPhone, e no celular você instala na tela inicial, como um app. O que salva num aparece no outro.</p>
         </div>
-        <div class="aparelhos-cena" aria-hidden="true">
-          <div class="ap-pc">
-            <div class="ap-pc-tela">
-              <div class="ap-lista">
-                <p class="ap-titulo">Orçamentos</p>
-                <span class="ap-linha"><b>Rafael</b> <i class="num">R$ 320,00</i></span>
-                <span class="ap-linha"><b>Maria do Carmo</b> <i class="num">R$ 180,00</i></span>
-                <span class="ap-linha"><b>Beatriz</b> <i class="num">R$ 890,00</i></span>
-                <span class="ap-linha"><b>João Paulo</b> <i class="num">R$ 1.240,00</i></span>
-              </div>
-              <div class="ap-folha">
-                <p class="ap-folha-topo"><b>Beatriz</b><span class="ap-aceito">Aceito</span></p>
-                <span class="ap-item"><span>Compressor 1/5 HP</span> <i class="num">R$ 520,00</i></span>
-                <span class="ap-item"><span>Carga de gás R134a</span> <i class="num">R$ 120,00</i></span>
-                <span class="ap-item"><span>Mão de obra: troca e teste</span> <i class="num">R$ 250,00</i></span>
-                <span class="ap-total"><span>Total</span><b class="num">R$ 890,00</b></span>
-              </div>
-            </div>
-            <div class="ap-pc-base"></div>
+        <!-- TELAS DO APP (18/12/2026, noite). Prints reais do app com dados de exemplo (Frio Certo
+             Climatização, nomes inventados, telefone com DDD 00), feitos contra o banco falso de
+             scripts/landing no repositório do app (docs/landing.md, "Como refazer os prints").
+             Sem moldura de aparelho. "Celular / Computador" troca o print da MESMA tela (o contorno
+             muda de forma, clip-path); setas, pontinhos e deslizar trocam de tela.
+             O que cada legenda promete foi conferido no app: lembrete de fiado pelo WhatsApp
+             (lib/lembrete-caderno.ts), aceite pela página /o sem login. -->
+        <div class="ap-telas" id="ap-telas" data-aparelho="celular">
+          <div class="ciclo ap-troca" id="ap-troca" role="group" aria-label="Ver a tela no">
+            <button type="button" data-aparelho="celular" aria-pressed="true">Celular</button>
+            <button type="button" data-aparelho="computador" aria-pressed="false">Computador</button>
           </div>
-          <div class="ap-cel">
-            <div class="ap-cel-tela">
-              <p class="ap-folha-topo"><b>Beatriz</b><span class="ap-aceito">Aceito</span></p>
-              <span class="ap-resumo">3 itens · OS aberta</span>
-              <span class="ap-item"><span>Compressor</span> <i class="num">R$ 520,00</i></span>
-              <span class="ap-item"><span>Gás R134a</span> <i class="num">R$ 120,00</i></span>
-              <span class="ap-item"><span>Mão de obra</span> <i class="num">R$ 250,00</i></span>
-              <span class="ap-total"><span>Total</span><b class="num">R$ 890,00</b></span>
+          <p class="ap-exemplo">Dados de exemplo</p>
+          <div class="ap-pilha">
+          <div class="ap-tela ap-inicio ativa" id="ap-tela-1" role="tabpanel" aria-labelledby="ap-aba-1">
+            <div class="ap-palco"><div class="ap-area"><div class="ap-janela">
+              <picture class="ap-img ap-img-celular"><source media="(prefers-color-scheme: dark)" srcset="img/telas/inicio-celular-escuro-990.webp 990w, img/telas/inicio-celular-escuro-660.webp 660w" sizes="(max-width:599px) calc(100vw - 40px), 300px"><img srcset="img/telas/inicio-celular-claro-990.webp 990w, img/telas/inicio-celular-claro-660.webp 660w" sizes="(max-width:599px) calc(100vw - 40px), 300px" src="img/telas/inicio-celular-claro-660.webp" width="990" height="2142" alt="Tela Início do Oravio no celular: faturamento de dezembro de R$ 4.695,00, fiado a receber de R$ 4.230,00 de 3 clientes e a ação do dia." loading="lazy" decoding="async"></picture>
+              <picture class="ap-img ap-img-computador"><source media="(prefers-color-scheme: dark)" data-srcset="img/telas/inicio-computador-escuro-1280.webp 1280w, img/telas/inicio-computador-escuro-960.webp 960w" sizes="(max-width:599px) 800px, 600px"><img data-srcset="img/telas/inicio-computador-claro-1280.webp 1280w, img/telas/inicio-computador-claro-960.webp 960w" sizes="(max-width:599px) 800px, 600px" width="1280" height="880" alt="Tela Início do Oravio no computador: faturamento de dezembro com o gráfico dos últimos meses, e os últimos orçamentos ao lado." loading="lazy" decoding="async"></picture>
+            </div></div></div>
+            <div class="ap-legenda">
+              <p class="ap-passo">Tela 1 de 4</p>
+              <h4 class="ap-titulo-tela">O mês, numa olhada</h4>
+              <p class="ap-texto-tela">O faturamento do mês, a comparação com o mês passado e o fiado a receber logo no topo. Embaixo, o que pede atenção hoje.</p>
+            </div>
+          </div>
+          <div class="ap-tela ap-pedido" id="ap-tela-2" role="tabpanel" aria-labelledby="ap-aba-2" aria-hidden="true" inert>
+            <div class="ap-palco"><div class="ap-area"><div class="ap-janela">
+              <picture class="ap-img ap-img-celular"><source media="(prefers-color-scheme: dark)" data-srcset="img/telas/pedido-celular-escuro-990.webp 990w, img/telas/pedido-celular-escuro-660.webp 660w" sizes="(max-width:599px) calc(100vw - 40px), 300px"><img data-srcset="img/telas/pedido-celular-claro-990.webp 990w, img/telas/pedido-celular-claro-660.webp 660w" sizes="(max-width:599px) calc(100vw - 40px), 300px" width="990" height="2142" alt="Microfone do Oravio gravando um pedido no celular, com o contador em 00:03 e a dica Arraste para cancelar." loading="lazy" decoding="async"></picture>
+              <picture class="ap-img ap-img-computador"><source media="(prefers-color-scheme: dark)" data-srcset="img/telas/pedido-computador-escuro-1280.webp 1280w, img/telas/pedido-computador-escuro-960.webp 960w" sizes="(max-width:599px) 800px, 600px"><img data-srcset="img/telas/pedido-computador-claro-1280.webp 1280w, img/telas/pedido-computador-claro-960.webp 960w" sizes="(max-width:599px) 800px, 600px" width="1280" height="880" alt="Microfone do Oravio gravando um pedido no computador, com o contador em 00:03 e a dica Arraste para cancelar." loading="lazy" decoding="async"></picture>
+            </div></div></div>
+            <div class="ap-legenda">
+              <p class="ap-passo">Tela 2 de 4</p>
+              <h4 class="ap-titulo-tela">Fale o pedido</h4>
+              <p class="ap-texto-tela">Segure o microfone e diga o que o cliente quer. O Oravio monta o orçamento com os itens e preços do seu catálogo. Errou? Arraste para o lado e cancela.</p>
+            </div>
+          </div>
+          <div class="ap-tela ap-aceite" id="ap-tela-3" role="tabpanel" aria-labelledby="ap-aba-3" aria-hidden="true" inert>
+            <div class="ap-palco"><div class="ap-area"><div class="ap-janela">
+              <picture class="ap-img ap-img-celular"><source media="(prefers-color-scheme: dark)" data-srcset="img/telas/aceite-celular-escuro-990.webp 990w, img/telas/aceite-celular-escuro-660.webp 660w" sizes="(max-width:599px) calc(100vw - 40px), 300px"><img data-srcset="img/telas/aceite-celular-claro-990.webp 990w, img/telas/aceite-celular-claro-660.webp 660w" sizes="(max-width:599px) calc(100vw - 40px), 300px" width="990" height="2142" alt="Página do orçamento que o cliente recebe, no celular: três itens, total de R$ 1.470,00 e o botão Aceitar orçamento." loading="lazy" decoding="async"></picture>
+              <picture class="ap-img ap-img-computador"><source media="(prefers-color-scheme: dark)" data-srcset="img/telas/aceite-computador-escuro-1280.webp 1280w, img/telas/aceite-computador-escuro-960.webp 960w" sizes="(max-width:599px) 800px, 600px"><img data-srcset="img/telas/aceite-computador-claro-1280.webp 1280w, img/telas/aceite-computador-claro-960.webp 960w" sizes="(max-width:599px) 800px, 600px" width="1280" height="880" alt="Página do orçamento que o cliente recebe, no computador: três itens, total de R$ 1.470,00 e o botão Aceitar orçamento." loading="lazy" decoding="async"></picture>
+            </div></div></div>
+            <div class="ap-legenda">
+              <p class="ap-passo">Tela 3 de 4</p>
+              <h4 class="ap-titulo-tela">O cliente aceita pelo link</h4>
+              <p class="ap-texto-tela">O cliente abre o orçamento no celular, sem baixar app e sem criar conta, e toca em Aceitar. A resposta aparece no seu Oravio.</p>
+            </div>
+          </div>
+          <div class="ap-tela ap-fiado" id="ap-tela-4" role="tabpanel" aria-labelledby="ap-aba-4" aria-hidden="true" inert>
+            <div class="ap-palco"><div class="ap-area"><div class="ap-janela">
+              <picture class="ap-img ap-img-celular"><source media="(prefers-color-scheme: dark)" data-srcset="img/telas/fiado-celular-escuro-990.webp 990w, img/telas/fiado-celular-escuro-660.webp 660w" sizes="(max-width:599px) calc(100vw - 40px), 300px"><img data-srcset="img/telas/fiado-celular-claro-990.webp 990w, img/telas/fiado-celular-claro-660.webp 660w" sizes="(max-width:599px) calc(100vw - 40px), 300px" width="990" height="2142" alt="Caderno de fiado da cliente Larissa Teixeira no celular: deve R$ 2.530,00, com os botões Enviar cobrança e Recebi." loading="lazy" decoding="async"></picture>
+              <picture class="ap-img ap-img-computador"><source media="(prefers-color-scheme: dark)" data-srcset="img/telas/fiado-computador-escuro-1280.webp 1280w, img/telas/fiado-computador-escuro-960.webp 960w" sizes="(max-width:599px) 800px, 600px"><img data-srcset="img/telas/fiado-computador-claro-1280.webp 1280w, img/telas/fiado-computador-claro-960.webp 960w" sizes="(max-width:599px) 800px, 600px" width="1280" height="880" alt="Caderno de fiado da cliente Larissa Teixeira no computador: deve R$ 2.530,00, com os botões Enviar cobrança e Recebi e o histórico de compras." loading="lazy" decoding="async"></picture>
+            </div></div></div>
+            <div class="ap-legenda">
+              <p class="ap-passo">Tela 4 de 4</p>
+              <h4 class="ap-titulo-tela">Fiado sem caderno</h4>
+              <p class="ap-texto-tela">Quanto cada cliente deve e desde quando, com o lembrete pronto para mandar no WhatsApp. Recebeu? Um toque em Recebi.</p>
+            </div>
+          </div>
+          </div>
+          <div class="ap-controles">
+            <div class="ap-pontos" role="tablist" aria-label="Escolher a tela">
+            <button type="button" role="tab" id="ap-aba-1" aria-controls="ap-tela-1" aria-selected="true" tabindex="0"><span class="visual-oculto">O mês, numa olhada</span><i aria-hidden="true"></i></button>
+            <button type="button" role="tab" id="ap-aba-2" aria-controls="ap-tela-2" aria-selected="false" tabindex="-1"><span class="visual-oculto">Fale o pedido</span><i aria-hidden="true"></i></button>
+            <button type="button" role="tab" id="ap-aba-3" aria-controls="ap-tela-3" aria-selected="false" tabindex="-1"><span class="visual-oculto">O cliente aceita pelo link</span><i aria-hidden="true"></i></button>
+            <button type="button" role="tab" id="ap-aba-4" aria-controls="ap-tela-4" aria-selected="false" tabindex="-1"><span class="visual-oculto">Fiado sem caderno</span><i aria-hidden="true"></i></button>
+            </div>
+            <div class="ap-setas">
+              <button type="button" class="ap-seta" data-passo="-1" aria-label="Tela anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button type="button" class="ap-seta ap-seta-prox" data-passo="1" aria-label="Próxima tela"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
           </div>
         </div>
@@ -504,7 +544,7 @@
     <div class="rodape-fim"><span>© 2026 Oravio. Todos os direitos reservados.</span><span>oravio.com.br</span></div>
   </div>
 </footer>
-<script src="verde.js?v=20261218c" defer></script>
+<script src="verde.js?v=20261218d" defer></script>
 <script src="suporte.js" defer></script>
 <script src="origem.js" defer></script>
 <script src="medicao.js?v=20261218a" defer></script>

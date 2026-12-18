@@ -611,51 +611,7 @@ ul{margin:0;padding:0}
 
 /* celular e computador */
 .aparelhos{display:grid;gap:28px;margin-top:64px}
-@media (min-width:960px){.aparelhos{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;margin-top:96px}}
-.aparelhos-cena{position:relative;padding:0 0 28px}
-.ap-pc{width:88%}
-.ap-pc-tela{position:relative;aspect-ratio:16/10;background:var(--superficie);border:8px solid var(--texto-1);border-radius:16px;overflow:hidden}
-.ap-pc-base{height:10px;margin:0 -6%;background:var(--texto-1);border-radius:0 0 12px 12px;opacity:.85}
-.ap-lista{position:absolute;inset:0;padding:14px;display:grid;align-content:start;gap:6px;background:var(--fundo)}
-.ap-titulo{font-size:13px;font-weight:600;margin-bottom:2px}
-.ap-linha{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;background:var(--superficie);border:1px solid var(--separador);border-radius:10px;padding:7px 9px}
-.ap-linha b{font-weight:600}
-.ap-linha i,.ap-item i{font-style:normal}
-/* a lista recua e escurece atrás; o registro entra por cima, como folha (como no app) */
-.ap-lista::after{content:"";position:absolute;inset:0;background:rgba(8,20,15,.32)}
-.ap-folha{position:absolute;top:12px;bottom:0;left:22%;right:6%;background:var(--superficie);border-radius:14px 14px 0 0;padding:14px;display:grid;align-content:start;gap:6px;box-shadow:0 -1px 0 var(--separador)}
-.ap-folha-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;margin-bottom:2px}
-.ap-folha-topo b{font-weight:600}
-.ap-aceito{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--acao-suave);color:var(--acao-suave-texto)}
-.ap-item{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--texto-2)}
-.ap-total{display:flex;justify-content:space-between;gap:8px;font-size:12px;border-top:1px solid var(--separador);padding-top:6px;margin-top:2px}
-.ap-total b{font-weight:600}
-.ap-cel{position:absolute;right:0;bottom:0;width:31%;min-width:118px;background:var(--texto-1);border-radius:22px;padding:6px}
-.ap-cel-tela{background:var(--superficie);border-radius:17px;padding:12px 10px 16px;display:grid;gap:6px;aspect-ratio:9/16;align-content:start}
-.ap-cel .ap-item,.ap-cel .ap-total{font-size:10.5px}
-.ap-cel .ap-folha-topo{font-size:12px}
-@media (prefers-color-scheme:dark){
-  .ap-pc-tela{border-color:#2c3b35}.ap-pc-base{background:#2c3b35}.ap-cel{background:#2c3b35}
-}
-/* ajustes da cena dos aparelhos: a folha fica à esquerda, o celular à direita, sem se cobrirem */
-.ap-folha{left:16%;right:31%}
-.ap-cel{width:27%;min-width:112px}
-.ap-cel-tela{aspect-ratio:9/15}
-.ap-item span,.ap-linha b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.ap-item i,.ap-linha i{flex:0 0 auto}
-.ap-folha-topo b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.ap-aceito{flex:0 0 auto}
-@media (max-width:599px){
-  .ap-pc{width:100%}
-  .ap-folha{left:6%;right:34%;padding:10px}
-  .ap-lista{padding:10px}
-  .ap-cel{right:-4px;bottom:-6px;width:34%}
-  .ap-cel .ap-item{display:none}
-  .ap-cel-tela{aspect-ratio:9/14;align-content:space-between}
-}
-.ap-resumo{display:none;font-size:11px;color:var(--texto-2)}
-@media (max-width:599px){.ap-resumo{display:block}.ap-cel{right:0}}
-@media (max-width:599px){.ap-pc-base{margin:0 -3%}}
+@media (min-width:960px){.aparelhos{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;margin-top:96px}}
 .barra-voz .dica{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* "Testar o Pro por 7 dias" (18/12, noite): o texto ficou maior. No topo, numa linha só; no
    herói do celular, o botão ocupa a largura e perde um pouco da folga lateral */
@@ -674,7 +630,73 @@ ul{margin:0;padding:0}
 .aviso-rede svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px;color:var(--texto-1)}
 .aviso-rede b{color:var(--texto-1);font-weight:600}
 .modulos .aviso-rede{margin-top:10px}
-@media (max-width:599px){.ap-cel .ap-total{flex-direction:column;gap:0}.ap-cel .ap-total b{font-size:11.5px}}
-@media (max-width:599px){.ap-cel .ap-folha-topo{flex-direction:column;align-items:flex-start;gap:4px}.ap-resumo{white-space:normal}}
-@media (max-width:399px){.ap-folha{right:37%}}
-.ap-folha,.ap-cel-tela,.ap-lista{grid-template-columns:minmax(0,1fr)}
+/* ================= telas do app, com prints reais (18/12, noite) =================
+   Sem moldura de aparelho. "Celular / Computador" troca o print da mesma tela: o contorno muda
+   de forma (clip-path) e as duas imagens trocam de lugar com um esmaecer. Setas, pontinhos e
+   deslizar trocam de tela. Sem JavaScript, fica só a primeira tela, no celular. */
+.visual-oculto{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ap-telas{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px 12px;min-width:0;max-width:640px}
+.ap-troca{margin:0}
+.ap-exemplo{justify-self:end;font-size:13.5px;color:var(--texto-3)}
+.ap-pilha{grid-column:1/-1;display:grid;min-width:0;touch-action:pan-y;overflow-x:clip}
+.ap-tela{grid-area:1/1;display:grid;gap:18px;align-content:start;min-width:0}
+.ap-palco{background:var(--superficie-2);border-radius:var(--raio-folha);padding:20px}
+.ap-area{position:relative;aspect-ratio:1/1;filter:drop-shadow(0 14px 30px rgba(9,40,29,.14))}
+.ap-janela{position:absolute;inset:0;background:var(--superficie);
+  clip-path:inset(0 26.9% 0 26.9% round 22px);transition:clip-path .62s var(--ease)}
+.ap-img{position:absolute;display:block;transition:opacity .34s var(--ease) .08s,transform .62s var(--ease)}
+.ap-img img{display:block;width:100%;height:100%;object-fit:cover}
+/* celular: a tela inteira, na altura do palco; computador: a largura toda, centrado */
+.ap-img-celular{top:0;bottom:0;left:26.9%;right:26.9%}
+.ap-img-computador{left:0;right:0;top:15.625%;bottom:15.625%;opacity:0;transform:scale(.9)}
+.ap-telas[data-aparelho="computador"] .ap-janela{clip-path:inset(15.625% 0 15.625% 0 round 14px)}
+.ap-telas[data-aparelho="computador"] .ap-img-celular{opacity:0;transform:scale(1.08)}
+.ap-telas[data-aparelho="computador"] .ap-img-computador{opacity:1;transform:none}
+.js .ap-area{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ap-legenda{display:grid;gap:6px}
+.ap-passo{font-size:13.5px;font-weight:600;color:var(--acao-suave-texto)}
+.ap-titulo-tela{font-size:23px;font-weight:500;letter-spacing:-.02em}
+.ap-texto-tela{font-size:16.5px;color:var(--texto-2);max-width:54ch}
+.ap-controles{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ap-pontos{display:flex}
+.ap-pontos button{width:48px;height:48px;display:grid;place-items:center;border-radius:999px;-webkit-tap-highlight-color:transparent}
+.ap-pontos i{display:block;width:8px;height:8px;border-radius:99px;background:var(--texto-3);opacity:.5;transition:width .35s var(--ease),background .25s,opacity .25s}
+.ap-pontos [aria-selected="true"] i{width:26px;background:var(--acao);opacity:1}
+.ap-setas{display:flex;gap:10px}
+.ap-seta{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--superficie-2);color:var(--texto-1);transition:transform .2s var(--ease),background .2s}
+.ap-seta-prox{background:var(--acao);color:var(--acao-texto)}
+.ap-seta:active{transform:scale(.94)}
+/* troca de tela: a nova entra de lado, a velha sai para o outro */
+.js .ap-tela{opacity:0;visibility:hidden;transform:translateX(var(--de,24px));pointer-events:none;
+  transition:opacity .28s var(--ease),transform .5s var(--ease),visibility 0s linear .5s}
+.js .ap-tela.ativa{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
+html:not(.js) .ap-tela:not(:first-child),html:not(.js) .ap-troca,html:not(.js) .ap-controles,html:not(.js) .ap-img-computador{display:none}
+@media (prefers-color-scheme:dark){.ap-area{filter:drop-shadow(0 14px 30px rgba(0,0,0,.4))}}
+/* 600 a 959: uma coluna; o palco não passa de 640 */
+/* até 599: sem cartão em volta e um recorte legível em vez da tela inteira miúda.
+   O print do computador fica a 800px de largura (sizes) e mostra o pedaço que importa
+   em cada tela (--fx, --fy); o do celular ocupa a largura e mostra a altura que importa (--fy-cel). */
+@media (max-width:599px){
+  .ap-palco{padding:0;background:none}
+  .ap-area{aspect-ratio:3/4}
+  .ap-janela,.ap-telas[data-aparelho="computador"] .ap-janela{clip-path:inset(0 round 22px)}
+  .ap-img-celular,.ap-img-computador{inset:0}
+  .ap-img-celular img{object-position:50% var(--fy-cel,0%)}
+  .ap-img-computador img{object-fit:none;object-position:var(--fx,50%) var(--fy,0%)}
+  .ap-titulo-tela{font-size:21px}
+  .ap-texto-tela{font-size:16px}
+}
+.ap-inicio{--fx:30%;--fy:0%;--fy-cel:0%}
+.ap-pedido{--fx:30%;--fy:100%;--fy-cel:100%}
+.ap-aceite{--fx:50%;--fy:100%;--fy-cel:100%}
+.ap-fiado{--fx:100%;--fy:12%;--fy-cel:16%}
+@media (max-width:359px){.ap-pontos button{width:40px}}
+@media (prefers-reduced-motion:reduce){
+  .js .ap-tela,.ap-janela,.ap-img,.ap-pontos i,.ap-seta{transition:none!important}
+  .js .ap-tela{transform:none}
+}
+@media (max-width:479px){
+  .ap-troca button{padding:0 14px}
+  .ap-exemplo{grid-column:1/-1;justify-self:start;order:3;margin-top:-6px}
+  .ap-controles{order:2}
+}

@@ -230,4 +230,98 @@
       });
     });
   }
+
+  /* ---- telas do app: celular ou computador, e qual tela ----
+     Só a primeira tela do celular vem com a imagem pronta. As outras recebem o endereço na
+     hora de aparecer (e a seguinte, logo depois), e a troca espera a imagem estar pronta,
+     para nunca mostrar o quadro vazio. Setas do teclado nos pontinhos, como numa lista de abas. */
+  var telas = $('#ap-telas');
+  if (telas) {
+    var paineis = $$('.ap-tela', telas), abas = $$('[role="tab"]', telas), troca = $('#ap-troca', telas);
+    var botoesTroca = $$('button', troca), atual = 0, aparelho = 'celular', vez = 0, n = paineis.length;
+    var carrega = function (painel, ap) {
+      var pic = $('.ap-img-' + ap, painel);
+      $$('[data-srcset]', pic).forEach(function (el) { el.setAttribute('srcset', el.getAttribute('data-srcset')); el.removeAttribute('data-srcset'); });
+      return $('img', pic);
+    };
+    var pronta = function (img) {
+      img.loading = 'eager';
+      if (img.complete && img.naturalWidth) return Promise.resolve();
+      return new Promise(function (ok) {
+        var t = setTimeout(ok, 1500);
+        var fim = function () { clearTimeout(t); ok(); };
+        img.addEventListener('load', fim, { once: true });
+        img.addEventListener('error', fim, { once: true });
+      });
+    };
+    var ir = function (i, dir) {
+      i = (i + n) % n;
+      if (i === atual) return;
+      var minha = ++vez, alvo = paineis[i];
+      pronta(carrega(alvo, aparelho)).then(function () {
+        if (minha !== vez) return;
+        var velho = paineis[atual];
+        if (!reduzido) {
+          alvo.style.setProperty('--de', (dir > 0 ? 24 : -24) + 'px');
+          void alvo.offsetWidth;
+          velho.style.setProperty('--de', (dir > 0 ? -24 : 24) + 'px');
+        }
+        velho.classList.remove('ativa'); velho.setAttribute('aria-hidden', 'true'); velho.inert = true;
+        alvo.classList.add('ativa'); alvo.removeAttribute('aria-hidden'); alvo.inert = false;
+        abas.forEach(function (a, j) { a.setAttribute('aria-selected', String(j === i)); a.tabIndex = j === i ? 0 : -1; });
+        atual = i;
+        carrega(paineis[(i + 1) % n], aparelho);
+      });
+    };
+    var poeAparelho = function (ap) {
+      if (ap === aparelho) return;
+      aparelho = ap;
+      botoesTroca.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-aparelho') === ap)); });
+      troca.style.setProperty('--i', ap === 'computador' ? 1 : 0);
+      pronta(carrega(paineis[atual], ap)).then(function () {
+        if (aparelho !== ap) return;
+        telas.setAttribute('data-aparelho', ap);
+        carrega(paineis[(atual + 1) % n], ap);
+      });
+    };
+    botoesTroca.forEach(function (b) { b.addEventListener('click', function () { poeAparelho(b.getAttribute('data-aparelho')); }); });
+    $$('.ap-seta', telas).forEach(function (b) {
+      b.addEventListener('click', function () { var p = +b.getAttribute('data-passo'); ir(atual + p, p); });
+    });
+    abas.forEach(function (a, j) {
+      a.addEventListener('click', function () { ir(j, j > atual ? 1 : -1); });
+      a.addEventListener('keydown', function (e) {
+        var k = e.key;
+        var alvo = k === 'ArrowRight' ? j + 1 : k === 'ArrowLeft' ? j - 1 : k === 'Home' ? 0 : k === 'End' ? n - 1 : null;
+        if (alvo === null) return;
+        e.preventDefault();
+        alvo = (alvo + n) % n;
+        abas[alvo].focus();
+        ir(alvo, alvo > j ? 1 : -1);
+      });
+    });
+    /* deslizar de lado troca de tela; um toque na imagem troca de aparelho */
+    var pilha = $('.ap-pilha', telas), x0 = null, y0 = 0, arrastou = false;
+    pilha.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; arrastou = false; });
+    pilha.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0, dy = e.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { arrastou = true; ir(atual + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
+    });
+    pilha.addEventListener('pointercancel', function () { x0 = null; });
+    $$('.ap-area', telas).forEach(function (area) {
+      area.addEventListener('click', function () {
+        if (arrastou) { arrastou = false; return; }
+        poeAparelho(aparelho === 'celular' ? 'computador' : 'celular');
+      });
+    });
+    /* quando a seção chega perto, a segunda tela do celular já vem */
+    if ('IntersectionObserver' in window) {
+      var olho = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { carrega(paineis[1], 'celular'); olho.disconnect(); }
+      }, { rootMargin: '300px 0px' });
+      olho.observe(telas);
+    }
+  }
 })();
