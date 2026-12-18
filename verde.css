@@ -669,3 +669,12 @@ ul{margin:0;padding:0}
 .ot-lista,.ot-lista li{min-width:0}
 .ot-lista li>span:first-child{flex:1 1 auto}
 @media (max-width:359px){.offline{padding:20px 14px}.offline-tela{padding:12px}.ot-lista li{padding:10px 12px}}
+/* a ressalva da internet: o mesmo texto e o mesmo desenho na faixa "Sem internet" e na lista do Pro */
+.aviso-rede{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:10px 12px;border-radius:var(--raio-compacto);background:var(--superficie-2);font-size:14.5px;line-height:1.45;color:var(--texto-2)}
+.aviso-rede svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px;color:var(--texto-1)}
+.aviso-rede b{color:var(--texto-1);font-weight:600}
+.modulos .aviso-rede{margin-top:10px}
+@media (max-width:599px){.ap-cel .ap-total{flex-direction:column;gap:0}.ap-cel .ap-total b{font-size:11.5px}}
+@media (max-width:599px){.ap-cel .ap-folha-topo{flex-direction:column;align-items:flex-start;gap:4px}.ap-resumo{white-space:normal}}
+@media (max-width:399px){.ap-folha{right:37%}}
+.ap-folha,.ap-cel-tela,.ap-lista{grid-template-columns:minmax(0,1fr)}
