@@ -738,3 +738,79 @@ html:not(.js) .ap-tela:not(:first-child),html:not(.js) .ap-troca,html:not(.js) .
 .gravador.soltou .mic-grande{animation:aperto .2s var(--seco)}
 @keyframes aperto{0%{transform:scale(.9)}100%{transform:none}}
 .btn{transition:background-color .18s var(--seco),transform .12s var(--seco),border-color .18s var(--seco)}
+/* ================= LANDING VIVA (19/12/2026, protótipo do Gustavo) =================
+   Nove capítulos, fundo alternado: névoa (--fundo), branco (.secao-alt, --superficie) e verde
+   (.cap-escuro e .final, --heroi). Pouco texto: rótulo numerado, título em dois tons, uma frase e
+   a peça viva ao lado. No computador, cada capítulo ocupa a tela (min-height) e o conteúdo fica
+   no meio. Contraste conferido nos dois temas (ferramentas/contraste-dom.mjs). */
+.cap-num{font-variant-numeric:tabular-nums}
+.cap-num .num{font-weight:600}
+.cap-secao .titulo{font-size:clamp(34px,5.4vw,62px);font-weight:400;letter-spacing:-.04em;line-height:1.04}
+.cap-secao .titulo .tom{color:var(--icone);font-weight:500}
+.cap-secao .lead{font-size:clamp(17.5px,1.6vw,20px);max-width:34ch}
+.cap-secao .cabeca{margin-bottom:36px}
+.cap-grade{display:grid;gap:36px;align-items:center}
+@media (min-width:960px){
+  .cap-secao{min-height:min(100svh,980px);display:flex;align-items:center;padding:112px 0}
+  .cap-secao>.wrap{width:100%}
+  .cap-grade{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px}
+  .cap-grade-telas{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+  .hero.cap-secao{min-height:calc(100svh - 72px);padding:40px 0 64px}
+}
+.cap-estreito{max-width:900px}
+/* herói: o rótulo numerado em cima do título, a frase e o botão ao lado */
+.hero .cap-num{margin-bottom:18px}
+/* selos do "Como funciona" */
+.selos-cap{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.selos-cap li{font-size:14.5px;font-weight:600;padding:9px 14px;border-radius:999px;background:var(--acao-suave);color:var(--acao-suave-texto)}
+/* capítulo verde */
+.cap-escuro{background:var(--heroi);color:var(--heroi-texto)}
+.cap-escuro .rotulo{color:var(--heroi-destaque)}
+.cap-escuro .titulo .tom{color:var(--heroi-destaque)}
+.cap-escuro .lead{color:var(--heroi-texto-2)}
+.cap-escuro .btn-contorno{margin-top:24px;color:var(--heroi-texto);border-color:var(--heroi-trilho)}
+.cap-escuro .btn-contorno:hover{border-color:var(--heroi-texto-2)}
+.cap-escuro .cliente-telas{max-width:460px}
+.cap-escuro .cl-conversa,.cap-escuro .cl-pagina{border-color:transparent}
+.cl-avisado{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 18px;border-radius:999px;background:var(--destaque);color:var(--destaque-texto);font-size:15px;font-weight:600}
+.cl-avisado svg{width:16px;height:16px}
+.final .tom{color:var(--heroi-destaque);font-weight:500}
+.final .rotulo{color:var(--heroi-destaque)}
+.final .ramos-linha{font-size:15px;line-height:1.6;margin-top:22px}
+.final .ramos-linha a{color:var(--heroi-texto);font-weight:500;text-decoration:underline;text-decoration-color:var(--heroi-trilho);text-underline-offset:4px;padding:12px 0}
+/* do aceite à entrega */
+.trilho-os{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 20px}
+.trilho-os li{text-align:center;padding:13px 4px;border-radius:999px;background:var(--superficie-2);color:var(--texto-2);font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trilho-os li.feita{background:var(--acao-suave);color:var(--acao-suave-texto)}
+.trilho-os li.agora{background:var(--acao);color:var(--acao-texto)}
+@media (max-width:399px){.trilho-os li{font-size:13px;padding:12px 2px}}
+.recursos{list-style:none;padding:0;display:grid;gap:12px}
+@media (min-width:640px){.recursos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.recursos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.recursos li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-content:start;background:var(--superficie);border:1px solid var(--separador);border-radius:var(--raio-cartao);padding:20px}
+.recursos .ic{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--acao-suave);color:var(--acao-suave-texto)}
+.recursos .ic svg{width:22px;height:22px}
+.recursos b{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recursos li>span:last-child{font-size:15px;color:var(--texto-2)}
+/* a cena sem internet, agora ao lado do texto */
+#sem-internet .aviso-rede{margin-top:22px;max-width:440px}
+#sem-internet .offline-tela{max-width:520px}
+/* planos: o ciclo fica logo abaixo do título */
+#planos .ciclo{margin-bottom:22px}
+/* ---- assentar na rolagem: sobe 10px e aparece em 300ms, uma vez. Só com o script (verde.js
+   põe .js-rv) e sem "reduzir movimento"; o herói nunca espera. ---- */
+.js-rv .rv{opacity:0;transform:translateY(10px)}
+.js-rv .rv.dentro{opacity:1;transform:none;transition:opacity .3s var(--seco),transform .34s var(--seco)}
+.js-rv .rv-2.dentro{transition-delay:60ms}
+.js-rv .rv-3.dentro{transition-delay:120ms}
+.js-rv .rv .cl-avisado{opacity:0;transform:translateY(8px)}
+.js-rv .rv.dentro .cl-avisado{opacity:1;transform:none;transition:opacity .26s var(--seco) .45s,transform .3s var(--seco) .45s}
+/* índice dos capítulos, à direita, só em tela larga */
+.capitulos{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:30;display:none;gap:2px;flex-direction:column}
+@media (min-width:1320px){.capitulos:not([hidden]){display:flex}}
+.capitulos a{display:grid;place-items:center;width:28px;height:28px}
+.capitulos a i{display:block;width:8px;height:8px;border-radius:99px;background:var(--texto-3);opacity:.45;transition:height .3s var(--seco),opacity .2s,background-color .2s}
+.capitulos a[aria-current="true"] i{height:24px;opacity:1;background:var(--icone)}
+.cap-escuro .cliente-telas{color:var(--texto-1)}
+@media (min-width:960px){.cap-secao{min-height:min(88svh,860px)}}
+.final .ramos-linha a{display:inline-block;padding:14px 0;line-height:1.45}

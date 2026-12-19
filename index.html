@@ -26,7 +26,7 @@
 <link rel="canonical" href="https://oravio.com.br/">
 <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="verde.css?v=20261218h">
+<link rel="stylesheet" href="verde.css?v=20261219a">
 <!-- Medição de visitas (Umami, sem cookies). O ID não é segredo. Toques nos botões: medicao.js. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="9f0b3a62-4182-475e-bf6d-a09412da9a50" data-domains="oravio.com.br,www.oravio.com.br"></script>
 <script type="application/ld+json">
@@ -81,22 +81,21 @@
 </header>
 <main id="conteudo">
 
-  <!-- 1. O HERÓI. O Início do app, ampliado. Os números são de EXEMPLO, e o rótulo "valores de
-       exemplo" fica dentro do cartão, colado neles, em qualquer largura: sem o rótulo à vista,
-       R$ 38.640 vira promessa de renda. Contas: 920 × 42 = 38.640 (dezembro, dia 18) e
-       840 × 39 = 32.760 (novembro). O fiado da Beatriz (R$ 890) é o mesmo orçamento da demonstração.
-       Sem JavaScript, o cartão fica parado em dezembro. -->
-  <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+  <!-- LANDING VIVA (19/12/2026, protótipo do Gustavo, "landing-viva-prototipo.html"). Nove
+       capítulos com fundo alternado (névoa, branco, verde), pouco texto, e cada um assenta na
+       rolagem: sobe 10px e aparece em 300ms (verde.css, .rv). O herói NÃO espera: chega pronto,
+       visível e clicável no primeiro instante (decisão de 18/12). Os números são de EXEMPLO, e o
+       rótulo "valores de exemplo" fica dentro do cartão. Contas: 920 × 42 = 38.640 (dezembro,
+       dia 18) e 840 × 39 = 32.760 (novembro). Sem JavaScript, nada fica escondido. -->
+  <section class="hero cap-secao" id="inicio" aria-labelledby="titulo-hero" data-cap="Início">
     <div class="wrap">
       <div class="hero-intro">
-        <h1 id="titulo-hero"><span class="linha">Fale o pedido.</span> <span class="linha">O orçamento <span class="tom">sai pronto.</span></span></h1>
         <div>
-          <p class="hero-sub">No balcão ou na casa do cliente, você fala e o Oravio monta o orçamento com peça, mão de obra e <strong>os preços da sua tabela</strong>. Aprovou, vira ordem de serviço até a entrega, sem formulário e sem planilha.</p>
-          <ul class="checks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pro com tudo liberado por 7 dias</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mensal, semestral ou anual</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sem fidelidade e sem multa</li>
-          </ul>
+          <p class="rotulo cap-num"><span class="num">01</span> · Oravio</p>
+          <h1 id="titulo-hero"><span class="linha">Fale o pedido.</span> <span class="linha">O orçamento <span class="tom">sai pronto.</span></span></h1>
+        </div>
+        <div>
+          <p class="hero-sub">Você fala, o Oravio monta com <strong>os preços da sua tabela</strong>. Aprovou, vira ordem de serviço com um toque.</p>
           <div class="hero-cta">
             <a class="btn btn-primario" data-track="cta-signup" href="https://app.oravio.com.br/cadastro">Criar minha conta</a>
             <p class="preco-linha"><strong>Pro R$ 34,90/mês</strong><span>você ativa o teste de 7 dias dentro do app</span></p>
@@ -129,68 +128,29 @@
         <div class="cartao-pe">
           <p class="chip receber"><span class="chip-rotulo">Fiado a receber</span><span class="chip-valor num" id="c-fiado">R$ 890,00</span><span class="chip-sub" id="c-fiado-sub">Beatriz · há 5 dias</span></p>
           <p class="chip"><span class="chip-rotulo">Ordens de serviço</span><span class="chip-valor" id="c-os">5 para entregar</span><span class="chip-sub" id="c-os-sub">3 entregas até sexta</span></p>
-          <p class="chip"><span class="chip-rotulo">Último aceite</span><span class="chip-valor" id="c-aceite">Beatriz aceitou</span><span class="chip-sub" id="c-aceite-sub">OS aberta · entrega amanhã</span></p>
-        </div>
-      </div>
-
-      <div class="hero-acoes">
-        <a class="barra-voz" href="#demonstracao" aria-label="Descreva o orçamento: ver a demonstração por texto, áudio ou foto">
-          <span class="dica">Descreva o orçamento…</span>
-          <span class="bt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span>
-          <span class="bt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
-          <span class="bt mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v3"/></svg></span>
-        </a>
-      </div>
-      <p class="ramos-linha">Feito para <a href="app-orcamento-oficina-mecanica.html">oficina</a>, <a href="app-orcamento-ar-condicionado.html">ar-condicionado</a>, <a href="app-orcamento-assistencia-tecnica.html">assistência técnica</a>, <a href="app-orcamento-eletricista.html">eletricista</a> e quem mais trabalha com peça e mão de obra.</p>
-    </div>
-  </section>
-
-  <!-- 1b. SEM INTERNET (pacote de 18/12, noite). Roda uma vez quando entra na tela: o sinal cai,
-       o orçamento é montado pelo catálogo e fica "Salvo no aparelho", o sinal volta e ele sobe
-       sozinho (a marca some). É o que o app faz hoje: docs/offline.md no repositório do app
-       ("O que dá pra fazer sem rede"); as frases da cena são as do app ("Sem conexão desde 14:32",
-       "Salvo no aparelho"). Voz e foto precisam de internet, e o texto diz isso.
-       O HTML traz o estado FINAL (data-estado="voltou"): sem JavaScript ou com "reduzir
-       movimento", a cena aparece parada no fim e os três passos contam a história. -->
-  <section class="faixa-offline" id="sem-internet" aria-labelledby="titulo-offline">
-    <div class="wrap">
-      <div class="offline">
-        <div class="offline-texto">
-          <p class="rotulo">Sem internet</p>
-          <h2 class="titulo-medio" id="titulo-offline">Caiu o sinal? <span class="tom">O orçamento sai igual.</span></h2>
-          <ol class="offline-passos">
-            <li data-passo="sem-sinal"><b>O sinal cai</b> no fundo da oficina ou na casa do cliente.</li>
-            <li data-passo="salvo"><b>Você monta pelo catálogo</b> e salva. Fica guardado no aparelho.</li>
-            <li data-passo="voltou"><b>O sinal volta</b> e ele sobe sozinho, sem você fazer nada.</li>
-          </ol>
-          <p class="aviso-rede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="M12 20h.01"/></svg><span><b>Voz e foto precisam de internet.</b> Pelo catálogo, dá para montar sem sinal.</span></p>
-        </div>
-        <div class="offline-tela" id="offline-tela" data-estado="voltou" aria-hidden="true">
-          <div class="ot-topo"><b>Orçamentos</b><span class="ot-sinal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="M12 20h.01"/></svg>Sem conexão desde 14:32</span></div>
-          <ul class="ot-lista">
-            <li><span><b>Rafael</b><small>Revisão de ar split</small></span> <span class="ot-dir"><b class="num">R$ 320,00</b></span></li>
-            <li><span><b>Maria do Carmo</b><small>Limpeza de condensador</small></span> <span class="ot-dir"><b class="num">R$ 180,00</b></span></li>
-            <li class="ot-novo"><span><b>Beatriz</b><small>Compressor, gás e mão de obra</small></span> <span class="ot-dir"><b class="num">R$ 890,00</b><em class="ot-marca">Salvo no aparelho</em><em class="ot-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sincronizado</em></span></li>
-          </ul>
+          <p class="chip"><span class="chip-rotulo">Último aceite</span><span class="chip-valor" id="c-aceite">Beatriz aceitou</span><span class="chip-sub" id="c-aceite-sub">pelo link, agora há pouco</span></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. A HISTÓRIA DA BEATRIZ: demonstração + os 3 passos, contados uma vez só.
-       A foto é de uma ANOTAÇÃO: o app lê print de conversa, anotação e formulário, e não reconhece
-       aparelho (api/mensagem/processar-imagem no repositório do app). O áudio é simulado por botões:
-       o gesto de segurar briga com a rolagem no celular e ninguém precisa liberar o microfone.
-       A conta: 520 + 120 + 250 = 890, e "do seu catálogo" porque o item fora do catálogo soma zero
-       no app (lib/total-orcamento.ts): a IA não inventa preço. -->
-  <section class="secao secao-alt" id="demonstracao" aria-labelledby="titulo-demo">
-    <div class="wrap">
-      <div class="cabeca" id="como-funciona">
-        <p class="rotulo">Como funciona</p>
-        <h2 class="titulo" id="titulo-demo">Conte do seu jeito.<br><span class="tom">Texto, áudio ou foto.</span></h2>
-        <p class="lead">Você conta o pedido como contaria para um ajudante, e ele vira orçamento com os preços do seu catálogo. Experimente com o exemplo da Beatriz.</p>
+  <!-- 02. COMO FUNCIONA: a demonstração da Beatriz por texto, áudio ou foto. A foto é de uma
+       ANOTAÇÃO: o app lê print de conversa, anotação e formulário. O áudio é simulado por botões
+       (segurar briga com a rolagem e ninguém precisa liberar o microfone). A conta:
+       520 + 120 + 250 = 890, "do seu catálogo" porque item fora do catálogo soma zero no app. -->
+  <section class="secao secao-alt cap-secao" id="como-funciona" aria-labelledby="titulo-demo" data-cap="Como funciona">
+    <div class="wrap cap-grade">
+      <div class="cap-texto rv">
+        <p class="rotulo cap-num"><span class="num">02</span> · Como funciona</p>
+        <h2 class="titulo" id="titulo-demo">Conte do <span class="tom">seu jeito.</span></h2>
+        <p class="lead">Texto, áudio ou foto. O preço vem da sua tabela, nunca da IA.</p>
+        <ul class="selos-cap">
+          <li>Preço da sua tabela</li>
+          <li>Você confere antes</li>
+          <li>Áudio cancela deslizando</li>
+        </ul>
       </div>
-      <div class="demo-grade">
+      <div class="rv rv-2" id="demonstracao">
         <div class="painel" id="demo">
           <div class="abas" role="tablist" aria-label="Como contar o pedido">
             <button type="button" role="tab" id="aba-texto" aria-controls="painel-texto" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Texto</button>
@@ -241,32 +201,23 @@
             <div class="aba-acoes"><a class="btn btn-contorno" data-track="aceite-exemplo" href="exemplo-aceite.html">Ver como o cliente aceita</a></div>
           </div>
         </div>
-
-        <div>
-          <ol class="passos">
-            <li><span class="n">1</span><h3>Conte o pedido</h3><p>Por áudio, texto ou foto, do jeito que o cliente te contou. Na bancada, na rua, entre um serviço e outro.</p></li>
-            <li><span class="n">2</span><h3>Confira os itens</h3><p>Peça e mão de obra com os preços do seu catálogo. Você ajusta e só envia quando estiver certo.</p></li>
-            <li><span class="n">3</span><h3>Aprovou? Vira OS</h3><p>PDF com a sua logo e link para o cliente aceitar no celular. Aceitou, vira ordem de serviço até a entrega.</p></li>
-          </ol>
-          <ul class="provas">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span><b>O preço vem da sua tabela.</b> A IA não inventa valor: o que não está no catálogo fica sem preço para você conferir.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span><b>Você confere antes de enviar.</b> Item por item. Nada sai sem o seu OK.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span><b>Errou o áudio?</b> Deslize e cancele, do jeito que o seu dedo já sabe.</span></li>
-          </ul>
-        </div>
       </div>
+    </div>
+  </section>
 
-      <!-- O LADO DO CLIENTE: o que a Beatriz recebe. Fiel à página de aceite do app
-           (src/app/o/[token] no repositório do app): nome e logo de quem mandou, itens, total,
-           "Aceitar orçamento" e, embaixo, "Ao aceitar, … vê a sua resposta no app."
-           A conversa é genérica de propósito: nenhuma marca de aplicativo de mensagem. -->
-      <div class="cliente" aria-labelledby="titulo-cliente">
-        <div class="cliente-texto">
-          <p class="rotulo">Do lado do cliente</p>
-          <h3 class="titulo-medio" id="titulo-cliente">O que a Beatriz <span class="tom">recebe no celular.</span></h3>
-          <p class="lead">Um link na conversa. Ela abre, vê os itens e o total com a sua logo e aceita com um toque. Você é avisado no app, e o aceite vira ordem de serviço.</p>
-          <a class="btn btn-contorno" data-track="aceite-exemplo" href="exemplo-aceite.html">Aceitar como cliente, no exemplo</a>
-        </div>
+  <!-- 03. DO LADO DO CLIENTE. Fiel à página de aceite do app (src/app/o/[token]): nome e logo de
+       quem mandou, itens, total, "Aceitar orçamento" e "Ao aceitar, … vê a sua resposta no app".
+       O aceite NÃO abre a OS sozinho (o dono toca em "Abrir OS"), então o aviso diz só que você é
+       avisado. A conversa é genérica: nenhuma marca de aplicativo de mensagem. -->
+  <section class="secao cap-secao cap-escuro" id="cliente" aria-labelledby="titulo-cliente" data-cap="Cliente">
+    <div class="wrap cap-grade">
+      <div class="cap-texto rv">
+        <p class="rotulo cap-num"><span class="num">03</span> · Do lado do cliente</p>
+        <h2 class="titulo" id="titulo-cliente">Ela aceita com um toque. <span class="tom">Você é avisado.</span></h2>
+        <p class="lead">Sem baixar app e sem criar conta.</p>
+        <a class="btn btn-contorno" data-track="aceite-exemplo" href="exemplo-aceite.html">Aceitar como cliente, no exemplo</a>
+      </div>
+      <div class="rv rv-2">
         <div class="cliente-telas" aria-hidden="true">
           <div class="cl-conversa">
             <p class="cl-quem">Sua Loja · conversa</p>
@@ -284,61 +235,77 @@
             <p class="cl-nota">Ao aceitar, Sua Loja vê a sua resposta no app.</p>
           </div>
         </div>
+        <p class="cl-avisado" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Beatriz aceitou · você vê no app</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. A OPERAÇÃO. A OS é a peça principal; o resto numa grade menor. Só entra o que o app faz
-       hoje (dúvida 8, 18/12): saíram "cobrança em três tons", "relatório do mês" e "pacotes".
-       OS: fotos de entrada + checklist, etapas, "pronto para retirar" no link do cliente e
-       assinatura de retirada (docs/manual-do-usuario.md no repositório do app). -->
-  <section class="secao" id="operacao" aria-labelledby="titulo-operacao">
+  <!-- 04. DO ACEITE À ENTREGA. Só o que o app faz hoje: OS com fotos de entrada, etapas no link do
+       cliente e assinatura de retirada (docs/manual-do-usuario.md no app); fiado com lembrete pelo
+       WhatsApp que você revisa e envia (lib/lembrete-caderno.ts). Saíram "cobrança gentil",
+       "relatório do mês" e "pacotes". -->
+  <section class="secao cap-secao" id="operacao" aria-labelledby="titulo-operacao" data-cap="Operação">
     <div class="wrap">
-      <div class="cabeca">
-        <p class="rotulo">Do aceite ao pago</p>
-        <h2 class="titulo" id="titulo-operacao">A operação completa,<br><span class="tom">no mesmo lugar.</span></h2>
-        <p class="lead">O Pro leva o trabalho inteiro: orçamento aprovado, ordem de serviço e entrega. Sem caderno, sem planilha, sem caçar conversa antiga.</p>
+      <div class="cabeca rv">
+        <p class="rotulo cap-num"><span class="num">04</span> · Operação completa</p>
+        <h2 class="titulo" id="titulo-operacao">Do aceite <span class="tom">à entrega.</span></h2>
       </div>
-      <div class="os">
-        <div>
-          <span class="selo">Pro</span>
-          <h3 style="margin-top:12px">Ordem de serviço, do balcão até a entrega</h3>
-          <p>Aprovou, virou OS. O cliente acompanha a etapa por um link e para de ligar para perguntar.</p>
-          <a class="btn btn-contorno" href="ordem-de-servico.html">Ver a ordem de serviço</a>
-        </div>
-        <ol class="etapas">
-          <li><span class="marco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><b>Entrada</b><span>Fotos de como chegou e checklist. Acabou o “já veio assim”.</span></li>
-          <li class="agora"><span class="marco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><b>Na bancada</b><span>Cada etapa aparece no link do cliente.</span></li>
-          <li><span class="marco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><b>Pronto para retirar</b><span>O cliente vê no link que já pode buscar.</span></li>
-          <li><span class="marco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><b>Entregue com assinatura</b><span>Quem retira assina na tela.</span></li>
-        </ol>
-      </div>
-      <ul class="modulos">
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div><b>Link de aceite <span class="selo">Pro</span></b><p>O cliente vê o orçamento e aceita no celular. Você é avisado.</p></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><div><b>PDF com a sua logo e PIX</b><p>Itens separados, total e QR Code do PIX, pronto para o WhatsApp.</p></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><div><b>Caderno do fiado</b><p>Quem deve, quanto e desde quando, com lembrete pronto para você revisar e enviar.</p></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15h3M7 11h7M7 7h10"/></svg></span><div><b>Catálogo com seus preços</b><p>Peças e mão de obra guardadas uma vez. O orçamento puxa o valor sozinho.</p></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/></svg></span><div><b>Calculadora de preço</b><p>Seus custos e o lucro que você quer, para não cobrar no chute.</p></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="m2 2 20 20"/></svg></span><div><b>Funciona sem sinal</b><p>Abre e salva sem internet. O que você salvou sobe sozinho quando o sinal volta.</p><p class="aviso-rede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="M12 20h.01"/></svg><span><b>Voz e foto precisam de internet.</b> Pelo catálogo, dá para montar sem sinal.</span></p></div></li>
+      <ol class="trilho-os rv rv-2" aria-label="Etapas da ordem de serviço">
+        <li class="feita">Entrada</li>
+        <li class="agora" aria-current="step">Na bancada</li>
+        <li>Pronto</li>
+        <li>Entregue</li>
+      </ol>
+      <ul class="recursos">
+        <li class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5h3v15H6V5h3"/><path d="M9 12l2 2 4-4"/></svg></span><b>Ordem de serviço <span class="selo">Pro</span></b><span>Fotos da entrada, etapa no link do cliente e assinatura na retirada.</span></li>
+        <li class="rv rv-2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><b>Link de aceite <span class="selo">Pro</span></b><span>O cliente aceita no celular. Você é avisado.</span></li>
+        <li class="rv rv-3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><b>Caderno do fiado</b><span>Quem deve, quanto e desde quando, com o lembrete pronto para o WhatsApp.</span></li>
+        <li class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15h3M7 11h7M7 7h10"/></svg></span><b>Catálogo com seus preços</b><span>Guardado uma vez, o orçamento puxa sozinho.</span></li>
+        <li class="rv rv-2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/></svg></span><b>Calculadora de preço</b><span>Custo e lucro na conta, sem cobrar no chute.</span></li>
+        <li class="rv rv-3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><b>PDF com a sua logo e PIX</b><span>Itens, total e QR Code, pronto para mandar.</span></li>
       </ul>
+      <a class="mais rv" href="ordem-de-servico.html">Ver a ordem de serviço <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
 
-      <!-- CELULAR E COMPUTADOR. O app é um site: abre no navegador do celular (Android ou iPhone),
-           do tablet e do computador, e no celular instala na tela inicial. NÃO prometer loja: o
-           app da Play Store está só em teste fechado (docs/estado-do-produto.md no repositório do
-           app, 18/12) e não há app na App Store. -->
-      <div class="aparelhos" aria-labelledby="titulo-aparelhos">
-        <div class="aparelhos-texto">
-          <p class="rotulo">Celular e computador</p>
-          <h3 class="titulo-medio" id="titulo-aparelhos">Começa no balcão, <span class="tom">termina no computador.</span></h3>
-          <p class="lead">A mesma conta no celular, no tablet e no computador. Abre no navegador, Android ou iPhone, e no celular você instala na tela inicial, como um app. O que salva num aparece no outro.</p>
+  <!-- 05. SEM INTERNET. Roda uma vez quando entra na tela: o sinal cai, o orçamento é montado pelo
+       catálogo e fica "Salvo no aparelho", o sinal volta, um check marca "Sincronizado" e some.
+       É o que o app faz hoje (docs/offline.md no app). Voz e foto precisam de internet, e a
+       ressalva diz isso. O HTML traz o estado FINAL: sem JavaScript ou com "reduzir movimento",
+       a cena aparece parada no fim. -->
+  <section class="secao secao-alt cap-secao" id="sem-internet" aria-labelledby="titulo-offline" data-cap="Sem internet">
+    <div class="wrap cap-grade">
+      <div class="cap-texto rv">
+        <p class="rotulo cap-num"><span class="num">05</span> · Sem internet</p>
+        <h2 class="titulo" id="titulo-offline">Sem sinal, <span class="tom">sem parar.</span></h2>
+        <p class="lead">Monta pelo catálogo, salva no aparelho e sobe sozinho quando o sinal volta.</p>
+        <p class="aviso-rede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="M12 20h.01"/></svg><span><b>Voz e foto precisam de internet.</b> Pelo catálogo, dá para montar sem sinal.</span></p>
+      </div>
+      <div class="rv rv-2">
+        <div class="offline-tela" id="offline-tela" data-estado="voltou" aria-hidden="true">
+          <div class="ot-topo"><b>Orçamentos</b><span class="ot-sinal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="M12 20h.01"/></svg>Sem conexão desde 14:32</span></div>
+          <ul class="ot-lista">
+            <li><span><b>Rafael</b><small>Revisão de ar split</small></span> <span class="ot-dir"><b class="num">R$ 320,00</b></span></li>
+            <li><span><b>Maria do Carmo</b><small>Limpeza de condensador</small></span> <span class="ot-dir"><b class="num">R$ 180,00</b></span></li>
+            <li class="ot-novo"><span><b>Beatriz</b><small>Compressor, gás e mão de obra</small></span> <span class="ot-dir"><b class="num">R$ 890,00</b><em class="ot-marca">Salvo no aparelho</em><em class="ot-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sincronizado</em></span></li>
+          </ul>
         </div>
-        <!-- TELAS DO APP (18/12/2026, noite). Prints reais do app com dados de exemplo (Frio Certo
-             Climatização, nomes inventados, telefone com DDD 00), feitos contra o banco falso de
-             scripts/landing no repositório do app (docs/landing.md, "Como refazer os prints").
-             Sem moldura de aparelho. "Celular / Computador" troca o print da MESMA tela (o contorno
-             muda de forma, clip-path); setas, pontinhos e deslizar trocam de tela.
-             O que cada legenda promete foi conferido no app: lembrete de fiado pelo WhatsApp
-             (lib/lembrete-caderno.ts), aceite pela página /o sem login. -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. CELULAR E COMPUTADOR. O app é um site: abre no navegador do celular (Android ou iPhone),
+       do tablet e do computador, e no celular instala na tela inicial. NÃO prometer loja: o app da
+       Play Store está só em teste fechado e não há app na App Store. Prints reais com dados de
+       exemplo (docs/landing.md no app, "Telas do app com prints reais"). -->
+  <section class="secao cap-secao" id="aparelhos" aria-labelledby="titulo-aparelhos" data-cap="Aparelhos">
+    <div class="wrap cap-grade cap-grade-telas">
+      <div class="cap-texto rv">
+        <p class="rotulo cap-num"><span class="num">06</span> · Celular e computador</p>
+        <h2 class="titulo" id="titulo-aparelhos">Começa no balcão, <span class="tom">termina no computador.</span></h2>
+        <p class="lead">A mesma conta no celular, no tablet e no computador, direto no navegador.</p>
+      </div>
+      <div class="rv rv-2">
         <div class="ap-telas" id="ap-telas" data-aparelho="celular">
           <div class="ciclo ap-troca" id="ap-troca" role="group" aria-label="Ver a tela no">
             <button type="button" data-aparelho="celular" aria-pressed="true">Celular</button>
@@ -408,37 +375,17 @@
     </div>
   </section>
 
-  <!-- 4. PARA QUEM É. Os quatro ramos com página levam a ela. Salão e marcenaria ainda não têm
-       página (pendente com o Gustavo em 18/12): ficam na lista sem link. -->
-  <section class="secao secao-alt" id="para-quem" aria-labelledby="titulo-ramos">
+  <!-- 07. PLANOS. Os números repetem a vitrine do app (src/lib/ciclos.ts e
+       src/components/secao-plano.tsx). Mudou lá, muda aqui, em planos.html e no llms.txt no mesmo
+       dia. O Pro é a vitrine; o Básico de R$ 0 é a porta de entrada; a Equipe existe no app
+       (R$ 59,90, até 3 pessoas). Sem selo "Mais escolhido" e sem "grátis". -->
+  <section class="secao secao-alt cap-secao" id="planos" aria-labelledby="titulo-planos" data-cap="Planos">
     <div class="wrap">
-      <div class="cabeca">
-        <p class="rotulo">Para quem é</p>
-        <h2 class="titulo" id="titulo-ramos">Feito para quem<br><span class="tom">trabalha com as mãos.</span></h2>
-        <p class="lead">Se o seu dia é balcão, peça, mão de obra e entrega, e o cliente pede preço pelo WhatsApp, o Oravio foi pensado para a sua rotina.</p>
+      <div class="cabeca rv">
+        <p class="rotulo cap-num"><span class="num">07</span> · Planos</p>
+        <h2 class="titulo" id="titulo-planos">Ferramenta de trabalho, <span class="tom">preço claro.</span></h2>
       </div>
-      <ul class="ramos">
-        <li><a href="app-orcamento-oficina-mecanica.html"><b>Oficina e auto center <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></b><p>Peça e mão de obra no mesmo orçamento, aceite antes de abrir o carro e OS até a entrega.</p></a></li>
-        <li><a href="app-orcamento-ar-condicionado.html"><b>Ar-condicionado e refrigeração <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></b><p>Instalação, limpeza e troca de compressor orçadas na casa do cliente.</p></a></li>
-        <li><a href="app-orcamento-assistencia-tecnica.html"><b>Assistência técnica <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></b><p>Orçamento no balcão, OS na bancada e “pronto para retirar” no link do cliente.</p></a></li>
-        <li><a href="app-orcamento-eletricista.html"><b>Eletricista e encanador <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></b><p>Conte o serviço por áudio no caminho e chegue com o preço já enviado.</p></a></li>
-        <li><div class="ramo"><b>Salão e barbearia</b><p>Fiado dos clientes fiéis e lembrete gentil, sem constrangimento.</p></div></li>
-        <li><div class="ramo"><b>Marcenaria e serralheria</b><p>Material e mão de obra num PDF com a sua logo, aceito pelo celular.</p></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 5. PLANOS. Os números repetem a vitrine do app (src/lib/ciclos.ts e
-       src/components/secao-plano.tsx). Mudou lá, muda aqui, em planos.html e no llms.txt no mesmo dia.
-       Postura de 14/12: o Pro é a vitrine; o Básico de R$ 0 é só a porta de entrada. Todos os
-       botões levam ao cadastro: a conta nasce no Básico e o teste do Pro é ativado no app. -->
-  <section class="secao" id="planos" aria-labelledby="titulo-planos">
-    <div class="wrap">
-      <div class="cabeca">
-        <p class="rotulo">Planos</p>
-        <h2 class="titulo" id="titulo-planos">Ferramenta de trabalho,<br><span class="tom">preço na página.</span></h2>
-        <p class="lead">O Pro se paga no primeiro serviço fechado do mês. Teste por 7 dias: ative quando tiver um cliente para atender.</p>
-      </div>
+      <div class="rv rv-2">
       <div class="ciclo" id="ciclo" role="group" aria-label="Ciclo de pagamento">
         <button type="button" data-ciclo="mensal" aria-pressed="true">Mensal</button>
         <button type="button" data-ciclo="anual" aria-pressed="false">Anual · −17%</button>
@@ -484,23 +431,18 @@
           <a class="btn btn-contorno" data-track="cta-signup" href="https://app.oravio.com.br/cadastro">Começar no Básico</a>
         </article>
       </div>
-      <ul class="garantias">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>PIX ou cartão</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>Sem fidelidade: cancele quando quiser</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reembolso de 100% até 7 dias após a primeira cobrança</li>
-      </ul>
-      <a class="mais" href="planos.html">Ver todos os detalhes dos planos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
     </div>
   </section>
 
-  <!-- 6. DÚVIDAS. Só as 5 que decidem; a lista completa (e o FAQPage do Google) fica em planos.html,
-       num lugar só, para não sair do ar desatualizada. -->
-  <section class="secao secao-alt" id="duvidas" aria-labelledby="titulo-duvidas">
-    <div class="wrap">
-      <div class="cabeca">
-        <p class="rotulo">Dúvidas</p>
-        <h2 class="titulo" id="titulo-duvidas">Perguntas de quem<br><span class="tom">está na bancada.</span></h2>
+  <!-- 08. DÚVIDAS. Só as 5 que decidem; a lista completa (e o FAQPage do Google) fica em planos.html. -->
+  <section class="secao cap-secao" id="duvidas" aria-labelledby="titulo-duvidas" data-cap="Dúvidas">
+    <div class="wrap cap-estreito">
+      <div class="cabeca rv">
+        <p class="rotulo cap-num"><span class="num">08</span> · Dúvidas</p>
+        <h2 class="titulo" id="titulo-duvidas">Perguntas <span class="tom">diretas.</span></h2>
       </div>
+      <div class="rv rv-2">
       <div class="duvidas">
         <details><summary>Como funciona o teste de 7 dias?</summary><p class="resp">Você cria a conta, que começa no Básico, e ativa os 7 dias do Pro no app quando tiver um cliente para atender. Uma vez por conta, com tudo liberado.</p></details>
         <details><summary>O preço pode sair errado?</summary><p class="resp">O preço vem do seu catálogo: a IA monta os itens, mas não inventa valor. O que não está cadastrado fica sem preço para você conferir. E nada é enviado sem você revisar.</p></details>
@@ -509,25 +451,29 @@
         <details><summary>Consigo cancelar quando quiser?</summary><p class="resp">Sim, sem fidelidade e sem multa. Você usa até o fim do período pago e a conta volta para o Básico. E se assinar e não servir, devolvemos 100% da primeira cobrança se você pedir em até 7 dias.</p></details>
       </div>
       <a class="mais" href="ajuda.html">Mais respostas na Ajuda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
     </div>
   </section>
 
-  <!-- 7. A CHAMADA FINAL, com o rosto do Oravio parado (nada em laço). -->
-  <section class="secao final" id="final" aria-labelledby="titulo-final">
+  <!-- 09. COMEÇAR, com o rosto do Oravio parado (nada em laço). Os ofícios com página ficam aqui,
+       numa linha, para quem procura o seu. -->
+  <section class="secao final cap-secao" id="final" aria-labelledby="titulo-final" data-cap="Começar">
     <div class="wrap final-dentro">
       <svg class="rosto" viewBox="0 0 512 512" aria-hidden="true"><path d="M115.2 0h281.6C460.5 0 512 51.5 512 115.2v281.6c0 63.7-51.5 115.2-115.2 115.2H115.2C51.5 512 0 460.5 0 396.8V115.2C0 51.5 51.5 0 115.2 0Z" fill="#18b98a"/><rect x="120.7" y="137.2" width="102.6" height="153.6" rx="12" fill="#fff"/><rect x="281.8" y="54.5" width="102.6" height="236.2" rx="12" fill="#fff"/><path d="M56 299C156 480 356 480 456 299 356 404 156 404 56 299Z" fill="#fff"/></svg>
-      <div>
-        <h2 id="titulo-final">Feito para quem trabalha em pé.</h2>
-        <p>Crie a conta e ative o Pro por 7 dias quando tiver um cliente: monte o primeiro orçamento falando, mande o link, abra a OS e responda “quanto fica?” no balcão, não no fim do dia.</p>
+      <div class="rv">
+        <p class="rotulo cap-num"><span class="num">09</span> · Começar</p>
+        <h2 id="titulo-final">Feito para quem <span class="tom">trabalha em pé.</span></h2>
         <div class="final-acoes">
           <a class="btn btn-primario btn-grande" data-track="cta-signup" href="https://app.oravio.com.br/cadastro">Criar minha conta</a>
           <a class="btn btn-contorno btn-grande" data-track="whatsapp" href="https://wa.me/558688197951?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Oravio.">Tirar dúvida no WhatsApp</a>
         </div>
         <p class="letra">Pro R$ 34,90/mês · você ativa o teste de 7 dias dentro do app</p>
+        <p class="ramos-linha">Para <a href="app-orcamento-oficina-mecanica.html">oficina</a>, <a href="app-orcamento-ar-condicionado.html">ar-condicionado</a>, <a href="app-orcamento-assistencia-tecnica.html">assistência técnica</a> e <a href="app-orcamento-eletricista.html">eletricista</a>.</p>
       </div>
     </div>
   </section>
 </main>
+<nav class="capitulos" id="capitulos" aria-label="Capítulos da página" hidden></nav>
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape-grade">
@@ -544,7 +490,7 @@
     <div class="rodape-fim"><span>© 2026 Oravio. Todos os direitos reservados.</span><span>oravio.com.br</span></div>
   </div>
 </footer>
-<script src="verde.js?v=20261218e" defer></script>
+<script src="verde.js?v=20261219a" defer></script>
 <script src="suporte.js" defer></script>
 <script src="origem.js" defer></script>
 <script src="medicao.js?v=20261218a" defer></script>

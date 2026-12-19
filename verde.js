@@ -57,7 +57,7 @@
         barras: [48, 62, 55, 74, 66, 82, 60, 90, 72, 96, 80, 92, 86, 100], hoje: 18,
         fiado: 'R$ 890,00', fiadoSub: 'Beatriz · há 5 dias',
         os: '5 para entregar', osSub: '3 entregas até sexta',
-        aceite: 'Beatriz aceitou', aceiteSub: 'OS aberta · entrega amanhã',
+        aceite: 'Beatriz aceitou', aceiteSub: 'pelo link, agora há pouco',
         aviso: 'Beatriz aceitou pelo link · <b class="num">R$ 890,00</b>' }
     ];
     var atual = 1;
@@ -330,5 +330,36 @@
       olho.observe(telas);
     }
   }
+  })();
+  /* ---- LANDING VIVA: cada capítulo assenta na rolagem, uma vez (verde.css, .rv). Só liga com
+     IntersectionObserver e sem "reduzir movimento"; o herói não tem .rv e chega pronto. ---- */
+  (function () {
+    var rvs = $$('.rv');
+    if (rvs.length && !reduzido && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-rv');
+      var olhoRv = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('dentro'); olhoRv.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      rvs.forEach(function (el) { olhoRv.observe(el); });
+    }
+    /* o índice dos capítulos, à direita, em tela larga: um ponto por capítulo, o da vez alonga */
+    var indice = $('#capitulos'), caps = $$('.cap-secao');
+    if (indice && caps.length && 'IntersectionObserver' in window) {
+      var links = caps.map(function (s) {
+        var a = document.createElement('a');
+        a.href = '#' + s.id; a.setAttribute('aria-label', s.getAttribute('data-cap')); a.title = s.getAttribute('data-cap');
+        a.innerHTML = '<i aria-hidden="true"></i>';
+        indice.appendChild(a); return a;
+      });
+      indice.hidden = false;
+      var olhoCap = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var k = caps.indexOf(e.target);
+          links.forEach(function (a, j) { if (j === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      caps.forEach(function (s) { olhoCap.observe(s); });
+    }
   })();
 })();
