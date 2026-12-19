@@ -1130,7 +1130,8 @@ button:disabled:active{transform:none}
 .ap-grande{max-width:1040px;margin:0 auto}
 .ap-grande .ap-telas{max-width:none}
 @media (min-width:600px){
-  .ap-grande .ap-area{aspect-ratio:16/11}
+  /* Cabe na altura da janela (menu fixo + respiro): num notebook 1366x768 o celular inteiro fica à vista. */
+  .ap-grande .ap-area{aspect-ratio:16/11;margin-inline:auto;width:min(100%,max(340px,calc((100vh - 170px) * 16 / 11)));width:min(100%,max(340px,calc((100svh - 170px) * 16 / 11)))}
   .ap-grande .ap-janela{clip-path:inset(0 34.13% 0 34.13% round 26px)}
   .ap-grande .ap-img-celular{top:0;bottom:0;left:34.13%;right:34.13%}
   .ap-grande .ap-img-computador{inset:0;transform:scale(.92)}
@@ -1142,6 +1143,9 @@ button:disabled:active{transform:none}
 }
 .ap-pedido{--fx:30%;--fy:100%;--fy-cel:100%}
 .ap-carimbo{--fx:50%;--fy:85%;--fy-cel:72%}
+/* O print do aceite no celular começa no meio do primeiro item (a página do app rolada até o carimbo).
+   Do 600 para cima o print aparece inteiro, então o topo esfuma em vez de mostrar a linha cortada. */
+@media (min-width:600px){.ap-carimbo .ap-img-celular img{-webkit-mask-image:linear-gradient(to bottom,transparent 3%,#000 14%);mask-image:linear-gradient(to bottom,transparent 3%,#000 14%)}}
 .ap-os{--fx:45%;--fy:0%;--fy-cel:0%}
 .ap-acompanha{--fx:50%;--fy:20%;--fy-cel:12%}
 @media (prefers-reduced-motion:reduce){.gravador.segurando .mic-grande{transform:scale(1.08)}}
