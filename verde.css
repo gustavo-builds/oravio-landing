@@ -1163,26 +1163,38 @@ button:disabled:active{transform:none}
 .traco{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .28s var(--estado)}
 @media (hover:hover) and (pointer:fine){.mais:hover .traco,.rodape-colunas a:hover .traco{background-size:100% 1.5px;transition-duration:.22s}}
 
-/* O TRILHO DO ACEITE (protótipo, 19/12). Só com .ca-modo-trilho, que o script põe quando há JS, não
-   há "reduzir movimento" e a tela tem altura para a cena inteira. A seção cresce, a cena fica presa
-   (sticky) e o script troca o passo pela posição da rolagem. A barra enche com a própria rolagem
-   (animation-timeline): onde o navegador não tiver, ela só não aparece. */
-.ca-progresso{display:none}
-.ca-modo-trilho.cap-secao{min-height:0;padding-bottom:40px}
-.ca-modo-trilho .ca-trilho{height:230svh;transform:none;opacity:1}
-.ca-modo-trilho .ca-fixo{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.ca-modo-trilho .ca-denovo{display:none}
-.ca-modo-trilho .ca-progresso{display:flex;align-items:center;gap:12px;max-width:440px}
-.ca-barra{flex:1;height:3px;border-radius:9px;background:var(--heroi-destaque);opacity:.9;transform-origin:left;transform:scaleX(0)}
-.ca-dica{font-size:13.5px;font-weight:500;color:var(--heroi-texto);opacity:.8;transition:opacity .3s var(--seco)}
-.ca-modo-trilho[data-trilho="fim"] .ca-dica{opacity:0}
-.ca-modo-trilho .ca-trilho{view-timeline:--aceite block}
+/* O TRILHO (19/12): capítulos que contam uma história em passos (03 aceite, 06 sem internet). Só com
+   .tr-modo, que o script põe quando há JS, não há "reduzir movimento" e a cena cabe na altura da
+   janela. A seção cresce, a cena fica presa (sticky) e o script troca o passo pela posição da
+   rolagem. A barra enche com a própria rolagem (animation-timeline): onde o navegador não tiver, ela
+   só não aparece. Capítulos de tocar (04, 05) e o carrossel (07) ficam de fora de propósito. */
+.tr-progresso{display:none}
+.tr-modo.cap-secao{min-height:0;padding-bottom:40px}
+.tr-modo .tr-trilho{height:230svh;transform:none;opacity:1;view-timeline:--trilho block}
+.tr-modo .tr-fixo{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tr-modo .ca-denovo{display:none}
+.tr-modo .tr-progresso{display:flex;align-items:center;gap:12px;max-width:440px;width:100%}
+.tr-barra{flex:1;height:3px;border-radius:9px;background:var(--icone);transform-origin:left;transform:scaleX(0)}
+.cap-escuro .tr-barra{background:var(--heroi-destaque)}
+.tr-dica{font-size:13.5px;font-weight:500;color:var(--texto-2);transition:opacity .3s var(--seco)}
+.cap-escuro .tr-dica{color:var(--heroi-texto);opacity:.8}
+.tr-modo[data-trilho="fim"] .tr-dica{opacity:0}
 @supports (animation-timeline:view()){
-  .ca-modo-trilho .ca-barra{animation:enche linear both;animation-timeline:--aceite;animation-range:contain 0% contain 100%}
+  .tr-modo .tr-barra{animation:enche linear both;animation-timeline:--trilho;animation-range:contain 0% contain 100%}
 }
-@supports not (animation-timeline:view()){.ca-modo-trilho .ca-barra{display:none}}
+@supports not (animation-timeline:view()){.tr-modo .tr-barra{display:none}}
 @keyframes enche{to{transform:scaleX(1)}}
 @media (min-width:960px){
-  .ca-modo-trilho .cap-grade{align-items:start}
-  .ca-modo-trilho .cap-texto{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .tr-modo .cap-grade{align-items:start}
+  .tr-modo .cap-texto{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 }
+/* O FIO ENTRE CAPÍTULOS cresce com a rolagem, onde o navegador liga animação à rolagem. Sem isso
+   (ou com "reduzir movimento"), segue como antes: desenha uma vez quando entra na tela. */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .js-rv .fio-ponte .fio-linha{transition:none;animation:fio-cresce linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+    .js-rv .fio-ponte .fio-rotulo{transition:none;animation:fio-chega linear both;animation-timeline:view();animation-range:entry 60% cover 45%}
+  }
+}
+@keyframes fio-cresce{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fio-chega{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}

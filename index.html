@@ -26,7 +26,7 @@
 <link rel="canonical" href="https://oravio.com.br/">
 <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="verde.css?v=20261219f">
+<link rel="stylesheet" href="verde.css?v=20261219g">
 <!-- Medição de visitas (Umami, sem cookies). O ID não é segredo. Toques nos botões: medicao.js. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="9f0b3a62-4182-475e-bf6d-a09412da9a50" data-domains="oravio.com.br,www.oravio.com.br"></script>
 <script type="application/ld+json">
@@ -214,12 +214,12 @@
         <p class="lead">A Beatriz abre o link no celular, sem baixar app e sem criar conta.</p>
         <a class="btn btn-contorno" data-track="aceite-exemplo" href="exemplo-aceite.html">Aceitar como cliente, no exemplo</a>
       </div>
-      <!-- O TRILHO (protótipo, 19/12): com script e sem "reduzir movimento", a cena fica presa na tela
+      <!-- O TRILHO (19/12): com script e sem "reduzir movimento", a cena fica presa na tela
            e a rolagem é o dedo da Beatriz (conversa → página → toque → carimbo → aviso). Sem isso,
            a cena roda sozinha como antes. Sem biblioteca: position:sticky, e a barra é animação
            ligada à rolagem do próprio CSS (animation-timeline), onde o navegador tiver. -->
-      <div class="rv rv-2 ca-trilho" id="ca-trilho">
-        <div class="ca-fixo">
+      <div class="rv rv-2 tr-trilho" id="ca-trilho">
+        <div class="tr-fixo">
         <div class="cena-aceite" id="cena-aceite" data-passo="fim">
           <div class="ca-conversa">
             <p class="ca-quem">Frio Certo Climatização · conversa</p>
@@ -244,7 +244,7 @@
           <p class="ca-aviso" role="status"><span class="ca-aviso-ic" aria-hidden="true"><svg class="ca-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Beatriz aceitou</b> pelo link · <span class="num">R$ 1.270,00</span></span></p>
           <button type="button" class="ca-denovo" id="ca-denovo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Ver de novo</button>
         </div>
-        <div class="ca-progresso" aria-hidden="true"><span class="ca-barra"></span><span class="ca-dica">Role para a Beatriz aceitar</span></div>
+        <div class="tr-progresso" aria-hidden="true"><span class="tr-barra"></span><span class="tr-dica">Role para a Beatriz aceitar</span></div>
         </div>
       </div>
     </div>
@@ -351,7 +351,9 @@
         <p class="lead">Monta pelo catálogo, salva no aparelho e sobe sozinho quando o sinal volta.</p>
         <p class="aviso-rede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="M12 20h.01"/></svg><span><b>Voz e foto precisam de internet.</b> Pelo catálogo, dá para montar sem sinal.</span></p>
       </div>
-      <div class="rv rv-2">
+      <!-- Trilho, como no 03: a rolagem derruba o sinal, salva no aparelho e traz o sinal de volta. -->
+      <div class="rv rv-2 tr-trilho" id="off-trilho">
+        <div class="tr-fixo">
         <div class="offline-tela" id="offline-tela" data-estado="voltou" aria-hidden="true">
           <div class="ot-topo"><b>Orçamentos</b><span class="ot-sinal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="M12 20h.01"/></svg>Sem conexão desde 14:32</span></div>
           <ul class="ot-lista">
@@ -359,6 +361,8 @@
             <li><span><b>Camila Duarte</b><small>Limpeza, higienização e gás</small></span> <span class="ot-dir"><b class="num">R$ 750,00</b></span></li>
             <li class="ot-novo"><span><b>Beatriz Lima</b><small>Split 12 mil BTUs, kit e suporte</small></span> <span class="ot-dir"><b class="num">R$ 1.270,00</b><em class="ot-marca">Salvo no aparelho</em><em class="ot-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sincronizado</em></span></li>
           </ul>
+        </div>
+        <div class="tr-progresso" aria-hidden="true"><span class="tr-barra"></span><span class="tr-dica">Role: o sinal cai e volta</span></div>
         </div>
       </div>
     </div>
@@ -558,7 +562,7 @@
     <div class="rodape-fim"><span>© 2026 Oravio. Todos os direitos reservados.</span><span>oravio.com.br</span></div>
   </div>
 </footer>
-<script src="verde.js?v=20261219d" defer></script>
+<script src="verde.js?v=20261219e" defer></script>
 <script src="suporte.js" defer></script>
 <script src="origem.js" defer></script>
 <script src="medicao.js?v=20261218a" defer></script>

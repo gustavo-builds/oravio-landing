@@ -8,6 +8,29 @@
   var reduzido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  /* O TRILHO (19/12): prende a cena na tela e troca o passo pela rolagem. zonas são os pontos de
+     virada (0 a 1) do percurso preso; muda(z, antes) recebe a zona nova e a anterior (-1 ao abrir).
+     Liga só com movimento e se a cena inteira, mais a barra e um respiro, cabe na janela. */
+  var trilhoDaCena = function (secao, trilho, cena, zonas, muda) {
+    if (reduzido || !secao || !trilho || !cena) return false;
+    if (cena.getBoundingClientRect().height + 72 > window.innerHeight) return false;
+    secao.classList.add('tr-modo');
+    var zona = -1, pedido = false;
+    var olha = function () {
+      pedido = false;
+      var r = trilho.getBoundingClientRect(), curso = r.height - window.innerHeight;
+      var p = curso > 0 ? Math.min(1, Math.max(0, -r.top / curso)) : 1;
+      var z = 0; while (z < zonas.length && p >= zonas[z]) z++;
+      if (z === zona) return;
+      var antes = zona; zona = z;
+      secao.setAttribute('data-trilho', z === zonas.length ? 'fim' : 'meio');
+      muda(z, antes);
+    };
+    window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(olha); } }, { passive: true });
+    window.addEventListener('resize', olha);
+    olha();
+    return true;
+  };
   document.documentElement.classList.add('js');
 
   /* ---- topo: menu do celular e a linha que aparece ao rolar ---- */
@@ -140,15 +163,18 @@
     }
   }
 
-  /* ---- SEM INTERNET: a cena roda uma vez quando entra na tela ---- */
+  /* ---- SEM INTERNET: presa na rolagem (trilho) ou, sem ele, roda uma vez quando entra na tela ---- */
   var telaOff = $('#offline-tela');
-  if (telaOff && !reduzido && 'IntersectionObserver' in window) {
-    var passosOff = $$('.offline-passos li');
-    var marcaOff = function (estado) {
-      telaOff.setAttribute('data-estado', estado);
-      var passo = estado === 'subindo' ? 'voltou' : estado;
-      passosOff.forEach(function (li) { li.classList.toggle('agora', li.getAttribute('data-passo') === passo); });
-    };
+  var passosOff = $$('.offline-passos li');
+  var marcaOff = function (estado) {
+    telaOff.setAttribute('data-estado', estado);
+    var passo = estado === 'subindo' ? 'voltou' : estado;
+    passosOff.forEach(function (li) { li.classList.toggle('agora', li.getAttribute('data-passo') === passo); });
+  };
+  // Com trilho, a rolagem derruba o sinal, salva, sobe e volta; sem trilho, roda uma vez sozinha.
+  var ESTADOS_OFF = ['antes', 'sem-sinal', 'salvo', 'subindo', 'voltou'];
+  var offNoTrilho = telaOff && trilhoDaCena($('#sem-internet'), $('#off-trilho'), telaOff, [0.12, 0.35, 0.6, 0.82], function (z) { marcaOff(ESTADOS_OFF[z]); });
+  if (telaOff && !offNoTrilho && !reduzido && 'IntersectionObserver' in window) {
     marcaOff('antes');
     var vigia = new IntersectionObserver(function (itens) {
       if (!itens[0].isIntersecting) return;
@@ -491,34 +517,15 @@
       });
       var denovo = $('#ca-denovo', cena);
       if (denovo) denovo.addEventListener('click', roda);
-      /* O TRILHO (protótipo): a seção presa na tela e a rolagem trocando o passo. Liga só com
-         movimento e com tela alta o bastante para a cena caber inteira (senão roda sozinha). */
-      var secaoCena = $('#cliente'), trilho = $('#ca-trilho');
-      // Cabe se a cena inteira, mais a barra e um respiro, entra na altura da janela.
-      var cabe = cena.getBoundingClientRect().height + 72 <= window.innerHeight;
-      if (!reduzido && cabe && secaoCena && trilho) {
-        rodou = true;
-        secaoCena.classList.add('ca-modo-trilho');
-        passo('conversa');
-        var zona = -1, pedido = false;
-        var olhaTrilho = function () {
-          pedido = false;
-          var r = trilho.getBoundingClientRect(), curso = r.height - window.innerHeight;
-          var p = curso > 0 ? Math.min(1, Math.max(0, -r.top / curso)) : 1;
-          // conversa até 15%; a página abre; aos 50% ela toca e o carimbo bate; o aviso fica até o fim.
-          var z = p < 0.15 ? 0 : p < 0.5 ? 1 : 2;
-          if (z === zona) return;
-          var antes = zona; zona = z;
-          secaoCena.setAttribute('data-trilho', z === 2 ? 'fim' : 'meio');
-          if (z === 0) { relogiosCena.forEach(clearTimeout); relogiosCena = []; cena.classList.remove('bateu'); passo('conversa'); }
-          else if (z === 1) { relogiosCena.forEach(clearTimeout); relogiosCena = []; cena.classList.remove('bateu'); passo('pagina'); }
-          else if (antes === -1) { passo('fim'); }
-          else { bate(); }
-        };
-        window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(olhaTrilho); } }, { passive: true });
-        window.addEventListener('resize', olhaTrilho);
-        olhaTrilho();
-      }
+      /* O trilho: conversa até 15%; a página abre; aos 50% ela toca e o carimbo bate; o aviso fica. */
+      var secaoCena = $('#cliente');
+      var limpa = function () { relogiosCena.forEach(clearTimeout); relogiosCena = []; cena.classList.remove('bateu'); };
+      if (trilhoDaCena(secaoCena, $('#ca-trilho'), cena, [0.15, 0.5], function (z, antes) {
+        if (z === 0) { limpa(); passo('conversa'); }
+        else if (z === 1) { limpa(); passo('pagina'); }
+        else if (antes === -1) passo('fim');
+        else bate();
+      })) rodou = true;
       if (!reduzido && !rodou && 'IntersectionObserver' in window) {
         var olhoCena = new IntersectionObserver(function (es) {
           if (es[0].isIntersecting && !rodou) { rodou = true; olhoCena.disconnect(); roda(); }
@@ -531,7 +538,7 @@
           e.preventDefault();
           var alvo = $('#cliente');
           if (alvo) alvo.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' });
-          if (secaoCena && secaoCena.classList.contains('ca-modo-trilho')) return;
+          if (secaoCena && secaoCena.classList.contains('tr-modo')) return;
           rodou = true;
           setTimeout(roda, reduzido ? 0 : 700);
           if (denovo) setTimeout(function () { denovo.focus({ preventScroll: true }); }, reduzido ? 0 : 900);
