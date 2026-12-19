@@ -25,7 +25,7 @@
 - [Ordem de serviço](https://oravio.com.br/ordem-de-servico.html): como funciona a ordem de serviço, o que o cliente vê no link e em quais planos tem
 - [Planos e preços](https://oravio.com.br/planos.html): os três planos (Básico, Oravio Pro e Oravio Equipe), limites e perguntas sobre cobrança
 - [Ajuda](https://oravio.com.br/ajuda.html): dúvidas de uso
-- [Testar por 7 dias](https://app.oravio.com.br/cadastro): a conta começa no Básico, de R$ 0, e o teste do Pro é ativado no app
+- [Criar minha conta](https://app.oravio.com.br/cadastro): a conta começa no Básico, de R$ 0, e o teste do Pro é ativado no app
 - [Entrar](https://app.oravio.com.br/login): acesso para quem já tem conta
 
 ## Optional

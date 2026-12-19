@@ -478,23 +478,16 @@ ul{margin:0;padding:0}
 .cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:var(--superficie);border:1px solid var(--separador);border-radius:20px;padding:16px;font-size:15px;max-width:560px;margin:0 auto}
 .cookies button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--acao);color:var(--acao-texto);font-weight:600;margin:10px 8px 0 0}
 
-/* ENTRADA DO HERÓI (refino de 18/12, referência aprovada pelo Gustavo): uma vez, ao abrir.
-   Título por linha → subtítulo → checks → botão e preço → cartão subindo 20px, cada peça em
-   600ms com 70ms entre elas; depois as barrinhas sobem da base e os pontinhos do mês acendem em
-   sequência. O número NÃO conta do zero: chega pronto com o cartão.
-   Só existe com JavaScript (classe .js, posta por verde.js) e sem "reduzir movimento": sem uma
-   coisa ou outra, nada começa escondido e a página abre no estado final.
-   Só transform e opacity (a cor dos pontinhos é a exceção: 18 pontos de 5px). */
+/* ENTRADA DO HERÓI (revista em 18/12, noite, pedido do Gustavo: "a primeira dobra precisa
+   carregar 100% visível e interativa no milissegundo zero"). Título, texto, botão e cartão já
+   chegam prontos, sem esperar animação. O que ganha vida é só o desenho do cartão: as barrinhas
+   sobem da base e os pontinhos do mês acendem, curtos e logo de cara. O número chega pronto.
+   Só existe com JavaScript (.js) e sem "reduzir movimento". Antes (refino da tarde) havia uma
+   cascata de 600 ms por peça, que deixava o botão invisível por quase um segundo. */
 @media (prefers-reduced-motion:no-preference){
-  .js .hero:not(.pronto) h1 .linha,.js .hero:not(.pronto) .hero-sub,.js .hero:not(.pronto) .checks,.js .hero:not(.pronto) .hero-cta,.js .hero:not(.pronto) .cartao{animation:subir .6s var(--ease) both}
-  .js .hero:not(.pronto) h1 .linha:nth-child(2){animation-delay:70ms}
-  .js .hero:not(.pronto) .hero-sub{animation-delay:140ms}
-  .js .hero:not(.pronto) .checks{animation-delay:210ms}
-  .js .hero:not(.pronto) .hero-cta{animation-delay:280ms}
-  .js .hero:not(.pronto) .cartao{--sobe:20px;animation-duration:.7s;animation-delay:350ms}
   .js .hero:not(.pronto) .barras{overflow:hidden}
-  .js .hero:not(.pronto) .barras i{animation:crescer .5s var(--ease) both;animation-delay:calc(560ms + var(--n,0) * 28ms)}
-  .js .hero:not(.pronto) .dias i.foi,.js .hero:not(.pronto) .dias i.hoje{animation:acender .3s var(--ease) both;animation-delay:calc(700ms + var(--n,0) * 18ms)}
+  .js .hero:not(.pronto) .barras i{animation:crescer .32s var(--ease) both;animation-delay:calc(60ms + var(--n,0) * 22ms)}
+  .js .hero:not(.pronto) .dias i.foi,.js .hero:not(.pronto) .dias i.hoje{animation:acender .2s var(--ease) both;animation-delay:calc(180ms + var(--n,0) * 12ms)}
 }
 @keyframes subir{from{opacity:0;transform:translateY(var(--sobe,12px))}}
 @keyframes crescer{from{transform:translateY(100%)}}
@@ -611,49 +604,597 @@ ul{margin:0;padding:0}
 
 /* celular e computador */
 .aparelhos{display:grid;gap:28px;margin-top:64px}
-@media (min-width:960px){.aparelhos{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;margin-top:96px}}
-.aparelhos-cena{position:relative;padding:0 0 28px}
-.ap-pc{width:88%}
-.ap-pc-tela{position:relative;aspect-ratio:16/10;background:var(--superficie);border:8px solid var(--texto-1);border-radius:16px;overflow:hidden}
-.ap-pc-base{height:10px;margin:0 -6%;background:var(--texto-1);border-radius:0 0 12px 12px;opacity:.85}
-.ap-lista{position:absolute;inset:0;padding:14px;display:grid;align-content:start;gap:6px;background:var(--fundo)}
-.ap-titulo{font-size:13px;font-weight:600;margin-bottom:2px}
-.ap-linha{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;background:var(--superficie);border:1px solid var(--separador);border-radius:10px;padding:7px 9px}
-.ap-linha b{font-weight:600}
-.ap-linha i,.ap-item i{font-style:normal}
-/* a lista recua e escurece atrás; o registro entra por cima, como folha (como no app) */
-.ap-lista::after{content:"";position:absolute;inset:0;background:rgba(8,20,15,.32)}
-.ap-folha{position:absolute;top:12px;bottom:0;left:22%;right:6%;background:var(--superficie);border-radius:14px 14px 0 0;padding:14px;display:grid;align-content:start;gap:6px;box-shadow:0 -1px 0 var(--separador)}
-.ap-folha-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;margin-bottom:2px}
-.ap-folha-topo b{font-weight:600}
-.ap-aceito{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--acao-suave);color:var(--acao-suave-texto)}
-.ap-item{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--texto-2)}
-.ap-total{display:flex;justify-content:space-between;gap:8px;font-size:12px;border-top:1px solid var(--separador);padding-top:6px;margin-top:2px}
-.ap-total b{font-weight:600}
-.ap-cel{position:absolute;right:0;bottom:0;width:31%;min-width:118px;background:var(--texto-1);border-radius:22px;padding:6px}
-.ap-cel-tela{background:var(--superficie);border-radius:17px;padding:12px 10px 16px;display:grid;gap:6px;aspect-ratio:9/16;align-content:start}
-.ap-cel .ap-item,.ap-cel .ap-total{font-size:10.5px}
-.ap-cel .ap-folha-topo{font-size:12px}
-@media (prefers-color-scheme:dark){
-  .ap-pc-tela{border-color:#2c3b35}.ap-pc-base{background:#2c3b35}.ap-cel{background:#2c3b35}
-}
-/* ajustes da cena dos aparelhos: a folha fica à esquerda, o celular à direita, sem se cobrirem */
-.ap-folha{left:16%;right:31%}
-.ap-cel{width:27%;min-width:112px}
-.ap-cel-tela{aspect-ratio:9/15}
-.ap-item span,.ap-linha b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.ap-item i,.ap-linha i{flex:0 0 auto}
-.ap-folha-topo b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.ap-aceito{flex:0 0 auto}
-@media (max-width:599px){
-  .ap-pc{width:100%}
-  .ap-folha{left:6%;right:34%;padding:10px}
-  .ap-lista{padding:10px}
-  .ap-cel{right:-4px;bottom:-6px;width:34%}
-  .ap-cel .ap-item{display:none}
-  .ap-cel-tela{aspect-ratio:9/14;align-content:space-between}
-}
-.ap-resumo{display:none;font-size:11px;color:var(--texto-2)}
-@media (max-width:599px){.ap-resumo{display:block}.ap-cel{right:0}}
-@media (max-width:599px){.ap-pc-base{margin:0 -3%}}
+@media (min-width:960px){.aparelhos{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;margin-top:96px}}
 .barra-voz .dica{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* "Testar o Pro por 7 dias" (18/12, noite): o texto ficou maior. No topo, numa linha só; no
+   herói do celular, o botão ocupa a largura e perde um pouco da folga lateral */
+.topo-acoes .btn{white-space:nowrap}
+@media (min-width:960px) and (max-width:1099px){.topo-links a{padding-left:10px;padding-right:10px}.topo-acoes .btn{padding-left:14px;padding-right:14px}}
+@media (max-width:519px){.hero-cta .btn{width:100%;padding-left:20px;padding-right:20px}}
+/* faixa sem internet em telas de 320 a 380: a pílula "Sem conexão" não pode alargar a grade */
+.offline>*{min-width:0}
+.ot-topo{flex-wrap:wrap}
+.ot-sinal{margin-left:auto}
+.ot-lista,.ot-lista li{min-width:0}
+.ot-lista li>span:first-child{flex:1 1 auto}
+@media (max-width:359px){.offline{padding:20px 14px}.offline-tela{padding:12px}.ot-lista li{padding:10px 12px}}
+/* a ressalva da internet: o mesmo texto e o mesmo desenho na faixa "Sem internet" e na lista do Pro */
+.aviso-rede{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:10px 12px;border-radius:var(--raio-compacto);background:var(--superficie-2);font-size:14.5px;line-height:1.45;color:var(--texto-2)}
+.aviso-rede svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px;color:var(--texto-1)}
+.aviso-rede b{color:var(--texto-1);font-weight:600}
+.modulos .aviso-rede{margin-top:10px}
+/* ================= telas do app, com prints reais (18/12, noite) =================
+   Sem moldura de aparelho. "Celular / Computador" troca o print da mesma tela: o contorno muda
+   de forma (clip-path) e as duas imagens trocam de lugar com um esmaecer. Setas, pontinhos e
+   deslizar trocam de tela. Sem JavaScript, fica só a primeira tela, no celular. */
+.visual-oculto{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ap-telas{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px 12px;min-width:0;max-width:640px}
+.ap-troca{margin:0}
+.ap-exemplo{justify-self:end;font-size:13.5px;color:var(--texto-3)}
+.ap-pilha{grid-column:1/-1;display:grid;min-width:0;touch-action:pan-y;overflow-x:clip}
+.ap-tela{grid-area:1/1;display:grid;gap:18px;align-content:start;min-width:0}
+.ap-palco{background:var(--superficie-2);border-radius:var(--raio-folha);padding:20px}
+.ap-area{position:relative;aspect-ratio:1/1;filter:drop-shadow(0 14px 30px rgba(9,40,29,.14))}
+.ap-janela{position:absolute;inset:0;background:var(--superficie);
+  clip-path:inset(0 26.9% 0 26.9% round 22px);transition:clip-path .42s var(--ease)}
+.ap-img{position:absolute;display:block;transition:opacity .24s var(--ease) .06s,transform .42s var(--ease)}
+.ap-img img{display:block;width:100%;height:100%;object-fit:cover}
+/* celular: a tela inteira, na altura do palco; computador: a largura toda, centrado */
+.ap-img-celular{top:0;bottom:0;left:26.9%;right:26.9%}
+.ap-img-computador{left:0;right:0;top:15.625%;bottom:15.625%;opacity:0;transform:scale(.9)}
+.ap-telas[data-aparelho="computador"] .ap-janela{clip-path:inset(15.625% 0 15.625% 0 round 14px)}
+.ap-telas[data-aparelho="computador"] .ap-img-celular{opacity:0;transform:scale(1.08)}
+.ap-telas[data-aparelho="computador"] .ap-img-computador{opacity:1;transform:none}
+.js .ap-area{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ap-legenda{display:grid;gap:6px}
+.ap-passo{font-size:13.5px;font-weight:600;color:var(--acao-suave-texto)}
+.ap-titulo-tela{font-size:23px;font-weight:500;letter-spacing:-.02em}
+.ap-texto-tela{font-size:16.5px;color:var(--texto-2);max-width:54ch}
+.ap-controles{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ap-pontos{display:flex}
+.ap-pontos button{width:48px;height:48px;display:grid;place-items:center;border-radius:999px;-webkit-tap-highlight-color:transparent}
+.ap-pontos i{display:block;width:8px;height:8px;border-radius:99px;background:var(--texto-3);opacity:.5;transition:width .35s var(--ease),background .25s,opacity .25s}
+.ap-pontos [aria-selected="true"] i{width:26px;background:var(--acao);opacity:1}
+.ap-setas{display:flex;gap:10px}
+.ap-seta{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--superficie-2);color:var(--texto-1);transition:transform .2s var(--ease),background .2s}
+.ap-seta-prox{background:var(--acao);color:var(--acao-texto)}
+.ap-seta:active{transform:scale(.94)}
+/* troca de tela: a nova entra de lado, a velha sai para o outro */
+.js .ap-tela{opacity:0;visibility:hidden;transform:translateX(var(--de,12px));pointer-events:none;
+  transition:opacity .22s var(--ease),transform .32s var(--ease),visibility 0s linear .32s}
+.js .ap-tela.ativa{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
+html:not(.js) .ap-tela:not(:first-child),html:not(.js) .ap-troca,html:not(.js) .ap-controles,html:not(.js) .ap-img-computador{display:none}
+@media (prefers-color-scheme:dark){.ap-area{filter:drop-shadow(0 14px 30px rgba(0,0,0,.4))}}
+/* 600 a 959: uma coluna; o palco não passa de 640 */
+/* até 599: sem cartão em volta e um recorte legível em vez da tela inteira miúda.
+   O print do computador fica a 800px de largura (sizes) e mostra o pedaço que importa
+   em cada tela (--fx, --fy); o do celular ocupa a largura e mostra a altura que importa (--fy-cel). */
+@media (max-width:599px){
+  .ap-palco{padding:0;background:none}
+  .ap-area{aspect-ratio:3/4}
+  .ap-janela,.ap-telas[data-aparelho="computador"] .ap-janela{clip-path:inset(0 round 22px)}
+  .ap-img-celular,.ap-img-computador{inset:0}
+  .ap-img-celular img{object-position:50% var(--fy-cel,0%)}
+  .ap-img-computador img{object-fit:none;object-position:var(--fx,50%) var(--fy,0%)}
+  .ap-titulo-tela{font-size:21px}
+  .ap-texto-tela{font-size:16px}
+}
+.ap-inicio{--fx:30%;--fy:0%;--fy-cel:0%}
+.ap-pedido{--fx:30%;--fy:100%;--fy-cel:100%}
+.ap-aceite{--fx:50%;--fy:100%;--fy-cel:100%}
+.ap-fiado{--fx:100%;--fy:12%;--fy-cel:16%}
+@media (max-width:359px){.ap-pontos button{width:40px}}
+@media (prefers-reduced-motion:reduce){
+  .js .ap-tela,.ap-janela,.ap-img,.ap-pontos i,.ap-seta{transition:none!important}
+  .js .ap-tela{transform:none}
+}
+@media (max-width:479px){
+  .ap-troca button{padding:0 14px}
+  .ap-exemplo{grid-column:1/-1;justify-self:start;order:3;margin-top:-6px}
+  .ap-controles{order:2}
+}
+
+/* ================= motion "tátil e mecânico" (18/12, noite, direção do Gustavo) =================
+   Física firme: chega rápido e para seco, sem quique e sem flutuar. Uma vez por evento, nada em
+   laço (o medidor de voz só anda enquanto a gravação simulada dura). Só transform e opacidade,
+   fora o traço do check, que é o mesmo gesto do app (components/check-desenhado.tsx).
+   --seco é a curva da direção: rápida no começo, firme no fim. */
+:root{--seco:cubic-bezier(.22,1,.36,1)}
+/* o aviso da Beatriz encaixa: desce 10px em 260ms e a luz do ponto acende uma vez */
+.aviso-aceite{transition:opacity .2s var(--seco),transform .26s var(--seco)}
+.js .aviso-aceite.antes{transform:translateY(-10px)}
+.aviso-ponto{position:relative}
+.aviso-ponto::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--heroi-destaque);opacity:0;transform:scale(.4)}
+.aviso-aceite.acendeu .aviso-ponto::after{animation:acende-luz .5s var(--seco) both}
+@keyframes acende-luz{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
+/* os números do cartão trocam em 160ms, firmes */
+.montante,.variacao,.cartao-meta,#c-aceite,#c-aceite-sub{transition:opacity .16s var(--seco),transform .16s var(--seco)}
+/* SEM INTERNET: a pílula e a linha nova encaixam; quando o sinal volta, um check se desenha no
+   lugar de "Salvo no aparelho" e some, deixando a linha como o app deixa: sem marca nenhuma */
+.ot-sinal{transition:opacity .2s var(--seco),transform .26s var(--seco)}
+.ot-novo{transition:opacity .2s var(--seco),transform .28s var(--seco)}
+.ot-dir{position:relative}
+.ot-ok{position:absolute;right:0;bottom:0;display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--acao-suave-texto);
+  white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .2s var(--seco),transform .26s var(--seco)}
+.ot-ok svg{width:14px;height:14px}
+.ot-ok path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset 0s .3s}
+.offline-tela[data-estado="subindo"] .ot-ok{opacity:1;transform:none}
+.offline-tela[data-estado="subindo"] .ot-ok path{stroke-dashoffset:0;transition:stroke-dashoffset .3s var(--seco) .1s}
+.offline-tela[data-estado="subindo"] .ot-marca{opacity:0}
+.offline-tela[data-estado="subindo"] .ot-sinal{opacity:0;transform:translateY(-4px)}
+/* MICROFONE DA DEMONSTRAÇÃO: o ponto virou o medidor de três barras do app
+   (components/medidor-voz.tsx): grave, médio e agudo, cada uma no seu tempo, como uma voz. */
+.medidor{display:inline-flex;align-items:center;gap:3px;height:18px;flex:0 0 auto}
+.medidor i{display:block;width:3px;height:18px;border-radius:2px;background:var(--texto-3);transform:scaleY(.28);transform-origin:50% 50%;transition:transform .2s var(--seco),background-color .2s}
+.gravador.gravando .medidor i{background:var(--destaque);animation:voz .9s var(--seco) infinite alternate}
+.gravador.gravando .medidor i:nth-child(2){animation-duration:.62s;animation-delay:-.2s}
+.gravador.gravando .medidor i:nth-child(3){animation-duration:.47s;animation-delay:-.35s}
+@keyframes voz{0%{transform:scaleY(.3)}35%{transform:scaleY(.95)}60%{transform:scaleY(.5)}100%{transform:scaleY(.8)}}
+.gravador.cancelando .medidor i{animation:none;transform:scaleY(.28)}
+/* deslizar para cancelar: o dedo puxa o microfone para a esquerda (ritmo de dedo, 450ms) e,
+   ao soltar, ele volta seco para o lugar (240ms), sem quicar */
+.gravador .mic-grande{transition:transform .24s var(--seco)}
+.gravador.cancelando .mic-grande{transform:translateX(-140px);transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.gravador.soltou .mic-grande{animation:aperto .2s var(--seco)}
+@keyframes aperto{0%{transform:scale(.9)}100%{transform:none}}
+.btn{transition:background-color .18s var(--seco),transform .12s var(--seco),border-color .18s var(--seco)}
+/* ================= LANDING VIVA (19/12/2026, protótipo do Gustavo) =================
+   Nove capítulos, fundo alternado: névoa (--fundo), branco (.secao-alt, --superficie) e verde
+   (.cap-escuro e .final, --heroi). Pouco texto: rótulo numerado, título em dois tons, uma frase e
+   a peça viva ao lado. No computador, cada capítulo ocupa a tela (min-height) e o conteúdo fica
+   no meio. Contraste conferido nos dois temas (ferramentas/contraste-dom.mjs). */
+.cap-num{font-variant-numeric:tabular-nums}
+.cap-num .num{font-weight:600}
+.cap-secao .titulo{font-size:clamp(34px,5.4vw,62px);font-weight:400;letter-spacing:-.04em;line-height:1.04}
+.cap-secao .titulo .tom{color:var(--icone);font-weight:500}
+.cap-secao .lead{font-size:clamp(17.5px,1.6vw,20px);max-width:34ch}
+.cap-secao .cabeca{margin-bottom:36px}
+.cap-grade{display:grid;gap:36px;align-items:center}
+@media (min-width:960px){
+  .cap-secao{min-height:min(100svh,980px);display:flex;align-items:center;padding:112px 0}
+  .cap-secao>.wrap{width:100%}
+  .cap-grade{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px}
+  .cap-grade-telas{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+  .hero.cap-secao{min-height:calc(100svh - 72px);padding:40px 0 64px}
+}
+.cap-estreito{max-width:900px}
+/* herói: o rótulo numerado em cima do título, a frase e o botão ao lado */
+.hero .cap-num{margin-bottom:18px}
+/* selos do "Como funciona" */
+.selos-cap{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.selos-cap li{font-size:14.5px;font-weight:600;padding:9px 14px;border-radius:999px;background:var(--acao-suave);color:var(--acao-suave-texto)}
+/* capítulo verde */
+.cap-escuro{background:var(--heroi);color:var(--heroi-texto)}
+.cap-escuro .rotulo{color:var(--heroi-destaque)}
+.cap-escuro .titulo .tom{color:var(--heroi-destaque)}
+.cap-escuro .lead{color:var(--heroi-texto-2)}
+.cap-escuro .btn-contorno{margin-top:24px;color:var(--heroi-texto);border-color:var(--heroi-trilho)}
+.cap-escuro .btn-contorno:hover{border-color:var(--heroi-texto-2)}
+.cap-escuro .cliente-telas{max-width:460px}
+.cap-escuro .cl-conversa,.cap-escuro .cl-pagina{border-color:transparent}
+.cl-avisado{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 18px;border-radius:999px;background:var(--destaque);color:var(--destaque-texto);font-size:15px;font-weight:600}
+.cl-avisado svg{width:16px;height:16px}
+.final .tom{color:var(--heroi-destaque);font-weight:500}
+.final .rotulo{color:var(--heroi-destaque)}
+.final .ramos-linha{font-size:15px;line-height:1.6;margin-top:22px}
+.final .ramos-linha a{color:var(--heroi-texto);font-weight:500;text-decoration:underline;text-decoration-color:var(--heroi-trilho);text-underline-offset:4px;padding:12px 0}
+/* do aceite à entrega */
+.trilho-os{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 20px}
+.trilho-os li{text-align:center;padding:13px 4px;border-radius:999px;background:var(--superficie-2);color:var(--texto-2);font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trilho-os li.feita{background:var(--acao-suave);color:var(--acao-suave-texto)}
+.trilho-os li.agora{background:var(--acao);color:var(--acao-texto)}
+@media (max-width:399px){.trilho-os li{font-size:13px;padding:12px 2px}}
+.recursos{list-style:none;padding:0;display:grid;gap:12px}
+@media (min-width:640px){.recursos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.recursos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.recursos li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-content:start;background:var(--superficie);border:1px solid var(--separador);border-radius:var(--raio-cartao);padding:20px}
+.recursos .ic{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--acao-suave);color:var(--acao-suave-texto)}
+.recursos .ic svg{width:22px;height:22px}
+.recursos b{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recursos li>span:last-child{font-size:15px;color:var(--texto-2)}
+/* a cena sem internet, agora ao lado do texto */
+#sem-internet .aviso-rede{margin-top:22px;max-width:440px}
+#sem-internet .offline-tela{max-width:520px}
+/* planos: o ciclo fica logo abaixo do título */
+#planos .ciclo{margin-bottom:22px}
+/* ---- assentar na rolagem: sobe 10px e aparece em 300ms, uma vez. Só com o script (verde.js
+   põe .js-rv) e sem "reduzir movimento"; o herói nunca espera. ---- */
+.js-rv .rv{opacity:0;transform:translateY(10px)}
+.js-rv .rv.dentro{opacity:1;transform:none;transition:opacity .3s var(--seco),transform .34s var(--seco)}
+.js-rv .rv-2.dentro{transition-delay:60ms}
+.js-rv .rv-3.dentro{transition-delay:120ms}
+.js-rv .rv .cl-avisado{opacity:0;transform:translateY(8px)}
+.js-rv .rv.dentro .cl-avisado{opacity:1;transform:none;transition:opacity .26s var(--seco) .45s,transform .3s var(--seco) .45s}
+/* índice dos capítulos, à direita, só em tela larga */
+.capitulos{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:30;display:none;gap:2px;flex-direction:column}
+@media (min-width:1320px){.capitulos:not([hidden]){display:flex}}
+.capitulos a{display:grid;place-items:center;width:28px;height:28px}
+.capitulos a i{display:block;width:8px;height:8px;border-radius:99px;background:var(--texto-3);opacity:.45;transition:height .3s var(--seco),opacity .2s,background-color .2s}
+.capitulos a[aria-current="true"] i{height:24px;opacity:1;background:var(--icone)}
+.cap-escuro .cliente-telas{color:var(--texto-1)}
+@media (min-width:960px){.cap-secao{min-height:min(88svh,860px)}}
+.final .ramos-linha a{display:inline-block;padding:14px 0;line-height:1.45}
+/* ================= MAPA DE ESTADOS (19/12/2026, brief do Muse aprovado pelo Gustavo) =================
+   Régua única: curva --estado; hover entra em 200ms e sai em 280ms; apertar em 120ms e soltar
+   volta em 200ms; abrir/fechar 450ms; troca de selecionado 350ms. Só transform, opacidade, cor e
+   sombra leve: nada muda de tamanho, nada empurra o vizinho. Toda transição é interrompível (o
+   navegador reverte de onde estava). Hover só com mouse de verdade; no toque, responde o apertar.
+   Com "reduzir movimento", tudo vira troca direta (regra geral lá em cima). */
+:root{--estado:cubic-bezier(.32,.72,0,1);--sombra-cta:0 10px 24px rgba(24,185,138,.30);--anel:var(--texto-1)}
+/* FOCO: anel duplo, escuro por dentro e menta por fora, visível em névoa, branco e verde */
+:focus-visible{outline:3px solid var(--destaque);outline-offset:2px;box-shadow:0 0 0 2px var(--anel)}
+.cap-escuro,.final,.cartao,.plano-c.vitrine{--anel:#06231a}
+
+/* BOTÕES: a base é o "sair" (280ms); o hover é o "entrar" (200ms); o apertar é 120ms */
+.btn{transition:transform .28s var(--estado),background-color .28s var(--estado),border-color .28s var(--estado),box-shadow .28s var(--estado),color .2s var(--estado)}
+.btn:active{transform:scale(.97);transition-duration:.12s}
+.btn-primario:active{background:var(--destaque-press)}
+.btn-acao:active{background:var(--acao-press,#073a2b)}
+@media (prefers-color-scheme:dark){.btn-acao:active{background:#4bd6ae}}
+.btn-contorno:active,.btn-leve:active{background:var(--superficie-2)}
+/* a seta do CTA principal (herói, planos, final): desliza 3px no hover */
+.hero-cta .btn-primario::after,.final .btn-primario::after,.plano-c .btn-primario::after{content:"";width:16px;height:16px;flex:0 0 auto;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform .28s var(--estado)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transition-duration:.2s}
+  .btn-primario:hover{transform:translateY(-2px) scale(1.015);box-shadow:var(--sombra-cta);background:var(--destaque-press)}
+  .btn-primario:hover::after{transform:translateX(3px);transition-duration:.2s}
+  .btn-primario:active{transform:translateY(0) scale(.97);box-shadow:none}
+  .btn-acao:hover{transform:translateY(-1px);background:var(--acao-press,#073a2b)}
+  .btn-contorno:hover,.btn-ghost:hover{transform:translateY(-1px);background:var(--superficie-2);border-color:var(--texto-3)}
+  .cap-escuro .btn-contorno:hover,.final .btn-contorno:hover{background:rgba(255,255,255,.08);border-color:var(--heroi-texto-2)}
+  .btn-acao:active,.btn-contorno:active{transform:scale(.97)}
+}
+@media (prefers-color-scheme:dark){@media (hover:hover) and (pointer:fine){.btn-acao:hover{background:#4bd6ae}}}
+/* ao tocar no cadastro: o botão trava (sem clique duplo) e, se a página demorar, mostra a roda
+   dentro dele, na mesma largura (verde.js, .indo) */
+.btn.indo{pointer-events:none}
+.btn.indo.demorou{color:transparent!important;position:relative}
+.btn.indo.demorou::after{display:none}
+.btn.indo.demorou::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;
+  border:2px solid var(--destaque-texto);border-right-color:transparent;animation:girar .7s linear infinite}
+
+/* LINKS DE TEXTO: o sublinhado nasce da esquerda (220ms); apertar só escurece */
+.mais,.rodape-colunas a,.page-top p a{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1.5px no-repeat;text-decoration:none;transition:background-size .28s var(--estado),color .2s var(--estado)}
+@media (hover:hover) and (pointer:fine){.mais:hover,.rodape-colunas a:hover,.page-top p a:hover{background-size:100% 1.5px;transition-duration:.22s}}
+.mais:active,.rodape-colunas a:active{color:var(--texto-1)}
+.mais svg{transition:transform .28s var(--estado)}
+@media (hover:hover) and (pointer:fine){.mais:hover svg{transform:translateX(3px);transition-duration:.2s}}
+
+/* TOPO: a marca assenta, as âncoras ganham a pílula por trás (sem mudar de tamanho); o topo
+   desce para sumir quando você rola para baixo e volta ao subir (nunca com o foco dentro) */
+.topo{transition:transform .24s var(--estado),border-color .2s var(--ease)}
+.topo.escondido{transform:translateY(-100%)}
+.marca svg{transition:transform .28s var(--estado)}
+@media (hover:hover) and (pointer:fine){.marca:hover svg{transform:scale(1.04);transition-duration:.2s}}
+.topo-links a{position:relative;isolation:isolate;transition:color .2s var(--estado)}
+.topo-links a:hover,.topo-links a[aria-current]{background:none}
+.topo-links a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:var(--superficie-2);opacity:0;transform:scale(.9);transition:opacity .28s var(--estado),transform .28s var(--estado)}
+.topo-links a[aria-current]::before{opacity:1;transform:none;background:var(--acao-suave)}
+.topo-links a[aria-current]{color:var(--acao-suave-texto)}
+@media (hover:hover) and (pointer:fine){.topo-links a:hover::before{opacity:1;transform:none;transition-duration:.2s}.topo-links a:hover{color:var(--texto-1)}}
+.topo-links a:active::before{opacity:1;transform:scale(.96)}
+/* índice dos capítulos: 48px de toque, o atual vira pílula menta, o hover cresce e mostra o nome */
+.capitulos a{position:relative;width:48px;height:36px;text-decoration:none}
+.capitulos a i{transition:height .35s var(--estado),width .28s var(--estado),opacity .2s,background-color .2s}
+.capitulos a[aria-current="true"] i{background:var(--destaque)}
+.capitulos a span{position:absolute;right:44px;top:50%;white-space:nowrap;font-size:13px;font-weight:600;color:var(--texto-1);background:var(--superficie);border:1px solid var(--separador);
+  padding:5px 10px;border-radius:999px;opacity:0;transform:translate(6px,-50%);pointer-events:none;transition:opacity .28s var(--estado),transform .28s var(--estado)}
+.capitulos a:hover span,.capitulos a:focus-visible span{opacity:1;transform:translate(0,-50%);transition-duration:.2s}
+.capitulos a:hover i{width:10px;opacity:.9}
+
+/* DEMONSTRAÇÃO: a pílula da aba desliza (350ms); montando vira uma barra que enche uma vez,
+   no lugar da roda genérica; o orçamento entra item a item e o check se desenha */
+.js .abas::before,.js .ciclo::before{transition:transform .35s var(--estado)}
+@media (hover:hover) and (pointer:fine){.abas button[aria-selected="false"]:hover,.ciclo button[aria-pressed="false"]:hover{color:var(--texto-1)}}
+.montando i{animation:none;border:0;border-radius:99px;width:64px;height:4px;background:var(--separador);position:relative;overflow:hidden}
+.montando i::after{content:"";position:absolute;inset:0;background:var(--icone);transform:scaleX(0);transform-origin:left}
+.montando.ativo i::after{animation:enche .8s var(--estado) forwards}
+@keyframes enche{to{transform:scaleX(1)}}
+.resultado-topo h3{display:inline-flex;align-items:center;gap:8px}
+.resultado-topo .ok-desenho{width:20px;height:20px;color:var(--icone)}
+.ok-desenho path{stroke-dasharray:24;stroke-dashoffset:0}
+.resultado.entrou .ok-desenho path{animation:desenha .4s var(--estado) .25s both}
+@keyframes desenha{from{stroke-dashoffset:24}}
+.resultado.entrou .itens li{animation:subir .3s var(--seco) both}
+.resultado.entrou .itens li:nth-child(2){animation-delay:70ms}
+.resultado.entrou .itens li:nth-child(3){animation-delay:140ms}
+.resultado.entrou .total{animation:subir .3s var(--seco) .21s both}
+
+/* CARTÕES: os planos sobem 6px no hover (o Pro, no computador, fica 3% maior); os recursos não
+   levam a lugar nenhum, então não sobem: só o ícone assenta e a borda escurece um tom */
+.plano-c{transition:transform .28s var(--estado),border-color .28s var(--estado),box-shadow .28s var(--estado)}
+@media (min-width:960px){.plano-c.vitrine{transform:scale(1.03)}}
+@media (hover:hover) and (pointer:fine){
+  .plano-c:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(9,40,29,.10);transition-duration:.2s}
+  .ramos a:hover{transform:translateY(-4px)}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:960px){.plano-c.vitrine:hover{transform:translateY(-6px) scale(1.03)}}
+.recursos li{transition:border-color .28s var(--estado)}
+.recursos .ic{transition:transform .28s var(--estado)}
+@media (hover:hover) and (pointer:fine){.recursos li:hover{border-color:var(--texto-3);transition-duration:.2s}.recursos li:hover .ic{transform:scale(1.06) rotate(-4deg);transition-duration:.2s}}
+
+/* APARELHOS: setas crescem 8% no hover e apertam a 94%; trocar de aparelho também responde */
+.ap-seta{transition:transform .28s var(--estado),background-color .2s}
+@media (hover:hover) and (pointer:fine){.ap-seta:hover{transform:scale(1.08);transition-duration:.2s}.ap-pontos button:hover i{opacity:.85}}
+.ap-seta:active{transform:scale(.94);transition-duration:.12s}
+.ap-pontos button:active i{transform:scale(.85)}
+
+/* DÚVIDAS: hover tinge a linha e o chevron desce 2px; abrir leva 450ms com o texto esmaecendo;
+   uma aberta por vez (name="duvidas" no HTML) */
+.duvidas summary{border-radius:var(--raio-cartao);transition:background-color .28s var(--estado)}
+.duvidas summary::after{transition:transform .45s var(--estado)}
+@media (hover:hover) and (pointer:fine){.duvidas summary:hover{background:var(--superficie-2);transition-duration:.2s}.duvidas details:not([open]) summary:hover::after{transform:rotate(45deg) translate(1px,-1px)}}
+.duvidas details::details-content{transition:height .45s var(--estado),content-visibility .45s allow-discrete}
+.duvidas .resp{transition:opacity .35s var(--estado) .1s;opacity:0}
+.duvidas details[open] .resp{opacity:1}
+.duvidas summary:active{background:var(--superficie-2)}
+
+/* CENAS: o aviso do aceite ganha um check que se desenha uma vez; as etapas da OS acendem em
+   sequência quando o capítulo assenta */
+.aviso-ok{width:16px;height:16px;flex:0 0 auto;color:var(--heroi-destaque)}
+.aviso-ok path{stroke-dasharray:24;stroke-dashoffset:0}
+.aviso-aceite.acendeu .aviso-ok path{animation:desenha .4s var(--estado) .12s both}
+.js-rv .trilho-os.dentro li{animation:subir .3s var(--seco) both}
+.js-rv .trilho-os.dentro li:nth-child(2){animation-delay:80ms}
+.js-rv .trilho-os.dentro li:nth-child(3){animation-delay:160ms}
+.js-rv .trilho-os.dentro li:nth-child(4){animation-delay:240ms}
+.js-rv .trilho-os.dentro li.agora{animation:subir .3s var(--seco) 80ms both,acende-etapa .35s var(--estado) .45s both}
+@keyframes acende-etapa{from{background:var(--superficie-2);color:var(--texto-2)}}
+
+/* DESABILITADO: legível e sem resposta */
+button:disabled{cursor:default}
+button:disabled:active{transform:none}
+
+/* o campo do pedido também ganha o anel duplo (antes só mudava a cor da borda) */
+.pedido:focus-visible{outline:3px solid var(--destaque);outline-offset:2px;box-shadow:0 0 0 2px var(--anel)}
+/* ================= VIBE 6,5 (19/12/2026): uma história, cenas que se ligam ================= */
+/* o fio: os quatro passos do pedido da Beatriz no topo de cada capítulo da história, e a ponte
+   que desce de um capítulo para o outro, com o que acontece no meio */
+.fio-passos{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.fio-passos li{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--superficie-2);color:var(--texto-2)}
+.fio-passos li.feito{background:var(--acao-suave);color:var(--acao-suave-texto)}
+.fio-passos li.feito::before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.fio-passos li.agora{background:var(--acao);color:var(--acao-texto)}
+.cap-escuro .fio-passos li{background:rgba(255,255,255,.1);color:var(--heroi-texto-2)}
+.cap-escuro .fio-passos li.feito{background:rgba(92,234,193,.16);color:var(--heroi-destaque)}
+.cap-escuro .fio-passos li.agora{background:var(--heroi-destaque);color:#06231a}
+.fio-ponte{display:flex;flex-direction:column;align-items:center;gap:10px;margin:48px auto -40px;text-align:center}
+@media (min-width:960px){.fio-ponte{margin:64px auto -72px}}
+.fio-linha{display:block;width:2px;height:56px;border-radius:2px;background:var(--icone);transform-origin:top}
+.fio-rotulo{font-size:14px;font-weight:600;color:var(--acao-suave-texto);background:var(--acao-suave);padding:7px 14px;border-radius:999px}
+.cap-escuro .fio-linha{background:var(--heroi-destaque)}
+.cap-escuro .fio-rotulo{background:rgba(92,234,193,.16);color:var(--heroi-destaque)}
+.js-rv .fio-ponte .fio-linha{transform:scaleY(0)}
+.js-rv .fio-ponte.dentro .fio-linha{transform:none;transition:transform .5s var(--seco)}
+.js-rv .fio-ponte .fio-rotulo{opacity:0;transform:translateY(6px)}
+.js-rv .fio-ponte.dentro .fio-rotulo{opacity:1;transform:none;transition:opacity .26s var(--seco) .35s,transform .3s var(--seco) .35s}
+.hero .fio-ponte{margin-bottom:-36px}
+
+/* HERÓI VIVO: o aviso do cartão conta o começo da história (gravando → orçamento → link →
+   aceitou) logo de cara, uma vez; o HTML traz o último estado */
+.aviso-aceite{justify-content:flex-start}
+.aviso-ic{display:grid;place-items:center;width:18px;height:18px;flex:0 0 auto}
+.aviso-ic svg{width:16px;height:16px}
+.aviso-ic .mini-medidor{display:flex;align-items:center;gap:2px;height:14px}
+.aviso-ic .mini-medidor i{display:block;width:2.5px;height:14px;border-radius:2px;background:var(--heroi-destaque);transform:scaleY(.4);transition:transform .09s linear}
+.aviso-txt{transition:opacity .16s var(--seco),transform .2s var(--seco)}
+.aviso-aceite.troca .aviso-txt{opacity:0;transform:translateY(5px)}
+
+/* MICROFONE DE VERDADE: segure, fale, arraste para cancelar (o gesto do app) */
+.gravador{gap:12px;padding:6px 6px 6px 18px;min-height:68px;position:relative;touch-action:pan-y}
+.gravador .medidor{gap:3px;height:22px}
+.gravador .medidor i{width:3px;height:22px;transform:scaleY(.22);transition:transform .09s linear,background-color .2s}
+.gravador.gravando .medidor i{animation:none;background:var(--destaque)}
+.gravador .estado{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gravador .mic-grande{width:56px;height:56px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  transition:transform .24s var(--estado),background-color .2s var(--estado),box-shadow .24s var(--estado)}
+.gravador .mic-grande svg{width:24px;height:24px}
+@media (hover:hover) and (pointer:fine){.gravador .mic-grande:hover{transform:scale(1.05);transition-duration:.2s}}
+.gravador.segurando .mic-grande{transform:translateX(var(--dx,0px)) scale(1.14);box-shadow:0 0 0 8px rgba(24,185,138,.18);transition:transform .08s linear,box-shadow .24s var(--estado)}
+.gravador.perto-de-cancelar .mic-grande{background:var(--erro);color:#fff}
+.gravador.cancelando .mic-grande{transform:none;transition:transform .24s var(--estado)}
+.gravador.segurando .estado{color:var(--texto-1)}
+.gravador .tempo{min-width:38px}
+.nota-pequena#mic-dica{margin-top:12px}
+
+/* O ACEITE, COMO CENA: conversa → página → toque → carimbo → aviso */
+.cena-aceite{position:relative;display:grid;gap:12px;max-width:440px;color:var(--texto-1)}
+.ca-conversa,.ca-pagina{background:var(--fundo);border-radius:var(--raio-cartao);padding:14px}
+.ca-quem{font-size:13px;font-weight:600;color:var(--texto-2);margin-bottom:8px}
+.ca-balao{background:var(--superficie);border:1px solid var(--separador);border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:15px;max-width:92%}
+.ca-link{display:block;margin-top:6px;color:var(--acao-suave-texto);font-weight:600;text-decoration:underline}
+.ca-pagina{padding:18px}
+.ca-cabeca{display:flex;align-items:center;gap:12px}
+.ca-logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--acao);color:var(--acao-texto);font-weight:600;font-size:14px}
+.ca-cabeca b{display:block;font-weight:600}
+.ca-cabeca small{display:block;font-size:13px;color:var(--texto-2)}
+.ca-itens{list-style:none;padding:0;display:grid;gap:8px;margin:14px 0 0;font-size:15px}
+.ca-itens li{display:flex;justify-content:space-between;gap:12px}
+.ca-itens li>span:first-child{min-width:0}
+.ca-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--separador)}
+.ca-total b{font-size:22px;font-weight:500}
+.ca-fundo{display:grid;margin-top:14px}
+.ca-aceitar,.ca-aceito{grid-area:1/1}
+.ca-aceitar{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;background:var(--acao);color:var(--acao-texto);font-weight:600;font-size:16px;
+  transition:transform .2s var(--estado),opacity .2s var(--estado)}
+.ca-aceitar:active,.cena-aceite[data-passo="toque"] .ca-aceitar{transform:scale(.95)}
+.ca-ic{width:18px;height:18px;flex:0 0 auto}
+.ca-aceito{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--acao-suave);color:var(--acao-suave-texto);border-radius:18px;padding:12px 14px;
+  opacity:0;pointer-events:none;transition:opacity .2s var(--estado)}
+.ca-aceito-txt{display:flex;gap:8px;align-items:flex-start}
+.ca-aceito-txt b{display:block;font-weight:600;color:var(--texto-1)}
+.ca-aceito-txt small{display:block;font-size:13px;color:var(--texto-2)}
+.ca-carimbo{display:grid;justify-items:center;line-height:1.15;padding:5px 10px 7px;border-radius:12px;border:2px solid currentColor;outline:1.5px solid currentColor;outline-offset:-6px;
+  background:var(--superficie);color:var(--acao-suave-texto);transform:rotate(-6deg);flex:0 0 auto}
+.ca-carimbo b{font-size:15px;font-weight:600;letter-spacing:.14em}
+.ca-carimbo small{font-size:11px;font-weight:600}
+.cena-aceite[data-passo="carimbo"] .ca-aceito,.cena-aceite[data-passo="aviso"] .ca-aceito,.cena-aceite[data-passo="fim"] .ca-aceito{opacity:1;pointer-events:auto}
+.cena-aceite[data-passo="carimbo"] .ca-aceitar,.cena-aceite[data-passo="aviso"] .ca-aceitar,.cena-aceite[data-passo="fim"] .ca-aceitar{opacity:0;pointer-events:none}
+.cena-aceite.bateu .ca-carimbo{animation:bate .32s cubic-bezier(.55,0,1,.45) both}
+@keyframes bate{0%{opacity:0;transform:rotate(-6deg) scale(1.55)}68%{opacity:1;transform:rotate(-6deg) scale(.97)}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
+.cena-aceite.bateu .ca-pagina{animation:tranco .32s var(--estado) .2s}
+@keyframes tranco{40%{transform:translateY(2px)}100%{transform:none}}
+.ca-aviso{display:flex;align-items:center;gap:10px;justify-self:start;padding:12px 16px;border-radius:999px;background:var(--destaque);color:var(--destaque-texto);font-size:15px;font-weight:500;
+  transition:opacity .26s var(--seco),transform .3s var(--seco)}
+.ca-aviso b{font-weight:600}
+.ca-aviso-ic{display:grid;place-items:center}
+.ca-denovo{display:inline-flex;align-items:center;gap:8px;justify-self:start;min-height:48px;padding:0 6px;font-size:15px;font-weight:600;color:var(--heroi-destaque);border-radius:12px}
+.ca-denovo svg{width:18px;height:18px;transition:transform .28s var(--estado)}
+@media (hover:hover) and (pointer:fine){.ca-denovo:hover svg{transform:rotate(-40deg)}}
+/* estados da cena (o HTML traz "fim"; o script começa do "conversa") */
+.cena-aceite[data-passo="conversa"] .ca-pagina,.cena-aceite[data-passo="conversa"] .ca-aviso{opacity:0;transform:translateY(12px)}
+.cena-aceite[data-passo="pagina"] .ca-aviso,.cena-aceite[data-passo="toque"] .ca-aviso,.cena-aceite[data-passo="carimbo"] .ca-aviso{opacity:0;transform:translateY(-8px)}
+.ca-pagina{transition:opacity .28s var(--seco),transform .34s var(--seco)}
+.cena-aceite[data-passo="pagina"] .ca-aceitar,.cena-aceite[data-passo="toque"] .ca-aceitar{box-shadow:0 0 0 4px rgba(24,185,138,.35)}
+.cap-escuro .cena-aceite .ca-conversa,.cap-escuro .cena-aceite .ca-pagina{box-shadow:none}
+
+/* A OS, PARA USAR: dois lados, o seu e o da Beatriz, andando juntos */
+.cena-os{display:grid;gap:14px}
+@media (min-width:860px){.cena-os{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}}
+.co-lado{background:var(--superficie);border:1px solid var(--separador);border-radius:var(--raio-folha);padding:18px}
+@media (min-width:600px){.co-lado{padding:24px}}
+.co-de{font-size:13.5px;font-weight:600;color:var(--texto-2);margin-bottom:12px}
+.co-cartao{display:grid;gap:10px}
+.co-topo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.co-servico{font-weight:600}
+.co-selo{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--superficie-2);color:var(--texto-1);transition:background-color .3s var(--estado),color .3s var(--estado)}
+.cena-os[data-etapa="pronto"] .co-selo{background:var(--acao-suave);color:var(--acao-suave-texto)}
+.cena-os[data-etapa="entregue"] .co-selo{background:var(--acao);color:var(--acao-texto)}
+.co-linha{font-size:17px;transition:opacity .16s var(--seco)}
+.co-quem{font-size:14.5px;color:var(--texto-2)}
+.co-quem b{color:var(--texto-1);font-weight:600}
+.co-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.co-msg,.mf-msg{background:var(--fundo);border:1px solid var(--separador);border-radius:18px 18px 6px 18px;padding:12px 14px;font-size:14.5px;color:var(--texto-1);animation:subir .3s var(--seco) both}
+.co-msg-de{display:block;font-size:12.5px;font-weight:600;color:var(--texto-2);margin-bottom:4px}
+.co-recomeca{justify-self:start;min-height:48px;font-size:15px;font-weight:600;color:var(--acao-suave-texto);padding:0 4px}
+.co-etapas{list-style:none;padding:0;display:grid;gap:0}
+.co-etapas li{position:relative;display:flex;gap:12px;padding:0 0 18px;color:var(--texto-2);transition:color .3s var(--estado)}
+.co-etapas li:last-child{padding-bottom:0}
+.co-etapas li::after{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:var(--separador)}
+.co-etapas li:last-child::after{display:none}
+.co-etapas li.feito::after{background:var(--icone)}
+.co-etapas i{width:28px;height:28px;border-radius:50%;flex:0 0 auto;background:var(--superficie-2);display:grid;place-items:center;transition:background-color .3s var(--estado),transform .3s var(--estado)}
+.co-etapas li.feito i{background:var(--acao-suave)}
+.co-etapas li.feito i::before{content:"";width:13px;height:13px;background:var(--acao-suave-texto);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.co-etapas li.agora{color:var(--texto-1);font-weight:600}
+.co-etapas li.agora i{background:var(--acao)}
+.co-etapas li.agora i::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acao-texto)}
+.co-etapas li.acendeu i{animation:assenta .34s var(--estado)}
+@keyframes assenta{0%{transform:scale(.7)}100%{transform:none}}
+.co-etapas span{padding-top:3px}
+.co-etapas small{display:block;font-size:13px;font-weight:400;color:var(--texto-2)}
+
+/* MINI-INTERFACES: fiado, catálogo, calculadora */
+.minis{display:grid;gap:14px}
+@media (min-width:760px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1060px){.minis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mini{display:flex;flex-direction:column;gap:12px;background:var(--superficie);border:1px solid var(--separador);border-radius:var(--raio-folha);padding:20px}
+.secao-alt .mini{background:var(--fundo)}
+.mini-titulo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16.5px}
+.mini-titulo .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--acao-suave);color:var(--acao-suave-texto)}
+.mini-titulo .ic svg{width:19px;height:19px}
+.mf-quem{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px}
+.mf-quem b{font-weight:600}
+.mf-saldo{font-size:22px;font-weight:500;transition:opacity .16s var(--seco)}
+.mf-deve{font-size:13px;font-weight:600;color:var(--receber-texto);background:var(--receber-suave);padding:3px 8px;border-radius:999px;vertical-align:3px}
+.mini.quitado .mf-deve{color:var(--acao-suave-texto);background:var(--acao-suave)}
+.mf-sub{font-size:14px;color:var(--texto-2);margin-top:-6px}
+.mini-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.mini-acoes .btn{flex:1 1 auto}
+.mini-ic{width:17px;height:17px}
+.mc-busca{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1.5px solid var(--separador);border-radius:var(--raio-campo);background:var(--superficie);transition:border-color .2s var(--estado)}
+.mc-busca:focus-within{border-color:var(--icone)}
+.mc-busca svg{width:18px;height:18px;color:var(--texto-2);flex:0 0 auto}
+.mc-busca input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--texto-1);outline:none;min-height:44px}
+.mc-busca input:focus-visible{outline:none;box-shadow:none}
+.mc-lista{list-style:none;padding:0;display:grid;gap:6px;font-size:14.5px}
+.mc-lista li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:var(--superficie);border:1px solid var(--separador);animation:subir .22s var(--seco) both}
+.mc-lista li[hidden]{display:none}
+.mc-lista li>span:first-child{min-width:0}
+.mc-lista mark{background:var(--acao-suave);color:var(--acao-suave-texto);border-radius:4px;padding:0 1px}
+.mc-nada{font-size:14px;color:var(--texto-2)}
+.mk-campo{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--texto-2)}
+.mk-campo .num,.mk-campo output{color:var(--texto-1);font-weight:600}
+#mk-margem{width:100%;min-height:44px;accent-color:var(--icone)}
+.mk-preco{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-top:12px;border-top:1px solid var(--separador)}
+.mk-preco b{font-size:28px;font-weight:400;letter-spacing:-.02em}
+.mini-nota{font-size:13px;color:var(--texto-2)}
+
+/* APARELHOS MAIORES: o palco ocupa a largura (até 1040px); no computador o print vai inteiro
+   (1280×880 → 16/11) e o do celular fica na altura toda, a 330px de largura */
+.cabeca-centro{text-align:center;margin-left:auto;margin-right:auto}
+.cabeca-centro .lead{margin-left:auto;margin-right:auto}
+.ap-grande{max-width:1040px;margin:0 auto}
+.ap-grande .ap-telas{max-width:none}
+@media (min-width:600px){
+  /* Cabe na altura da janela (menu fixo + respiro): num notebook 1366x768 o celular inteiro fica à vista. */
+  .ap-grande .ap-area{aspect-ratio:16/11;margin-inline:auto;width:min(100%,max(340px,calc((100vh - 170px) * 16 / 11)));width:min(100%,max(340px,calc((100svh - 170px) * 16 / 11)))}
+  .ap-grande .ap-janela{clip-path:inset(0 34.13% 0 34.13% round 26px)}
+  .ap-grande .ap-img-celular{top:0;bottom:0;left:34.13%;right:34.13%}
+  .ap-grande .ap-img-computador{inset:0;transform:scale(.92)}
+  .ap-grande .ap-telas[data-aparelho="computador"] .ap-janela{clip-path:inset(0 round 16px)}
+  .ap-grande .ap-telas[data-aparelho="computador"] .ap-img-computador{transform:none}
+  .ap-grande .ap-palco{padding:24px}
+  .ap-grande .ap-legenda{text-align:center;justify-items:center}
+  .ap-grande .ap-texto-tela{margin:0 auto}
+}
+.ap-pedido{--fx:30%;--fy:100%;--fy-cel:100%}
+.ap-carimbo{--fx:50%;--fy:85%;--fy-cel:72%}
+/* O print do aceite no celular começa no meio do primeiro item (a página do app rolada até o carimbo).
+   Do 600 para cima o print aparece inteiro, então o topo esfuma em vez de mostrar a linha cortada. */
+@media (min-width:600px){.ap-carimbo .ap-img-celular img{-webkit-mask-image:linear-gradient(to bottom,transparent 3%,#000 14%);mask-image:linear-gradient(to bottom,transparent 3%,#000 14%)}}
+.ap-os{--fx:45%;--fy:0%;--fy-cel:0%}
+.ap-acompanha{--fx:50%;--fy:20%;--fy-cel:12%}
+@media (prefers-reduced-motion:reduce){.gravador.segurando .mic-grande{transform:scale(1.08)}}
+@media (prefers-color-scheme:dark){.gravador.perto-de-cancelar .mic-grande{color:#2a0d0a}}
+@media (min-width:960px){.cap-secao{flex-direction:column;justify-content:center;align-items:stretch}}
+.cap-grade{grid-template-columns:minmax(0,1fr)}@media (min-width:960px){.cap-grade{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+.minis{grid-template-columns:minmax(0,1fr)}@media (min-width:760px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1060px){.minis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:379px){.ca-aceito{flex-wrap:wrap}.ca-carimbo{margin:4px 0 2px 6px}.mini{padding:16px}.mini-acoes .btn{padding-left:14px;padding-right:14px}}
+.mc-lista .num,.ca-itens .num{white-space:nowrap;flex:0 0 auto}
+.gravador .estado{white-space:normal;font-size:14.5px;line-height:1.25;overflow:visible}
+.mc-busca:focus-within{outline:3px solid var(--destaque);outline-offset:2px;box-shadow:0 0 0 2px var(--anel)}
+/* sublinhado do tamanho exato do texto (19/12): o traço mora num span inline dentro do link, então mede só o texto (e cada linha, se quebrar); o link continua bloco de 48px para o toque */
+.mais,.rodape-colunas a{background:none}
+.rodape-colunas a:hover{text-decoration:none}
+.traco{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .28s var(--estado)}
+@media (hover:hover) and (pointer:fine){.mais:hover .traco,.rodape-colunas a:hover .traco{background-size:100% 1.5px;transition-duration:.22s}}
+
+/* O TRILHO (19/12): capítulos que contam uma história em passos (03 aceite, 06 sem internet). Só com
+   .tr-modo, que o script põe quando há JS, não há "reduzir movimento" e a cena cabe na altura da
+   janela. A seção cresce, a cena fica presa (sticky) e o script troca o passo pela posição da
+   rolagem. A barra enche com a própria rolagem (animation-timeline): onde o navegador não tiver, ela
+   só não aparece. Capítulos de tocar (04, 05) e o carrossel (07) ficam de fora de propósito. */
+.tr-progresso{display:none}
+.tr-modo.cap-secao{min-height:0;padding-bottom:40px}
+.tr-modo .tr-trilho{height:230svh;transform:none;opacity:1;view-timeline:--trilho block}
+.tr-modo .tr-fixo{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tr-modo .ca-denovo{display:none}
+.tr-modo .tr-progresso{display:flex;align-items:center;gap:12px;max-width:440px;width:100%}
+.tr-barra{flex:1;height:3px;border-radius:9px;background:var(--icone);transform-origin:left;transform:scaleX(0)}
+.cap-escuro .tr-barra{background:var(--heroi-destaque)}
+.tr-dica{font-size:13.5px;font-weight:500;color:var(--texto-2);transition:opacity .3s var(--seco)}
+.cap-escuro .tr-dica{color:var(--heroi-texto);opacity:.8}
+.tr-modo[data-trilho="fim"] .tr-dica{opacity:0}
+@supports (animation-timeline:view()){
+  .tr-modo .tr-barra{animation:enche linear both;animation-timeline:--trilho;animation-range:contain 0% contain 100%}
+}
+@supports not (animation-timeline:view()){.tr-modo .tr-barra{display:none}}
+@keyframes enche{to{transform:scaleX(1)}}
+@media (min-width:960px){
+  .tr-modo .cap-grade{align-items:start}
+  .tr-modo .cap-texto{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+}
+/* O FIO ENTRE CAPÍTULOS cresce com a rolagem, onde o navegador liga animação à rolagem. Sem isso
+   (ou com "reduzir movimento"), segue como antes: desenha uma vez quando entra na tela. */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .js-rv .fio-ponte .fio-linha{transition:none;animation:fio-cresce linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+    .js-rv .fio-ponte .fio-rotulo{transition:none;animation:fio-chega linear both;animation-timeline:view();animation-range:entry 60% cover 45%}
+  }
+}
+@keyframes fio-cresce{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fio-chega{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
