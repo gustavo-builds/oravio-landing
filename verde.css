@@ -1153,3 +1153,8 @@ button:disabled:active{transform:none}
 .mc-lista .num,.ca-itens .num{white-space:nowrap;flex:0 0 auto}
 .gravador .estado{white-space:normal;font-size:14.5px;line-height:1.25;overflow:visible}
 .mc-busca:focus-within{outline:3px solid var(--destaque);outline-offset:2px;box-shadow:0 0 0 2px var(--anel)}
+/* sublinhado do tamanho exato do texto (19/12): o traço mora num span inline dentro do link, então mede só o texto (e cada linha, se quebrar); o link continua bloco de 48px para o toque */
+.mais,.rodape-colunas a{background:none}
+.rodape-colunas a:hover{text-decoration:none}
+.traco{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .28s var(--estado)}
+@media (hover:hover) and (pointer:fine){.mais:hover .traco,.rodape-colunas a:hover .traco{background-size:100% 1.5px;transition-duration:.22s}}
