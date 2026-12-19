@@ -26,7 +26,7 @@
 <link rel="canonical" href="https://oravio.com.br/">
 <link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="verde.css?v=20261219e">
+<link rel="stylesheet" href="verde.css?v=20261219f">
 <!-- Medição de visitas (Umami, sem cookies). O ID não é segredo. Toques nos botões: medicao.js. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="9f0b3a62-4182-475e-bf6d-a09412da9a50" data-domains="oravio.com.br,www.oravio.com.br"></script>
 <script type="application/ld+json">
@@ -214,7 +214,12 @@
         <p class="lead">A Beatriz abre o link no celular, sem baixar app e sem criar conta.</p>
         <a class="btn btn-contorno" data-track="aceite-exemplo" href="exemplo-aceite.html">Aceitar como cliente, no exemplo</a>
       </div>
-      <div class="rv rv-2">
+      <!-- O TRILHO (protótipo, 19/12): com script e sem "reduzir movimento", a cena fica presa na tela
+           e a rolagem é o dedo da Beatriz (conversa → página → toque → carimbo → aviso). Sem isso,
+           a cena roda sozinha como antes. Sem biblioteca: position:sticky, e a barra é animação
+           ligada à rolagem do próprio CSS (animation-timeline), onde o navegador tiver. -->
+      <div class="rv rv-2 ca-trilho" id="ca-trilho">
+        <div class="ca-fixo">
         <div class="cena-aceite" id="cena-aceite" data-passo="fim">
           <div class="ca-conversa">
             <p class="ca-quem">Frio Certo Climatização · conversa</p>
@@ -238,6 +243,8 @@
           </div>
           <p class="ca-aviso" role="status"><span class="ca-aviso-ic" aria-hidden="true"><svg class="ca-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Beatriz aceitou</b> pelo link · <span class="num">R$ 1.270,00</span></span></p>
           <button type="button" class="ca-denovo" id="ca-denovo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Ver de novo</button>
+        </div>
+        <div class="ca-progresso" aria-hidden="true"><span class="ca-barra"></span><span class="ca-dica">Role para a Beatriz aceitar</span></div>
         </div>
       </div>
     </div>
@@ -551,7 +558,7 @@
     <div class="rodape-fim"><span>© 2026 Oravio. Todos os direitos reservados.</span><span>oravio.com.br</span></div>
   </div>
 </footer>
-<script src="verde.js?v=20261219c" defer></script>
+<script src="verde.js?v=20261219d" defer></script>
 <script src="suporte.js" defer></script>
 <script src="origem.js" defer></script>
 <script src="medicao.js?v=20261218a" defer></script>

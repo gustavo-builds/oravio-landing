@@ -1162,3 +1162,27 @@ button:disabled:active{transform:none}
 .rodape-colunas a:hover{text-decoration:none}
 .traco{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .28s var(--estado)}
 @media (hover:hover) and (pointer:fine){.mais:hover .traco,.rodape-colunas a:hover .traco{background-size:100% 1.5px;transition-duration:.22s}}
+
+/* O TRILHO DO ACEITE (protótipo, 19/12). Só com .ca-modo-trilho, que o script põe quando há JS, não
+   há "reduzir movimento" e a tela tem altura para a cena inteira. A seção cresce, a cena fica presa
+   (sticky) e o script troca o passo pela posição da rolagem. A barra enche com a própria rolagem
+   (animation-timeline): onde o navegador não tiver, ela só não aparece. */
+.ca-progresso{display:none}
+.ca-modo-trilho.cap-secao{min-height:0;padding-bottom:40px}
+.ca-modo-trilho .ca-trilho{height:230svh;transform:none;opacity:1}
+.ca-modo-trilho .ca-fixo{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.ca-modo-trilho .ca-denovo{display:none}
+.ca-modo-trilho .ca-progresso{display:flex;align-items:center;gap:12px;max-width:440px}
+.ca-barra{flex:1;height:3px;border-radius:9px;background:var(--heroi-destaque);opacity:.9;transform-origin:left;transform:scaleX(0)}
+.ca-dica{font-size:13.5px;font-weight:500;color:var(--heroi-texto);opacity:.8;transition:opacity .3s var(--seco)}
+.ca-modo-trilho[data-trilho="fim"] .ca-dica{opacity:0}
+.ca-modo-trilho .ca-trilho{view-timeline:--aceite block}
+@supports (animation-timeline:view()){
+  .ca-modo-trilho .ca-barra{animation:enche linear both;animation-timeline:--aceite;animation-range:contain 0% contain 100%}
+}
+@supports not (animation-timeline:view()){.ca-modo-trilho .ca-barra{display:none}}
+@keyframes enche{to{transform:scaleX(1)}}
+@media (min-width:960px){
+  .ca-modo-trilho .cap-grade{align-items:start}
+  .ca-modo-trilho .cap-texto{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+}

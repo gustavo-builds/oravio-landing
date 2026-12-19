@@ -491,7 +491,35 @@
       });
       var denovo = $('#ca-denovo', cena);
       if (denovo) denovo.addEventListener('click', roda);
-      if (!reduzido && 'IntersectionObserver' in window) {
+      /* O TRILHO (protótipo): a seção presa na tela e a rolagem trocando o passo. Liga só com
+         movimento e com tela alta o bastante para a cena caber inteira (senão roda sozinha). */
+      var secaoCena = $('#cliente'), trilho = $('#ca-trilho');
+      // Cabe se a cena inteira, mais a barra e um respiro, entra na altura da janela.
+      var cabe = cena.getBoundingClientRect().height + 72 <= window.innerHeight;
+      if (!reduzido && cabe && secaoCena && trilho) {
+        rodou = true;
+        secaoCena.classList.add('ca-modo-trilho');
+        passo('conversa');
+        var zona = -1, pedido = false;
+        var olhaTrilho = function () {
+          pedido = false;
+          var r = trilho.getBoundingClientRect(), curso = r.height - window.innerHeight;
+          var p = curso > 0 ? Math.min(1, Math.max(0, -r.top / curso)) : 1;
+          // conversa até 15%; a página abre; aos 50% ela toca e o carimbo bate; o aviso fica até o fim.
+          var z = p < 0.15 ? 0 : p < 0.5 ? 1 : 2;
+          if (z === zona) return;
+          var antes = zona; zona = z;
+          secaoCena.setAttribute('data-trilho', z === 2 ? 'fim' : 'meio');
+          if (z === 0) { relogiosCena.forEach(clearTimeout); relogiosCena = []; cena.classList.remove('bateu'); passo('conversa'); }
+          else if (z === 1) { relogiosCena.forEach(clearTimeout); relogiosCena = []; cena.classList.remove('bateu'); passo('pagina'); }
+          else if (antes === -1) { passo('fim'); }
+          else { bate(); }
+        };
+        window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(olhaTrilho); } }, { passive: true });
+        window.addEventListener('resize', olhaTrilho);
+        olhaTrilho();
+      }
+      if (!reduzido && !rodou && 'IntersectionObserver' in window) {
         var olhoCena = new IntersectionObserver(function (es) {
           if (es[0].isIntersecting && !rodou) { rodou = true; olhoCena.disconnect(); roda(); }
         }, { threshold: 0.45 });
@@ -503,6 +531,7 @@
           e.preventDefault();
           var alvo = $('#cliente');
           if (alvo) alvo.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' });
+          if (secaoCena && secaoCena.classList.contains('ca-modo-trilho')) return;
           rodou = true;
           setTimeout(roda, reduzido ? 0 : 700);
           if (denovo) setTimeout(function () { denovo.focus({ preventScroll: true }); }, reduzido ? 0 : 900);
