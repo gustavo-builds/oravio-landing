@@ -814,3 +814,139 @@ html:not(.js) .ap-tela:not(:first-child),html:not(.js) .ap-troca,html:not(.js) .
 .cap-escuro .cliente-telas{color:var(--texto-1)}
 @media (min-width:960px){.cap-secao{min-height:min(88svh,860px)}}
 .final .ramos-linha a{display:inline-block;padding:14px 0;line-height:1.45}
+/* ================= MAPA DE ESTADOS (19/12/2026, brief do Muse aprovado pelo Gustavo) =================
+   Régua única: curva --estado; hover entra em 200ms e sai em 280ms; apertar em 120ms e soltar
+   volta em 200ms; abrir/fechar 450ms; troca de selecionado 350ms. Só transform, opacidade, cor e
+   sombra leve: nada muda de tamanho, nada empurra o vizinho. Toda transição é interrompível (o
+   navegador reverte de onde estava). Hover só com mouse de verdade; no toque, responde o apertar.
+   Com "reduzir movimento", tudo vira troca direta (regra geral lá em cima). */
+:root{--estado:cubic-bezier(.32,.72,0,1);--sombra-cta:0 10px 24px rgba(24,185,138,.30);--anel:var(--texto-1)}
+/* FOCO: anel duplo, escuro por dentro e menta por fora, visível em névoa, branco e verde */
+:focus-visible{outline:3px solid var(--destaque);outline-offset:2px;box-shadow:0 0 0 2px var(--anel)}
+.cap-escuro,.final,.cartao,.plano-c.vitrine{--anel:#06231a}
+
+/* BOTÕES: a base é o "sair" (280ms); o hover é o "entrar" (200ms); o apertar é 120ms */
+.btn{transition:transform .28s var(--estado),background-color .28s var(--estado),border-color .28s var(--estado),box-shadow .28s var(--estado),color .2s var(--estado)}
+.btn:active{transform:scale(.97);transition-duration:.12s}
+.btn-primario:active{background:var(--destaque-press)}
+.btn-acao:active{background:var(--acao-press,#073a2b)}
+@media (prefers-color-scheme:dark){.btn-acao:active{background:#4bd6ae}}
+.btn-contorno:active,.btn-leve:active{background:var(--superficie-2)}
+/* a seta do CTA principal (herói, planos, final): desliza 3px no hover */
+.hero-cta .btn-primario::after,.final .btn-primario::after,.plano-c .btn-primario::after{content:"";width:16px;height:16px;flex:0 0 auto;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform .28s var(--estado)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transition-duration:.2s}
+  .btn-primario:hover{transform:translateY(-2px) scale(1.015);box-shadow:var(--sombra-cta);background:var(--destaque-press)}
+  .btn-primario:hover::after{transform:translateX(3px);transition-duration:.2s}
+  .btn-primario:active{transform:translateY(0) scale(.97);box-shadow:none}
+  .btn-acao:hover{transform:translateY(-1px);background:var(--acao-press,#073a2b)}
+  .btn-contorno:hover,.btn-ghost:hover{transform:translateY(-1px);background:var(--superficie-2);border-color:var(--texto-3)}
+  .cap-escuro .btn-contorno:hover,.final .btn-contorno:hover{background:rgba(255,255,255,.08);border-color:var(--heroi-texto-2)}
+  .btn-acao:active,.btn-contorno:active{transform:scale(.97)}
+}
+@media (prefers-color-scheme:dark){@media (hover:hover) and (pointer:fine){.btn-acao:hover{background:#4bd6ae}}}
+/* ao tocar no cadastro: o botão trava (sem clique duplo) e, se a página demorar, mostra a roda
+   dentro dele, na mesma largura (verde.js, .indo) */
+.btn.indo{pointer-events:none}
+.btn.indo.demorou{color:transparent!important;position:relative}
+.btn.indo.demorou::after{display:none}
+.btn.indo.demorou::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;
+  border:2px solid var(--destaque-texto);border-right-color:transparent;animation:girar .7s linear infinite}
+
+/* LINKS DE TEXTO: o sublinhado nasce da esquerda (220ms); apertar só escurece */
+.mais,.rodape-colunas a,.page-top p a{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1.5px no-repeat;text-decoration:none;transition:background-size .28s var(--estado),color .2s var(--estado)}
+@media (hover:hover) and (pointer:fine){.mais:hover,.rodape-colunas a:hover,.page-top p a:hover{background-size:100% 1.5px;transition-duration:.22s}}
+.mais:active,.rodape-colunas a:active{color:var(--texto-1)}
+.mais svg{transition:transform .28s var(--estado)}
+@media (hover:hover) and (pointer:fine){.mais:hover svg{transform:translateX(3px);transition-duration:.2s}}
+
+/* TOPO: a marca assenta, as âncoras ganham a pílula por trás (sem mudar de tamanho); o topo
+   desce para sumir quando você rola para baixo e volta ao subir (nunca com o foco dentro) */
+.topo{transition:transform .24s var(--estado),border-color .2s var(--ease)}
+.topo.escondido{transform:translateY(-100%)}
+.marca svg{transition:transform .28s var(--estado)}
+@media (hover:hover) and (pointer:fine){.marca:hover svg{transform:scale(1.04);transition-duration:.2s}}
+.topo-links a{position:relative;isolation:isolate;transition:color .2s var(--estado)}
+.topo-links a:hover,.topo-links a[aria-current]{background:none}
+.topo-links a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:var(--superficie-2);opacity:0;transform:scale(.9);transition:opacity .28s var(--estado),transform .28s var(--estado)}
+.topo-links a[aria-current]::before{opacity:1;transform:none;background:var(--acao-suave)}
+.topo-links a[aria-current]{color:var(--acao-suave-texto)}
+@media (hover:hover) and (pointer:fine){.topo-links a:hover::before{opacity:1;transform:none;transition-duration:.2s}.topo-links a:hover{color:var(--texto-1)}}
+.topo-links a:active::before{opacity:1;transform:scale(.96)}
+/* índice dos capítulos: 48px de toque, o atual vira pílula menta, o hover cresce e mostra o nome */
+.capitulos a{position:relative;width:48px;height:36px;text-decoration:none}
+.capitulos a i{transition:height .35s var(--estado),width .28s var(--estado),opacity .2s,background-color .2s}
+.capitulos a[aria-current="true"] i{background:var(--destaque)}
+.capitulos a span{position:absolute;right:44px;top:50%;white-space:nowrap;font-size:13px;font-weight:600;color:var(--texto-1);background:var(--superficie);border:1px solid var(--separador);
+  padding:5px 10px;border-radius:999px;opacity:0;transform:translate(6px,-50%);pointer-events:none;transition:opacity .28s var(--estado),transform .28s var(--estado)}
+.capitulos a:hover span,.capitulos a:focus-visible span{opacity:1;transform:translate(0,-50%);transition-duration:.2s}
+.capitulos a:hover i{width:10px;opacity:.9}
+
+/* DEMONSTRAÇÃO: a pílula da aba desliza (350ms); montando vira uma barra que enche uma vez,
+   no lugar da roda genérica; o orçamento entra item a item e o check se desenha */
+.js .abas::before,.js .ciclo::before{transition:transform .35s var(--estado)}
+@media (hover:hover) and (pointer:fine){.abas button[aria-selected="false"]:hover,.ciclo button[aria-pressed="false"]:hover{color:var(--texto-1)}}
+.montando i{animation:none;border:0;border-radius:99px;width:64px;height:4px;background:var(--separador);position:relative;overflow:hidden}
+.montando i::after{content:"";position:absolute;inset:0;background:var(--icone);transform:scaleX(0);transform-origin:left}
+.montando.ativo i::after{animation:enche .8s var(--estado) forwards}
+@keyframes enche{to{transform:scaleX(1)}}
+.resultado-topo h3{display:inline-flex;align-items:center;gap:8px}
+.resultado-topo .ok-desenho{width:20px;height:20px;color:var(--icone)}
+.ok-desenho path{stroke-dasharray:24;stroke-dashoffset:0}
+.resultado.entrou .ok-desenho path{animation:desenha .4s var(--estado) .25s both}
+@keyframes desenha{from{stroke-dashoffset:24}}
+.resultado.entrou .itens li{animation:subir .3s var(--seco) both}
+.resultado.entrou .itens li:nth-child(2){animation-delay:70ms}
+.resultado.entrou .itens li:nth-child(3){animation-delay:140ms}
+.resultado.entrou .total{animation:subir .3s var(--seco) .21s both}
+
+/* CARTÕES: os planos sobem 6px no hover (o Pro, no computador, fica 3% maior); os recursos não
+   levam a lugar nenhum, então não sobem: só o ícone assenta e a borda escurece um tom */
+.plano-c{transition:transform .28s var(--estado),border-color .28s var(--estado),box-shadow .28s var(--estado)}
+@media (min-width:960px){.plano-c.vitrine{transform:scale(1.03)}}
+@media (hover:hover) and (pointer:fine){
+  .plano-c:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(9,40,29,.10);transition-duration:.2s}
+  .ramos a:hover{transform:translateY(-4px)}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:960px){.plano-c.vitrine:hover{transform:translateY(-6px) scale(1.03)}}
+.recursos li{transition:border-color .28s var(--estado)}
+.recursos .ic{transition:transform .28s var(--estado)}
+@media (hover:hover) and (pointer:fine){.recursos li:hover{border-color:var(--texto-3);transition-duration:.2s}.recursos li:hover .ic{transform:scale(1.06) rotate(-4deg);transition-duration:.2s}}
+
+/* APARELHOS: setas crescem 8% no hover e apertam a 94%; trocar de aparelho também responde */
+.ap-seta{transition:transform .28s var(--estado),background-color .2s}
+@media (hover:hover) and (pointer:fine){.ap-seta:hover{transform:scale(1.08);transition-duration:.2s}.ap-pontos button:hover i{opacity:.85}}
+.ap-seta:active{transform:scale(.94);transition-duration:.12s}
+.ap-pontos button:active i{transform:scale(.85)}
+
+/* DÚVIDAS: hover tinge a linha e o chevron desce 2px; abrir leva 450ms com o texto esmaecendo;
+   uma aberta por vez (name="duvidas" no HTML) */
+.duvidas summary{border-radius:var(--raio-cartao);transition:background-color .28s var(--estado)}
+.duvidas summary::after{transition:transform .45s var(--estado)}
+@media (hover:hover) and (pointer:fine){.duvidas summary:hover{background:var(--superficie-2);transition-duration:.2s}.duvidas details:not([open]) summary:hover::after{transform:rotate(45deg) translate(1px,-1px)}}
+.duvidas details::details-content{transition:height .45s var(--estado),content-visibility .45s allow-discrete}
+.duvidas .resp{transition:opacity .35s var(--estado) .1s;opacity:0}
+.duvidas details[open] .resp{opacity:1}
+.duvidas summary:active{background:var(--superficie-2)}
+
+/* CENAS: o aviso do aceite ganha um check que se desenha uma vez; as etapas da OS acendem em
+   sequência quando o capítulo assenta */
+.aviso-ok{width:16px;height:16px;flex:0 0 auto;color:var(--heroi-destaque)}
+.aviso-ok path{stroke-dasharray:24;stroke-dashoffset:0}
+.aviso-aceite.acendeu .aviso-ok path{animation:desenha .4s var(--estado) .12s both}
+.js-rv .trilho-os.dentro li{animation:subir .3s var(--seco) both}
+.js-rv .trilho-os.dentro li:nth-child(2){animation-delay:80ms}
+.js-rv .trilho-os.dentro li:nth-child(3){animation-delay:160ms}
+.js-rv .trilho-os.dentro li:nth-child(4){animation-delay:240ms}
+.js-rv .trilho-os.dentro li.agora{animation:subir .3s var(--seco) 80ms both,acende-etapa .35s var(--estado) .45s both}
+@keyframes acende-etapa{from{background:var(--superficie-2);color:var(--texto-2)}}
+
+/* DESABILITADO: legível e sem resposta */
+button:disabled{cursor:default}
+button:disabled:active{transform:none}
+
+/* o campo do pedido também ganha o anel duplo (antes só mudava a cor da borda) */
+.pedido:focus-visible{outline:3px solid var(--destaque);outline-offset:2px;box-shadow:0 0 0 2px var(--anel)}

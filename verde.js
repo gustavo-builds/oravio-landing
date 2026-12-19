@@ -70,7 +70,7 @@
       poe('mes-nome', m.nome); poe('c-inteiro', m.inteiro); poe('c-variacao', m.variacao); poe('c-meta', m.meta, true);
       poe('c-fiado', m.fiado); poe('c-fiado-sub', m.fiadoSub); poe('c-os', m.os); poe('c-os-sub', m.osSub);
       poe('c-aceite', m.aceite); poe('c-aceite-sub', m.aceiteSub);
-      poe('aviso-aceite', '<span class="aviso-ponto" aria-hidden="true"></span>' + m.aviso, true);
+      poe('aviso-aceite', '<svg class="aviso-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' + m.aviso, true);
       var maior = Math.max.apply(null, m.barras);
       barras.forEach(function (b, k) { b.style.setProperty('--h', m.barras[k] + '%'); b.classList.toggle('maior', m.barras[k] === maior); });
       dias.forEach(function (d, k) { var dia = k + 1; d.className = dia === m.hoje ? 'hoje' : (dia < m.hoje ? 'foi' : ''); });
@@ -348,7 +348,7 @@
       var links = caps.map(function (s) {
         var a = document.createElement('a');
         a.href = '#' + s.id; a.setAttribute('aria-label', s.getAttribute('data-cap')); a.title = s.getAttribute('data-cap');
-        a.innerHTML = '<i aria-hidden="true"></i>';
+        a.innerHTML = '<i aria-hidden="true"></i><span aria-hidden="true">' + s.getAttribute('data-cap') + '</span>';
         indice.appendChild(a); return a;
       });
       indice.hidden = false;
@@ -360,6 +360,39 @@
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
       caps.forEach(function (s) { olhoCap.observe(s); });
+    }
+  })();
+  /* ---- MAPA DE ESTADOS (19/12): o toque no iPhone acende o :active; o cadastro trava ao tocar
+     (sem clique duplo) e mostra a roda dentro do botão se a página demorar mais de 600ms; o topo
+     desce para sumir ao rolar para baixo e volta ao subir, nunca com o foco ou o menu dentro. ---- */
+  (function () {
+    document.addEventListener('touchstart', function () {}, { passive: true });
+    $$('a.btn[href*="/cadastro"]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || b.target === '_blank') return;
+        b.style.minWidth = b.getBoundingClientRect().width + 'px';
+        b.classList.add('indo'); b.setAttribute('aria-busy', 'true');
+        b._demora = setTimeout(function () { b.classList.add('demorou'); }, 600);
+        /* se a página não abrir (sem rede, aba bloqueada), o botão volta sozinho em 8s */
+        b._volta = setTimeout(function () { clearTimeout(b._demora); b.classList.remove('indo', 'demorou'); b.removeAttribute('aria-busy'); b.style.minWidth = ''; }, 8000);
+      });
+    });
+    window.addEventListener('pageshow', function () {
+      $$('.btn.indo').forEach(function (b) { clearTimeout(b._demora); b.classList.remove('indo', 'demorou'); b.removeAttribute('aria-busy'); b.style.minWidth = ''; });
+    });
+    var topoEl = $('.topo'), menuEl = $('#menu');
+    if (topoEl && !reduzido) {
+      var ultimoY = window.scrollY, quadro = false;
+      var olha = function () {
+        quadro = false;
+        var y = window.scrollY, foco = topoEl.contains(document.activeElement), aberto = menuEl && !menuEl.hidden;
+        if (foco || aberto || y < 240) topoEl.classList.remove('escondido');
+        else if (y > ultimoY + 6) topoEl.classList.add('escondido');
+        else if (y < ultimoY - 6) topoEl.classList.remove('escondido');
+        if (Math.abs(y - ultimoY) > 6) ultimoY = y;
+      };
+      window.addEventListener('scroll', function () { if (!quadro) { quadro = true; requestAnimationFrame(olha); } }, { passive: true });
+      topoEl.addEventListener('focusin', function () { topoEl.classList.remove('escondido'); });
     }
   })();
 })();
