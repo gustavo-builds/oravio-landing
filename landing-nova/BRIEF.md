@@ -62,8 +62,8 @@ Use como referência de composição, texto e movimento. O refino fica com você
   (como a página carregando) e para. Depois o círculo **pulsa como radar** (cresce e volta, com
   uma onda saindo), em laço, por pedido explícito dele.
 - **Tocar no +** vira ×, o pulso para, e abre uma caixa no estilo do menu + do app com
-  **Orçamentos** e **Ordem de serviço**. Os dois rolam até a seção 2. Esc e clique fora fecham;
-  setas navegam.
+  **Aceite um orçamento de exemplo** (`/exemplo-aceite.html`) e **Como funciona a OS** (`/ordem-de-servico.html`).
+  Esc e clique fora fecham; setas navegam. Mudou em 21/12: antes os dois itens rolavam para a seção 2.
 - Seta "descer" no pé. A "espiada" do computador no pé do topo **foi retirada** (ele achou que
   parecia mesclada no topo).
 - Profundidade leve com o mouse (só computador, sem "reduzir movimento").
@@ -117,7 +117,7 @@ Use como referência de composição, texto e movimento. O refino fica com você
   tela do celular na foto (homografia) em vários tamanhos.
 - Links: "Criar minha conta" aponta para `#criar` (trocar por `https://app.oravio.com.br/cadastro`),
   "Ver planos" para `#planos`, e "Como funciona" e "Recursos" vão os dois para a seção 2.
-- O + leva Orçamentos e Ordem de serviço para o mesmo lugar (a seção 2); não há parte só de OS.
+- O + leva às duas páginas acima (mudou em 21/12; antes ia para a seção 2, sem diferença entre os itens).
 - No celular, as duas telas curtas (orçamento pronto, cliente aceitou) deixam o pé do celular vazio.
 - No celular, as pílulas quebram em linhas de tamanhos diferentes.
 - Só tema claro. A landing atual tem claro e escuro; combinar com ele.
@@ -164,3 +164,11 @@ Topo:
 - **Em aberto com o Gustavo:** os gestos dos ícones dos 12 recursos.
 - Imagens que vieram no rascunho e não são mais usadas: `cel-aceito-app`, `cel-aceito-cliente`,
   `cel-link`, `cel-pronto` e `tela-inicio-desktop` (em `img/s2/`). Não carregam na página.
+
+## Ícones dos recursos (21/12)
+
+- Os 9 que se mexem por dentro (microfone, print, PDF, link, câmera, caderno, calculadora, catálogo,
+  mês) fazem o gesto do que o recurso faz, uma vez, em onda, quando a lista aparece; apontar, teclado
+  e toque repetem. Chave, etiqueta e sino continuam mexendo o ícone inteiro, porque já diziam bem.
+- Ícones de 18 para 22 px, para o detalhe aparecer.
+- Movimento reduzido: tudo parado, no desenho de sempre.

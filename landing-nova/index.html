@@ -202,7 +202,7 @@ a{color:inherit;text-decoration:none}
 /* as opções (mesmo desenho do menu do + na Início do app), por cima da caixa que o círculo virou */
 .menu-mais{position:absolute;left:var(--mx,0);top:var(--my,0);width:var(--mw,272px);z-index:20;padding:56px 8px 8px;pointer-events:none}
 .menu-mais[hidden]{display:none}
-.menu-mais a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font-size:16px;font-weight:500;color:var(--texto-1);outline:0}
+.menu-mais a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font-size:16px;font-weight:500;line-height:1.3;color:var(--texto-1);outline:0}
 .menu-mais a svg{width:20px;height:20px;flex:none;color:var(--texto-2)}
 .menu-mais a:first-child,.menu-mais a:hover,.menu-mais a:focus-visible{background:var(--tingido)}
 .menu-mais:hover a:first-child:not(:hover){background:transparent}
@@ -368,7 +368,7 @@ a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
 /* os recursos do app, em pílulas como as do app: ícone + poucas palavras, sem explicação */
 .recursos{list-style:none;margin:clamp(40px,6svh,64px) auto 0;padding:0;max-width:880px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .recursos li{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(9,72,54,.08);font-size:15px;font-weight:500;color:var(--texto-1);white-space:nowrap}
-.recursos svg{width:18px;height:18px;flex:none;color:var(--icone)}
+.recursos svg{width:22px;height:22px;flex:none;color:var(--icone);overflow:visible}
 /* o nome dá lugar à explicação; os dois ocupam a mesma casa, então nada muda de lugar */
 .recursos .txt{display:grid;text-align:start}
 .recursos .txt>span{grid-area:1/1;align-self:center;transition:translate .4s var(--sai),opacity .25s}
@@ -379,34 +379,92 @@ a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
 @media (hover:hover){.recursos li:hover{background:var(--tingido)}.recursos li:hover .n{opacity:0;translate:0 -70%}.recursos li:hover .x{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion:reduce){.recursos .txt>span{transition:none}}
 /* o gesto de cada ícone, uma vez por apontada */
+/* Gestos dos ícones: o que mexe é o de dentro, fazendo o que o recurso faz. Parado, o desenho é o de
+   sempre. Quem dispara é a classe .vai (onda quando a lista aparece; apontar, teclado ou toque).
+   Chave, etiqueta e sino já diziam o que são mexendo inteiros, então continuam assim. */
 .recursos li[data-g="etiqueta"] svg{transform-origin:22% 22%}.recursos li[data-g="sino"] svg{transform-origin:50% 8%}
-.recursos li[data-g="mic"]{--gesto:g-mic}
-@keyframes g-mic{30%{scale:1.35}60%{scale:.9}}
-.recursos li[data-g="imagem"]{--gesto:g-imagem}
-@keyframes g-imagem{35%{scale:1.25;rotate:-7deg}70%{rotate:3deg}}
-.recursos li[data-g="folha"]{--gesto:g-folha}
-@keyframes g-folha{35%{translate:0 -5px}70%{translate:0 1px}}
-.recursos li[data-g="elo"]{--gesto:g-elo}
-@keyframes g-elo{30%{rotate:-28deg}65%{rotate:14deg}}
-.recursos li[data-g="chave"]{--gesto:g-chave}
+.recursos li.vai[data-g="chave"] svg{animation:g-chave .7s var(--sai)}
+.recursos li.vai[data-g="etiqueta"] svg{animation:g-etiqueta .7s var(--sai)}
+.recursos li.vai[data-g="sino"] svg{animation:g-sino .7s var(--sai)}
 @keyframes g-chave{30%{rotate:-35deg}55%{rotate:20deg}80%{rotate:-8deg}}
-.recursos li[data-g="camera"]{--gesto:g-camera}
-@keyframes g-camera{30%{scale:.72}60%{scale:1.22}}
-.recursos li[data-g="etiqueta"]{--gesto:g-etiqueta}
 @keyframes g-etiqueta{20%{rotate:24deg}45%{rotate:-16deg}70%{rotate:8deg}}
-.recursos li[data-g="caderno"]{--gesto:g-caderno}
-@keyframes g-caderno{40%{scale:.55 1}70%{scale:1.1 1}}
-.recursos li[data-g="calc"]{--gesto:g-calc}
-@keyframes g-calc{20%{translate:0 3px}40%{translate:0}60%{translate:0 3px}}
-.recursos li[data-g="grade"]{--gesto:g-grade}
-@keyframes g-grade{50%{scale:.8}to{rotate:90deg}}
-.recursos li[data-g="sino"]{--gesto:g-sino}
 @keyframes g-sino{15%{rotate:22deg}35%{rotate:-19deg}55%{rotate:12deg}75%{rotate:-6deg}}
-.recursos li[data-g="mes"]{--gesto:g-mes}
-@keyframes g-mes{40%{scale:1.28;rotate:10deg}70%{rotate:-4deg}}
-.recursos li:is(.aberto,:focus-visible) svg{animation:var(--gesto) .7s var(--sai)}
-@media (hover:hover){.recursos li:hover svg{animation:var(--gesto) .7s var(--sai)}}
-@media (prefers-reduced-motion:reduce){.recursos li svg{animation:none!important}}
+
+.recursos :is(.nivel,.iris,.flash,.dia,.selo,.visor,.bloco){transform-box:fill-box;transform-origin:50% 50%}
+.recursos :is(.onda,.flash,.dia,.selo,.visor,.faisca,.item,.nota){opacity:0}
+.recursos :is(.item,.nota,.escrita,.visto){stroke-dasharray:1 3}
+.recursos .caixa{fill:transparent}
+
+/* voz: a cápsula enche como um medidor de som */
+.recursos .nivel{transform-origin:50% 100%;transform:scaleY(0)}
+.vai .nivel{animation:voz 1.15s ease-in-out}
+.vai .onda-e{animation:onda-e .55s var(--sai) .1s 2}
+.vai .onda-d{animation:onda-d .55s var(--sai) .1s 2}
+@keyframes voz{0%{transform:scaleY(0)}14%{transform:scaleY(.72)}28%{transform:scaleY(.34)}44%{transform:scaleY(1)}58%{transform:scaleY(.48)}72%{transform:scaleY(.82)}86%{transform:scaleY(.22)}100%{transform:scaleY(0)}}
+@keyframes onda-e{0%{opacity:0;transform:translateX(.6px)}35%{opacity:1}100%{opacity:0;transform:translateX(-1.6px)}}
+@keyframes onda-d{0%{opacity:0;transform:translateX(-.6px)}35%{opacity:1}100%{opacity:0;transform:translateX(1.6px)}}
+
+/* print: a foto dá lugar aos itens, linha a linha */
+.vai .cena{animation:cena 1.6s var(--sai)}
+.vai .i1{animation:item1 1.6s var(--sai)}.vai .i2{animation:item2 1.6s var(--sai)}.vai .i3{animation:item3 1.6s var(--sai)}
+@keyframes cena{12%,84%{opacity:0}100%{opacity:1}}
+@keyframes item1{0%,13%{opacity:0;stroke-dashoffset:1.2}14%{opacity:1;stroke-dashoffset:1.2}30%,76%{opacity:1;stroke-dashoffset:0}88%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes item2{0%,25%{opacity:0;stroke-dashoffset:1.2}26%{opacity:1;stroke-dashoffset:1.2}42%,76%{opacity:1;stroke-dashoffset:0}88%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes item3{0%,37%{opacity:0;stroke-dashoffset:1.2}38%{opacity:1;stroke-dashoffset:1.2}54%,76%{opacity:1;stroke-dashoffset:0}88%,100%{opacity:0;stroke-dashoffset:0}}
+
+/* PDF: o texto se escreve e a marca carimba a folha */
+.vai .escrita.l1{animation:escreve1 1.5s var(--sai)}.vai .escrita.l2{animation:escreve2 1.5s var(--sai)}
+.vai .selo{animation:carimbo 1.5s var(--sai)}
+@keyframes escreve1{0%,9%{opacity:0;stroke-dashoffset:1.2}10%{opacity:1;stroke-dashoffset:1.2}30%,100%{opacity:1;stroke-dashoffset:0}}
+@keyframes escreve2{0%,29%{opacity:0;stroke-dashoffset:1.2}30%{opacity:1;stroke-dashoffset:1.2}46%,100%{opacity:1;stroke-dashoffset:0}}
+@keyframes carimbo{0%,46%{opacity:0;transform:scale(1.9)}60%,82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+
+/* link: as duas metades se soltam e encaixam */
+.vai .meio-a{animation:elo-a 1s}.vai .meio-b{animation:elo-b 1s}
+.vai .faisca{animation:faisca 1s var(--sai)}
+@keyframes elo-a{0%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}28%,44%{transform:translate(2px,-2px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}62%,100%{transform:none}}
+@keyframes elo-b{0%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}28%,44%{transform:translate(-2px,2px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}62%,100%{transform:none}}
+@keyframes faisca{0%,60%{opacity:0}66%,76%{opacity:1}94%,100%{opacity:0}}
+
+/* câmera: o disparo fecha o obturador e solta o flash */
+.recursos .iris{transform:scale(0)}
+.recursos .flash{transform-origin:0% 100%}
+.vai .iris{animation:obturador .9s var(--sai)}
+.vai .flash{animation:flash .9s var(--sai)}
+.vai .caixa{animation:clarao .9s var(--sai)}
+.vai .maquina{animation:disparo .9s var(--sai)}
+@keyframes obturador{0%,8%{transform:scale(0)}24%,36%{transform:scale(1)}52%,100%{transform:scale(0)}}
+@keyframes flash{0%,32%{opacity:0;transform:scale(.4)}46%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes clarao{0%,32%{fill:transparent}44%{fill:var(--tingido)}100%{fill:transparent}}
+@keyframes disparo{20%{transform:translateY(1.2px)}40%{transform:translateY(0)}}
+
+/* fiado: o caderno anota quem deve e marca o que foi pago */
+.vai .escrita.l0{animation:escreve1 1.5s var(--sai)}
+.vai .n1{animation:item2 1.6s var(--sai)}.vai .n2{animation:item3 1.6s var(--sai)}
+.vai .nota.ok{animation:pago 1.6s var(--sai)}
+@keyframes pago{0%,57%{opacity:0;stroke-dashoffset:1.2}58%{opacity:1;stroke-dashoffset:1.2}72%,84%{opacity:1;stroke-dashoffset:0}96%,100%{opacity:0;stroke-dashoffset:0}}
+
+/* preço: as teclas acendem na ordem de quem digita e o visor enche */
+.recursos .visor{transform-origin:0% 50%}
+.vai .tecla{animation:tecla .34s var(--sai) calc(var(--i)*95ms)}
+.vai .visor{animation:visor 1.4s var(--sai)}
+.vai .igual{animation:igual 1.4s var(--sai)}
+@keyframes tecla{45%{stroke:#18b98a;stroke-width:3.4}}
+@keyframes visor{0%,50%{opacity:0;transform:scaleX(0)}51%{opacity:1;transform:scaleX(0)}68%,84%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes igual{0%,44%{stroke:currentColor}52%,66%{stroke:#18b98a;stroke-width:2.8}80%,100%{stroke:currentColor}}
+
+/* catálogo: os itens entram um a um e um deles fica escolhido */
+.vai .bloco{animation:bloco .45s var(--sai) calc(var(--i)*110ms) backwards}
+.vai .bloco:nth-of-type(2){animation:bloco .45s var(--sai) 110ms backwards,escolhido .9s var(--sai) .55s}
+@keyframes bloco{from{opacity:0;transform:translateY(-4px) scale(.7)}}
+@keyframes escolhido{25%,70%{fill:#18b98a;stroke:#18b98a}}
+
+/* mês: os dias passam e o ✓ se desenha */
+.vai .dia{animation:dia .6s var(--sai) calc(var(--i)*60ms)}
+.vai .visto{animation:risca 1.25s var(--sai)}
+@keyframes dia{0%{opacity:0;transform:scale(.2)}30%,70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes risca{0%,56%{opacity:0;stroke-dashoffset:1.2}57%{opacity:1;stroke-dashoffset:1.2}88%,100%{opacity:1;stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.recursos li svg,.recursos li svg *{animation:none!important}}
 .s3.anima .recursos li{opacity:0;translate:0 10px}
 .s3.anima.visivel .recursos li{opacity:1;translate:0 0;transition:opacity .6s var(--sai) calc(.55s + var(--k) * 45ms),translate .8s var(--sai) calc(.55s + var(--k) * 45ms),background .25s}
 @media (max-width:899px){
@@ -471,8 +529,8 @@ a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
           </span>
         </button>
         <div class="menu-mais" id="menu-mais" role="menu" aria-label="Conhecer" hidden>
-          <a role="menuitem" href="#orcamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Orçamentos</a>
-          <a role="menuitem" href="#os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/></svg>Ordem de serviço</a>
+          <a role="menuitem" href="/exemplo-aceite.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Aceite um orçamento de exemplo</a>
+          <a role="menuitem" href="/ordem-de-servico.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/></svg>Como funciona a OS</a>
         </div>
       </div>
     </div>
@@ -485,7 +543,7 @@ a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
 
 <section class="s2" id="conhecer" aria-labelledby="titulo-s2">
   <h2 class="s2-titulo" id="titulo-s2"><span class="l1">Organize seus orçamentos,</span><span class="l2">monte suas ordens de serviço.</span><span class="l3">Tudo num só lugar.</span></h2>
-  <div class="telas" id="orcamentos">
+  <div class="telas">
     <div class="monitor"><div class="quadro"><img class="atual" src="img/s2/orcamento-desktop-inteiro.webp" alt="Orçamento da Clínica Sorriso Vivo aberto no computador" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-pdf.webp" alt="PDF do orçamento com a marca da empresa e o PIX" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-orcamento-aceito.webp" alt="Orçamento de Fernanda Lopes aceito, com o botão Abrir OS" width="1960" height="1225" loading="lazy" decoding="async"><img src="img/s2/tela-os.webp" alt="Ordem de serviço em serviço desde 17/12" width="2000" height="1244" loading="lazy" decoding="async"></div></div>
     <div class="painel"><svg class="fat" viewBox="327 138 738 816" role="img" aria-label="Faturamento de dezembro: R$ 35.928,00, 16,4% a mais que novembro"><defs><linearGradient id="fat-fundo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#094c3a"/><stop offset="1" stop-color="#084231"/></linearGradient></defs><rect x="327" y="138" width="738" height="816" fill="#f4f7f4"/><rect x="343" y="154" width="705" height="551" rx="30" fill="url(#fat-fundo)"/><g fill="#d5ebe3" font-size="18"><text x="367" y="199" font-weight="500">Faturamento de dezembro</text></g><g transform="translate(996 181)" fill="none" stroke="#d5ebe3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g><text x="367" y="264" fill="#fff" font-weight="500" style="font-variant-numeric:tabular-nums"><tspan font-size="34">R$ </tspan><tspan class="fat-int" font-size="54">35.928</tspan><tspan class="fat-cent" font-size="54" fill="#8db3a6">,00</tspan></text><rect x="367" y="281" width="99" height="27" rx="13.5" fill="#236352"/><path d="M377 299l6-6 4 4 7-8m-5 0h5v5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff" font-size="16"><text x="399" y="300" font-weight="600">+16,4%</text><text x="476" y="300" fill="#d5ebe3">R$ 5.050,30 a mais que novembro</text><text x="367" y="330" fill="#d5ebe3">de R$ 43.964,80 enviados (82%)</text></g><g class="barra" style="--k:0"><rect x="403" y="397" width="26" height="40" rx="5" fill="#6f988d"/><rect x="403" y="405" width="26" height="32" rx="3" fill="#63ccad"/></g><text x="416" y="461" font-size="16" text-anchor="middle" fill="#d5ebe3">jul</text><g class="barra" style="--k:1"><rect x="515" y="374" width="26" height="63" rx="5" fill="#6f988d"/><rect x="515" y="379" width="26" height="58" rx="3" fill="#63ccad"/></g><text x="528" y="461" font-size="16" text-anchor="middle" fill="#d5ebe3">ago</text><g class="barra" style="--k:2"><rect x="627" y="383" width="26" height="54" rx="5" fill="#6f988d"/><rect x="627" y="397" width="26" height="40" rx="3" fill="#63ccad"/></g><text x="640" y="461" font-size="16" text-anchor="middle" fill="#d5ebe3">set</text><g class="barra" style="--k:3"><rect x="738" y="368" width="26" height="69" rx="5" fill="#6f988d"/><rect x="738" y="378" width="26" height="59" rx="3" fill="#63ccad"/></g><text x="751" y="461" font-size="16" text-anchor="middle" fill="#d5ebe3">out</text><g class="barra" style="--k:4"><rect x="850" y="373" width="26" height="64" rx="5" fill="#6f988d"/><rect x="850" y="380" width="26" height="57" rx="3" fill="#63ccad"/></g><text x="863" y="461" font-size="16" text-anchor="middle" fill="#d5ebe3">nov</text><g class="barra" style="--k:5"><rect x="962" y="356" width="26" height="81" rx="5" fill="#6f988d"/><rect x="962" y="372" width="26" height="65" rx="3" fill="#5deac2"/></g><text x="975" y="461" font-size="16" text-anchor="middle" font-weight="700" fill="#fff">&#9733; dez</text><path d="M367 488H1024M585 503v56M805 503v56" stroke="#2b6754" stroke-width="1.5"/><path d="M343 617H1048" stroke="#2b6754" stroke-width="1.5"/><g text-anchor="middle" fill="#d5ebe3" font-size="16"><text x="476" y="523" font-size="18" font-weight="600" fill="#fff">37</text><text x="476" y="549"><tspan fill="#6f988d">&#9632; </tspan>Enviados</text><text x="695" y="523" font-size="18" font-weight="600" fill="#fff">29</text><text x="695" y="549"><tspan fill="#63ccad">&#9632; </tspan>Aprovados</text><text x="914" y="525" font-size="20" font-weight="600" fill="#fff">R$ 1.238<tspan fill="#8db3a6">,90</tspan></text><text x="914" y="552">Ticket médio</text><text x="695" y="590">Recebido no caderno: <tspan font-weight="600" fill="#fff">R$ 1.048,50</tspan></text></g><text x="367" y="651" font-size="16" font-weight="600" fill="#f0a35c">Fiado a receber</text><text x="367" y="681" fill="#fff" font-weight="600"><tspan font-size="17">R$ </tspan><tspan font-size="23">3.551</tspan><tspan font-size="23" fill="#8db3a6">,50</tspan><tspan font-size="16" font-weight="400" fill="#d5ebe3">  de 5 clientes</tspan></text><rect x="864" y="640" width="169" height="44" rx="22" fill="none" stroke="#5d8f7f" stroke-width="1.5"/><path d="M881 653h12v18l-3-2-3 2-3-2-3 2zM884 658h6m-6 5h6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><text x="902" y="668" font-size="17" font-weight="600" fill="#fff">Fechar o mês</text><rect x="343" y="737" width="705" height="199" rx="28" fill="#fff"/><g font-size="16" fill="#48584f"><text x="367" y="772">Ação do dia</text><text x="1023" y="772" text-anchor="end">1 de 4</text><text x="438" y="839">Fiado: deve R$ 90,00 há 37 dias</text></g><rect x="367" y="792" width="55" height="54" rx="14" fill="#893c11"/><g transform="translate(382 807)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></g><text x="438" y="813" font-size="20" font-weight="600" fill="#101e1a">Oficina do Zé</text><rect x="368" y="863" width="655" height="54" rx="27" fill="none" stroke="#dfe6e2" stroke-width="1.5"/><path d="M650 881h20v16h-13l-7 5zM655 887h10m-10 5h7" fill="none" stroke="#101e1a" stroke-width="1.8" stroke-linejoin="round"/><text x="680" y="896" font-size="18" font-weight="600" fill="#101e1a">Cobrar</text></svg></div>
     <div class="celular"><div class="tela-c"><img class="atual" src="img/s2/cel-orcamentos.webp" alt="Lista de orçamentos no celular: Camila Duarte aceito, Jussara Freitas pendente" width="600" height="1181" loading="lazy" decoding="async"><img src="img/s2/cel-lista.webp" alt="Lista de serviços no celular, com as ordens em andamento" width="600" height="1207" loading="lazy" decoding="async"><img src="img/s2/cel-os.webp" alt="Ordem de serviço aberta no celular, com o botão Marcar como pronto" width="600" height="1190" loading="lazy" decoding="async"><img src="img/s2/cel-inicio.webp" alt="Início do app no celular, com o faturamento de dezembro" width="600" height="1215" loading="lazy" decoding="async"></div></div>
@@ -500,7 +558,7 @@ a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
     <a class="btn" href="https://app.oravio.com.br/cadastro"><span class="rola"><span>Criar minha conta</span><span aria-hidden="true">Criar minha conta</span></span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="ver-planos" href="/planos.html"><span class="traco">Ver planos</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <ul class="recursos" id="recursos" aria-label="O que tem no Oravio"><li style="--k:0" tabindex="0" data-g="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="txt"><span class="n">Orçamento por voz</span><span class="x">É só falar</span></span></li><li style="--k:1" tabindex="0" data-g="imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></svg><span class="txt"><span class="n">Leitura de print</span><span class="x">Print vira itens</span></span></li><li style="--k:2" tabindex="0" data-g="folha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span class="txt"><span class="n">PDF com a sua marca</span><span class="x">Seu logo na folha</span></span></li><li style="--k:3" tabindex="0" data-g="elo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span class="txt"><span class="n">Link com aceite e PIX</span><span class="x">Aceita e paga</span></span></li><li style="--k:4" tabindex="0" data-g="chave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span class="txt"><span class="n">OS do aceite à entrega</span><span class="x">Cada etapa à vista</span></span></li><li style="--k:5" tabindex="0" data-g="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="txt"><span class="n">Fotos de entrada</span><span class="x">Como chegou</span></span></li><li style="--k:6" tabindex="0" data-g="etiqueta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span class="txt"><span class="n">Etiqueta da OS</span><span class="x">No aparelho</span></span></li><li style="--k:7" tabindex="0" data-g="caderno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/></svg><span class="txt"><span class="n">Caderno de fiado</span><span class="x">Quem te deve</span></span></li><li style="--k:8" tabindex="0" data-g="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg><span class="txt"><span class="n">Calculadora de preço</span><span class="x">Quanto cobrar</span></span></li><li style="--k:9" tabindex="0" data-g="grade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="txt"><span class="n">Catálogo de itens</span><span class="x">Preços guardados</span></span></li><li style="--k:10" tabindex="0" data-g="sino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="txt"><span class="n">Lembretes</span><span class="x">Te avisa</span></span></li><li style="--k:11" tabindex="0" data-g="mes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg><span class="txt"><span class="n">Fechar o mês</span><span class="x">Cobra tudo</span></span></li></ul>
+  <ul class="recursos" id="recursos" aria-label="O que tem no Oravio"><li style="--k:0" tabindex="0" data-g="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><clipPath id="cap-mic"><rect x="9" y="3" width="6" height="11" rx="3"/></clipPath><g clip-path="url(#cap-mic)"><rect class="nivel" x="9" y="3" width="6" height="11" fill="#18b98a" stroke="none"/></g><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="onda onda-e" d="M5.6 4.4q-2 2.7 0 5.4"/><path class="onda onda-d" d="M18.4 4.4q2 2.7 0 5.4"/></svg><span class="txt"><span class="n">Orçamento por voz</span><span class="x">É só falar</span></span></li><li style="--k:1" tabindex="0" data-g="imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><g class="cena"><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></g><path class="item i1" pathLength="1" d="M7 9h10"/><path class="item i2" pathLength="1" d="M7 12.5h10"/><path class="item i3" pathLength="1" d="M7 16h6"/></svg><span class="txt"><span class="n">Leitura de print</span><span class="x">Print vira itens</span></span></li><li style="--k:2" tabindex="0" data-g="folha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path class="escrita l1" pathLength="1" d="M9 13h6"/><path class="escrita l2" pathLength="1" d="M9 17h4"/><rect class="selo" x="7.2" y="5.2" width="5" height="5" rx="1.4" fill="#18b98a" stroke="none"/></svg><span class="txt"><span class="n">PDF com a sua marca</span><span class="x">Seu logo na folha</span></span></li><li style="--k:3" tabindex="0" data-g="elo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="meio-a" d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path class="meio-b" d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/><path class="faisca" stroke="#18b98a" d="M7.6 7.6 5.6 5.6M9.4 5.4 9 3M5.4 9.4 3 9M16.4 16.4l2 2M14.6 18.6 15 21M18.6 14.6 21 15"/></svg><span class="txt"><span class="n">Link com aceite e PIX</span><span class="x">Aceita e paga</span></span></li><li style="--k:4" tabindex="0" data-g="chave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span class="txt"><span class="n">OS do aceite à entrega</span><span class="x">Cada etapa à vista</span></span></li><li style="--k:5" tabindex="0" data-g="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="maquina"><path class="caixa" d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/><circle class="iris" cx="12" cy="13" r="3.5" fill="currentColor" stroke="none"/></g><path class="flash" stroke="#18b98a" d="M19.6 5.2l1.7-1.7M18.4 4V1.8M20.9 6.6h2.2"/></svg><span class="txt"><span class="n">Fotos de entrada</span><span class="x">Como chegou</span></span></li><li style="--k:6" tabindex="0" data-g="etiqueta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span class="txt"><span class="n">Etiqueta da OS</span><span class="x">No aparelho</span></span></li><li style="--k:7" tabindex="0" data-g="caderno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path class="escrita l0" pathLength="1" d="M8 7h8"/><path class="nota n1" pathLength="1" d="M8 10.5h8"/><path class="nota n2" pathLength="1" d="M8 14h4"/><path class="nota ok" pathLength="1" stroke="#18b98a" d="m14 13.6 1.4 1.4 2.6-2.8"/></svg><span class="txt"><span class="n">Caderno de fiado</span><span class="x">Quem te deve</span></span></li><li style="--k:8" tabindex="0" data-g="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><rect class="visor" x="8" y="4.6" width="8" height="2.8" rx=".9" fill="#18b98a" stroke="none"/><path d="M8 6h8"/><path class="tecla" style="--i:0" d="M8 11h.01"/><path class="tecla" style="--i:3" d="M12 11h.01"/><path class="tecla" style="--i:1" d="M16 11h.01"/><path class="tecla" style="--i:4" d="M8 15h.01"/><path class="tecla" style="--i:2" d="M12 15h.01"/><path class="tecla" style="--i:5" d="M16 15h.01"/><path class="igual" d="M8 19h8"/></svg><span class="txt"><span class="n">Calculadora de preço</span><span class="x">Quanto cobrar</span></span></li><li style="--k:9" tabindex="0" data-g="grade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="bloco" style="--i:0" x="3" y="3" width="7" height="7" rx="1.5"/><rect class="bloco" style="--i:1" x="14" y="3" width="7" height="7" rx="1.5"/><rect class="bloco" style="--i:2" x="3" y="14" width="7" height="7" rx="1.5"/><rect class="bloco" style="--i:3" x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="txt"><span class="n">Catálogo de itens</span><span class="x">Preços guardados</span></span></li><li style="--k:10" tabindex="0" data-g="sino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="txt"><span class="n">Lembretes</span><span class="x">Te avisa</span></span></li><li style="--k:11" tabindex="0" data-g="mes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path class="visto" pathLength="1" d="M9 16l2 2 4-4"/><circle class="dia" style="--i:0" cx="7.5" cy="14" r="1.15" fill="currentColor" stroke="none"/><circle class="dia" style="--i:1" cx="12" cy="14" r="1.15" fill="currentColor" stroke="none"/><circle class="dia" style="--i:2" cx="16.5" cy="14" r="1.15" fill="currentColor" stroke="none"/><circle class="dia" style="--i:3" cx="7.5" cy="18" r="1.15" fill="currentColor" stroke="none"/><circle class="dia" style="--i:4" cx="12" cy="18" r="1.15" fill="currentColor" stroke="none"/><circle class="dia" style="--i:5" cx="16.5" cy="18" r="1.15" fill="currentColor" stroke="none"/></svg><span class="txt"><span class="n">Fechar o mês</span><span class="x">Cobra tudo</span></span></li></ul>
   <div class="nome" aria-hidden="true"><div class="nome-trilho"><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span></div></div>
 </section>
 </main>
@@ -605,13 +663,13 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
   addEventListener('resize', montar);
   if (document.fonts) document.fonts.ready.then(montar);
 
-  /* o + abre a caixa com as opções (Orçamentos, OS); Esc ou clique fora fecha */
+  /* o + abre a caixa com duas páginas (o exemplo que o cliente aceita e a OS); Esc ou clique fora fecha */
   const caixa = document.getElementById('conhecer-caixa'), botao = document.getElementById('botao-mais'), menu = document.getElementById('menu-mais');
   const aberto = () => caixa.classList.contains('aberto');
   let some = 0;
   // onde a caixa nasce: centrada no círculo, mas sem sair da tela
   function medir(){
-    const r = caixa.getBoundingClientRect(), largura = Math.min(272, root.clientWidth - 24);
+    const r = caixa.getBoundingClientRect(), largura = Math.min(324, root.clientWidth - 24);
     caixa.style.setProperty('--mw', largura + 'px');
     const altura = menu.offsetHeight;
     const x = Math.min(Math.max(r.left + r.width/2 - largura/2, 12), root.clientWidth - largura - 12) - r.left;
@@ -652,8 +710,7 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
 }
 </script>
 <script>
-/* Seção 2: a tela entra como a moça do topo quando a seção aparece (uma vez só).
-   Os links do + do topo (#orcamentos e #os) levam para cá. */
+/* Seção 2: a tela entra como a moça do topo quando a seção aparece (uma vez só). */
 {
   const s2 = document.getElementById('conhecer');
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -667,8 +724,8 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
   // as telas passam: a atual sai pra esquerda, a próxima entra pela direita. Computador e
   // celular têm capturas diferentes (4 de cada), então cada um guarda o próprio passo.
   const estreita = matchMedia('(max-width:899px)');
-  const conjunto = (sel, os) => { const imgs = [...s2.querySelectorAll(sel)]; return { imgs, os, i: Math.max(0, imgs.findIndex(im => im.classList.contains('atual'))) }; };
-  const mesa = conjunto('.quadro img', 3), mao = conjunto('.tela-c img', 2);   // o número é o passo da OS em cada um
+  const conjunto = sel => { const imgs = [...s2.querySelectorAll(sel)]; return { imgs, i: Math.max(0, imgs.findIndex(im => im.classList.contains('atual'))) }; };
+  const mesa = conjunto('.quadro img'), mao = conjunto('.tela-c img');
   const visivel = () => estreita.matches ? mao : mesa;
   const telas = s2.querySelector('.telas');
   const PASSO = 4200;
@@ -695,13 +752,6 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
     if (performance.now() - ultima >= PASSO) passar();
   }, 250);
 
-  // o + do topo: Orçamentos chega no orçamento aberto, Ordem de serviço já na tela da OS
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href="#orcamentos"], a[href="#os"]'); if (!a) return;
-    e.preventDefault();
-    mostrar(a.getAttribute('href') === '#os' ? visivel().os : 0);
-    s2.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' });
-  });
 }
 </script>
 <script>
@@ -838,8 +888,19 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   });
   solta(); document.fonts.ready.then(solta); addEventListener('resize', solta);
 
-  // recursos no toque: um aberto por vez (no mouse quem resolve é o :hover do CSS)
+  // recursos: cada ícone faz o gesto uma vez, em onda, quando a lista aparece; apontar, teclado ou toque repetem
   const lista = document.querySelector('.recursos');
+  const toca = li => { li.classList.remove('vai'); void li.offsetWidth; li.classList.add('vai'); };
+  lista.querySelectorAll('li').forEach(li => {
+    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') toca(li); });
+    li.addEventListener('focus', () => { if (li.matches(':focus-visible')) toca(li); });
+  });
+  if (!calmo && 'IntersectionObserver' in window) new IntersectionObserver((es, olho) => {
+    if (!es.some(e => e.isIntersecting)) return;
+    olho.disconnect();
+    setTimeout(() => lista.querySelectorAll('li').forEach((li, k) => setTimeout(() => toca(li), k*130)), 900);
+  }, { threshold: .5 }).observe(lista);
+  // no toque, um aberto por vez (no mouse, a troca do texto é o :hover do CSS)
   lista.addEventListener('click', e => {
     // pergunta ao aparelho, não ao clique: o Safari não diz de onde o clique veio
     if (matchMedia('(hover:hover) and (pointer:fine)').matches) return;
@@ -847,6 +908,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     const abrir = !li.classList.contains('aberto');
     lista.querySelectorAll('li.aberto').forEach(x => x.classList.remove('aberto'));
     li.classList.toggle('aberto', abrir);
+    if (abrir) toca(li);
   });
 }
 </script>
