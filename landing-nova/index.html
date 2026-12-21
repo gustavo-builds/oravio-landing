@@ -270,7 +270,7 @@ a{color:inherit;text-decoration:none}
    Na tela estreita saem os dois e entram as capturas do celular, uma por vez, numa tela só.
    Entra como a moça do topo: esmaecida, crescendo do fundo.
    O fundo do topo segue: a faixa entra onde a do topo termina e desce para a esquerda. */
-.s2{position:relative;isolation:isolate;overflow:hidden;background:var(--fundo);padding:clamp(60px,9svh,112px) var(--margem) clamp(32px,5svh,64px)}
+.s2{position:relative;isolation:isolate;overflow:hidden;background:var(--fundo);padding:clamp(40px,6svh,80px) var(--margem) clamp(12px,2svh,28px)}
 .s2::before{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;
   background:linear-gradient(200deg,#7fe4c3 0%,#a9ecd3 40%,#d4f1e6 75%,rgba(212,241,230,0) 100%);
   clip-path:polygon(65% 0,100% 0,100% 12%,24% 100%,4% 100%)}
@@ -335,7 +335,7 @@ a{color:inherit;text-decoration:none}
 /* ===== seção 3 (fecho): do pedido ao recebido, tudo sob controle =====
    Mesmo fio: fundo claro contínuo (a faixa entra onde a da seção 2 termina, no pé à esquerda),
    título em dois pesos, entrada vinda do fundo. Sem preço na página: os valores ficam na página de planos. */
-.s3{position:relative;isolation:isolate;overflow:hidden;background:var(--fundo);padding:clamp(56px,9svh,110px) var(--margem) clamp(150px,22svh,260px);text-align:center}
+.s3{position:relative;isolation:isolate;overflow:hidden;background:var(--fundo);padding:clamp(56px,9svh,110px) var(--margem) clamp(110px,15svh,190px);text-align:center}
 .s3::before{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;
   background:linear-gradient(170deg,rgba(212,241,230,0) 0%,#d4f1e6 22%,#a9ecd3 58%,#7fe4c3 100%);
   clip-path:polygon(4% 0,24% 0,100% 78%,100% 100%,74% 100%)}
@@ -358,7 +358,7 @@ a{color:inherit;text-decoration:none}
 a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
 @media (hover:hover){a:hover .traco::after{transform:scaleX(1);transform-origin:left}}
 .ver-planos:hover svg{translate:3px 0}
-.s3{padding-top:clamp(90px,16svh,180px)}
+.s3{padding-top:clamp(48px,8svh,96px)}
 /* entrada: como as outras, esmaecida e crescendo do fundo */
 .s3.anima .s3-cab,.s3.anima .s3-cta{opacity:0}
 .s3.anima .s3-cab{translate:0 18px}
