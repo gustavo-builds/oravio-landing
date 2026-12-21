@@ -73,6 +73,11 @@ Use como referência de composição, texto e movimento. O refino fica com você
 
 - Título: "Organize seus orçamentos," (300) / "monte suas ordens de serviço." (600 verde) /
   "Tudo num só lugar." (menor, secundário). Explicação breve, porque é ferramenta de trabalho.
+- **Mudou em 21/12 (composição do Gustavo, vale esta):** título no meio; computador grande com
+  quatro telas passando (orçamento, PDF, aceito, OS); por cima no canto, um painel do mesmo
+  acabamento, parado, com o faturamento e o gráfico. Sem moldura de celular. Os dois esmaecem
+  juntos no pé. **Na tela estreita** aparecem só as capturas do celular (5 passos), sem computador nem painel.
+  O texto abaixo descreve a versão anterior.
 - Um **computador** (moldura clara) com telas claras do app e, por cima no canto inferior
   direito, um **celular** branco. Pé do computador esmaece no fundo.
 - **As telas passam juntas**, uma sai para a esquerda esmaecendo e a próxima entra pela direita,

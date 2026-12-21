@@ -204,39 +204,46 @@ a{color:inherit;text-decoration:none}
   html{scroll-behavior:auto}
 }
 /* ===== seção 2: tela sobre tela =====
-   Um título curto e uma tela só: o orçamento aberto no computador, em modo claro.
+   A composição do Gustavo (21/12): título no meio, o computador grande e, por cima no canto, um
+   painel do mesmo acabamento com o faturamento. O computador mostra o trabalho (as telas passam),
+   o painel mostra o resultado (fica parado). Os dois somem juntos no pé.
+   Na tela estreita saem os dois e entram as capturas do celular, uma por vez, numa tela só.
    Entra como a moça do topo: esmaecida, crescendo do fundo.
    O fundo do topo segue: a faixa entra onde a do topo termina e desce para a esquerda. */
-.s2{position:relative;isolation:isolate;overflow:hidden;background:var(--fundo);padding:clamp(72px,12svh,140px) var(--margem) clamp(110px,16svh,190px)}
+.s2{position:relative;isolation:isolate;overflow:hidden;background:var(--fundo);padding:clamp(60px,9svh,112px) var(--margem) clamp(32px,5svh,64px)}
 .s2::before{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;
   background:linear-gradient(200deg,#7fe4c3 0%,#a9ecd3 40%,#d4f1e6 75%,rgba(212,241,230,0) 100%);
   clip-path:polygon(65% 0,100% 0,100% 12%,24% 100%,4% 100%)}
 .s2::after{content:"";position:absolute;z-index:-3;width:62vw;height:62vw;left:50%;top:58%;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0))}
 .s2 .nome{top:auto;bottom:-.08em;z-index:-2}
-.s2-titulo{max-width:min(1240px,80vw);margin:0 auto;font-size:clamp(34px,4.4vw,76px);line-height:1.02;letter-spacing:-.045em}
+.s2-titulo{margin:0 auto;text-align:center;font-size:clamp(34px,3.9vw,68px);line-height:1.02;letter-spacing:-.045em}
 .s2-titulo .l1{display:block;font-weight:300;color:var(--texto-1)}
 .s2-titulo .l2{display:block;font-weight:600;color:var(--acao)}
 .s2-titulo .l3{display:block;margin-top:.45em;font-size:.42em;font-weight:400;letter-spacing:-.02em;color:var(--texto-2)}
-.telas{position:relative;width:min(1240px,80vw);margin:clamp(32px,5svh,56px) auto 0}
+.telas{--mw:min(1160px,76vw,(100svh - 200px)*1.6);position:relative;box-sizing:content-box;width:var(--mw);height:clamp(380px,100svh - 270px,760px);margin:clamp(20px,4svh,44px) auto 0;padding:0 56px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 99%);mask-image:linear-gradient(to bottom,#000 72%,transparent 99%);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .monitor{padding:clamp(8px,.9vw,14px);border-radius:clamp(18px,2vw,30px);background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(9,72,54,.12),0 50px 100px -50px rgba(9,72,54,.45)}
 .monitor img{display:block;width:100%;height:auto;border-radius:clamp(12px,1.3vw,20px);box-shadow:0 0 0 1px rgba(9,72,54,.07)}
-.telas::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-2px;height:34%;pointer-events:none;background:linear-gradient(180deg,rgba(236,238,237,0),var(--fundo) 92%)}
 /* as telas passam: uma sai para a esquerda esmaecendo, a próxima entra pela direita */
 .monitor .quadro{position:relative;overflow:hidden;border-radius:clamp(12px,1.3vw,20px);box-shadow:0 0 0 1px rgba(9,72,54,.07)}
 .monitor .quadro img{box-shadow:none;border-radius:0;transition:opacity .9s var(--sai),translate 1.1s var(--sai)}
-.monitor .quadro img + img,.celular .tela-c img + img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.quadro img:not(.atual),.tela-c img:not(.atual){opacity:0;translate:5% 0}
-.quadro img.saiu,.tela-c img.saiu{translate:-5% 0}
-/* o celular: a moldura real (img/s2/aparelho.webp, de fonte-das-imagens/aparelho_s2.py) por
-   cima e a tela do app por baixo, no recorte exato dela. O de antes era um retângulo branco
-   com a tela dentro e parecia wireframe ao lado da moça, que segura um aparelho de verdade. */
-.celular{position:absolute;z-index:2;right:-3%;bottom:9%;width:21%;aspect-ratio:821/1516;border-radius:12%/6.5%;
-  box-shadow:0 40px 70px -30px rgba(9,72,54,.5),0 12px 24px -16px rgba(20,32,27,.35)}
-.celular::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(img/s2/aparelho.webp) 0 0/100% 100% no-repeat}
-.celular .tela-c{position:absolute;left:5.968%;top:2.045%;width:86.358%;height:95.844%;overflow:hidden;border-radius:6.77%/3.3%;background:#f4f7f5}
-.celular .tela-c img,.celular .tela-c img + img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .9s var(--sai) .12s,translate 1.1s var(--sai) .12s}
-.s2.anima .celular{opacity:0;scale:.86;translate:0 50px}
-.s2.anima.visivel .celular{opacity:1;scale:1;translate:0 0;transition:opacity 1s var(--sai) .8s,scale 1.4s var(--olhar) .8s,translate 1.4s var(--olhar) .8s}
+.monitor .quadro img + img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.quadro img:not(.atual){opacity:0;translate:5% 0}
+.quadro img.saiu{translate:-5% 0}
+.painel{position:absolute;z-index:2;right:28px;top:calc(var(--mw)*.23);width:calc(var(--mw)*.36);padding:clamp(6px,.7vw,11px);border-radius:clamp(20px,2.1vw,32px);background:rgba(255,255,255,.92);
+  box-shadow:inset 0 0 0 1px rgba(9,72,54,.14),0 40px 80px -28px rgba(9,72,54,.55),0 14px 30px -18px rgba(20,32,27,.35)}
+.painel img{display:block;width:100%;height:auto;border-radius:clamp(14px,1.4vw,22px)}
+.s2.anima .painel{opacity:0;scale:.9;translate:0 50px}
+.s2.anima.visivel .painel{opacity:1;scale:1;translate:0 0;transition:opacity 1s var(--sai) .8s,scale 1.4s var(--olhar) .8s,translate 1.4s var(--olhar) .8s}
+/* a tela estreita: as capturas do celular, com o mesmo acabamento do painel */
+.celular{display:none;width:clamp(220px,min(72vw,(100svh - 290px)*.49),340px);padding:8px;border-radius:32px;background:rgba(255,255,255,.92);
+  box-shadow:inset 0 0 0 1px rgba(9,72,54,.14),0 40px 70px -30px rgba(9,72,54,.5),0 12px 24px -16px rgba(20,32,27,.3)}
+.celular .tela-c{position:relative;aspect-ratio:600/1222;overflow:hidden;border-radius:24px;background:#f4f7f5}
+.celular .tela-c img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .9s var(--sai),translate 1.1s var(--sai)}
+.tela-c img:not(.atual){opacity:0;translate:5% 0}
+.tela-c img.saiu{translate:-5% 0}
+.s2.anima .celular{opacity:0;scale:.9;translate:0 40px}
+.s2.anima.visivel .celular{opacity:1;scale:1;translate:0 0;transition:opacity 1.1s var(--sai) .25s,scale 1.6s var(--olhar) .25s,translate 1.6s var(--olhar) .25s}
 /* entrada: como a moça do topo */
 .s2.anima .s2-titulo,.s2.anima .monitor{opacity:0}
 .s2.anima .s2-titulo{translate:0 18px}
@@ -244,22 +251,16 @@ a{color:inherit;text-decoration:none}
 .s2.anima.visivel .s2-titulo{opacity:1;translate:0 0;transition:opacity .8s var(--sai),translate 1s var(--sai)}
 .s2.anima.visivel .monitor{opacity:1;scale:1;translate:0 0;transition:opacity 1.1s var(--sai) .25s,scale 1.6s var(--olhar) .25s,translate 1.6s var(--olhar) .25s}
 @media (max-width:899px){
-  .s2{padding:64px 16px 96px}
   .s2::before{clip-path:polygon(55% 0,100% 0,100% 8%,30% 100%,8% 100%)}
   .s2-titulo{max-width:none;font-size:clamp(30px,8.6vw,44px)}
   .s2-titulo .l3{font-size:.5em}
-  /* no celular a tela do computador fica maior e cortada: uma janela de proporção fixa em
-     que cada captura escolhe o próprio foco (--foco, no HTML). Um corte só para as cinco
-     deixava lascas da lista à esquerda e cortava o faturamento da Início. */
-  .s2{padding-bottom:150px}
-  .telas{width:auto;margin:28px 0 0}
-  .telas::after{height:22%}
-  .monitor .quadro{aspect-ratio:1.15}
-  .monitor .quadro img,.monitor .quadro img + img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--foco,50%) top}
-  .celular{right:-2%;bottom:-24%;width:34%}
+  .s2{padding:64px 16px 72px}
+  .telas{width:auto;height:auto;margin:28px 0 0;padding:0;display:flex;justify-content:center;-webkit-mask-image:none;mask-image:none}
+  .monitor,.painel{display:none}
+  .celular{display:block}
 }
 @media (prefers-reduced-motion:reduce){
-  .s2.anima .s2-titulo,.s2.anima .monitor,.s2.anima .celular{opacity:1;scale:1;translate:0 0;transition:none}
+  .s2.anima .s2-titulo,.s2.anima .monitor,.s2.anima .painel,.s2.anima .celular{opacity:1;scale:1;translate:0 0;transition:none}
   .quadro img,.tela-c img{transition:none!important}
   .nome-trilho{animation:none}
 }
@@ -371,9 +372,9 @@ a{color:inherit;text-decoration:none}
 <section class="s2" id="conhecer" aria-labelledby="titulo-s2">
   <h2 class="s2-titulo" id="titulo-s2"><span class="l1">Organize seus orçamentos,</span><span class="l2">monte suas ordens de serviço.</span><span class="l3">Tudo num só lugar.</span></h2>
   <div class="telas" id="orcamentos">
-    <div class="monitor"><div class="quadro"><img class="atual" src="img/s2/orcamento-desktop-inteiro.webp" style="--foco:93%" alt="Orçamento da Clínica Sorriso Vivo aberto no computador" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-pdf.webp" style="--foco:47%" alt="PDF do orçamento com a marca da empresa e o PIX" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-orcamento-aceito.webp" style="--foco:93%" alt="Orçamento de Fernanda Lopes aceito, com o botão Abrir OS" width="1960" height="1225" loading="lazy" decoding="async"><img src="img/s2/tela-os.webp" style="--foco:90%" alt="Ordem de serviço em serviço desde 17/12" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-inicio-desktop.webp" style="--foco:50%" alt="Início com o faturamento de dezembro" width="2000" height="1244" loading="lazy" decoding="async"></div></div>
-    <!-- as telas curtas (pronto, cliente aceitou) viraram telas inteiras: fonte-das-imagens/telas_curtas.py -->
-    <div class="celular" aria-hidden="true"><div class="tela-c"><img class="atual" src="img/s2/cel-pronto-tela.webp" alt="" width="600" height="1230" loading="lazy" decoding="async"><img src="img/s2/cel-link.webp" alt="" width="600" height="1230" loading="lazy" decoding="async"><img src="img/s2/cel-aceito-cliente-tela.webp" alt="" width="600" height="1230" loading="lazy" decoding="async"><img src="img/s2/cel-aceito-app.webp" alt="" width="600" height="1215" loading="lazy" decoding="async"><img src="img/s2/cel-inicio.webp" alt="" width="600" height="1215" loading="lazy" decoding="async"></div></div>
+    <div class="monitor"><div class="quadro"><img class="atual" src="img/s2/orcamento-desktop-inteiro.webp" alt="Orçamento da Clínica Sorriso Vivo aberto no computador" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-pdf.webp" alt="PDF do orçamento com a marca da empresa e o PIX" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-orcamento-aceito.webp" alt="Orçamento de Fernanda Lopes aceito, com o botão Abrir OS" width="1960" height="1225" loading="lazy" decoding="async"><img src="img/s2/tela-os.webp" alt="Ordem de serviço em serviço desde 17/12" width="2000" height="1244" loading="lazy" decoding="async"></div></div>
+    <div class="painel"><img src="img/s2/painel-faturamento.webp" alt="Faturamento de dezembro no app, com o gráfico dos últimos meses e a ação do dia" width="738" height="816" loading="lazy" decoding="async"></div>
+    <div class="celular"><div class="tela-c"><img src="img/s2/cel-pronto-tela.webp" alt="Orçamento de Camila Duarte pronto para mandar" width="600" height="1230" loading="lazy" decoding="async"><img class="atual" src="img/s2/cel-link.webp" alt="O que o cliente recebe pelo link, com o PIX" width="600" height="1230" loading="lazy" decoding="async"><img src="img/s2/cel-aceito-cliente-tela.webp" alt="O cliente aceitando o orçamento pelo link" width="600" height="1230" loading="lazy" decoding="async"><img src="img/s2/cel-aceito-app.webp" alt="O orçamento aceito no app, com o botão Abrir OS" width="600" height="1215" loading="lazy" decoding="async"><img src="img/s2/cel-inicio.webp" alt="Início do app no celular, com o faturamento de dezembro" width="600" height="1215" loading="lazy" decoding="async"></div></div>
   </div>
 </section>
 
@@ -524,21 +525,26 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
     }, { threshold: .22 });
     olho.observe(s2);
   }
-  // as telas passam juntas (computador e celular): a atual sai pra esquerda, a próxima entra
-  const grupos = [...s2.querySelectorAll('.quadro, .tela-c')].map(g => [...g.querySelectorAll('img')]);
+  // as telas passam: a atual sai pra esquerda, a próxima entra pela direita. Computador e
+  // celular têm capturas diferentes (4 e 5), então cada um guarda o próprio passo.
+  const estreita = matchMedia('(max-width:899px)');
+  const conjunto = sel => { const imgs = [...s2.querySelectorAll(sel)]; return { imgs, i: Math.max(0, imgs.findIndex(im => im.classList.contains('atual'))) }; };
+  const mesa = conjunto('.quadro img'), mao = conjunto('.tela-c img');
+  const visivel = () => estreita.matches ? mao : mesa;
   const telas = s2.querySelector('.telas');
-  const n = grupos[0].length, TELA_OS = 3, PASSO = 4200;
-  let i = 0, sobre = false, naTela = false, ultima = performance.now();
+  const TELA_OS = 3, PASSO = 4200;   // 3 é a OS no computador e, no celular, o aceito com Abrir OS
+  let sobre = false, naTela = false, ultima = performance.now();
   function mostrar(prox){
-    if (prox === i) return;
-    grupos.forEach(imgs => imgs.forEach((im, k) => {
-      im.classList.toggle('saiu', k === i);
+    const g = visivel();
+    if (prox === g.i) return;
+    g.imgs.forEach((im, k) => {
+      im.classList.toggle('saiu', k === g.i);
       im.classList.toggle('atual', k === prox);
-      if (k !== i && k !== prox) im.classList.remove('saiu');
-    }));
-    i = prox; ultima = performance.now();
+      if (k !== g.i && k !== prox) im.classList.remove('saiu');
+    });
+    g.i = prox; ultima = performance.now();
   }
-  const passar = () => mostrar((i + 1) % n);
+  const passar = () => mostrar((visivel().i + 1) % visivel().imgs.length);
   telas.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sobre = true; });
   telas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') sobre = false; });
   telas.addEventListener('click', passar);
