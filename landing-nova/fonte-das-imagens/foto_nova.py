@@ -88,28 +88,16 @@ maior = np.argmax(np.bincount(rotv.ravel())[1:]) + 1
 tela = rotv == maior
 tela_suave = np.clip((verdice - 25) / 65, 0, 1) * ndimage.binary_dilation(tela, iterations=3)
 
-# a linha preta entre a tela e o aro com a MESMA espessura nos 4 lados (regra das artes com
-# aparelho). Na foto de 21/12 ela variava de 3 a 9 px. O contorno de fora da linha (onde o preto
-# encontra o metal) é o formato do aparelho; a tela nova é esse contorno recuado BORDA px, e o
-# que ficar entre os dois vira preto. A gota da câmera, no meio do topo, continua na foto.
-BORDA = 6
-escuro = orig.sum(2) < 200
-fora = tela | (escuro & ndimage.binary_dilation(tela, iterations=14))
-rot4, _ = ndimage.label(fora)
-fora = ndimage.binary_fill_holes(rot4 == np.bincount(rot4[tela]).argmax())
-dist = ndimage.distance_transform_edt(fora)
-abre = np.clip(dist - BORDA, 0, 1)                      # 0 na linha preta, 1 dentro (com 1 px de suavização)
-ys0 = np.nonzero(tela)[0].min(); xc = np.nonzero(tela)[1].mean()
-miolo, nm = ndimage.label((dist > BORDA) & ~tela & escuro)
-for i in range(1, nm + 1):
-    yy_, xx_ = np.nonzero(miolo == i)
-    if abs(xx_.mean() - xc) < 25 and yy_.mean() - ys0 < 40 and len(yy_) > 30:
-        abre = abre * (1 - ndimage.binary_dilation(miolo == i, iterations=1))   # a gota fica
-pinta = fora & (abre < 1) & (ndimage.binary_dilation(tela, iterations=2) | (verdice > 25))
-a = a.copy(); a[pinta] = 6                               # o verde que sobrou na linha vira preto
-tela_suave = np.maximum(abre, 0)
-alpha = np.maximum(alpha * (1 - tela_suave), np.where(pinta, 1 - abre, 0))
-tela = abre >= 0.5
+alpha = alpha * (1 - tela_suave)
+# Os lados e o pé ficam EXATAMENTE como na foto. Não redesenhar a linha preta em volta da tela
+# inteira: os dedos passam na frente do aro, e um contorno calculado dá a volta em cada ponta de
+# dedo (manchas pretas, 21/12). Só o alto, onde não há dedo, ganha 6 px de preto: ali o vidro
+# refletia a luz e a linha saía fina e cinza.
+topo = np.nonzero(tela)[0].min()
+faixa = (ndimage.distance_transform_edt(~tela) <= 6) & ~tela
+faixa[topo + 30:, :] = False
+a = a.copy(); a[faixa & (alpha > 0)] = 6
+r, g, b = a[..., 0], a[..., 1], a[..., 2]
 # o respingo verde no aro: o verde não passa o maior dos outros dois canais
 perto_tela = ndimage.binary_dilation(tela, iterations=8)
 g2 = np.where(perto_tela, np.minimum(g, np.maximum(r, b) + 4), g)
