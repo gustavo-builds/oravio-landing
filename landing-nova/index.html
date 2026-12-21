@@ -4,9 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Oravio · topo da landing (prévia)</title>
+<meta name="theme-color" content="#eceeed">
+<title>Oravio — Orçamentos e Ordens de Serviço pelo celular</title>
+<!-- rascunho: sai do índice dos buscadores enquanto não for a home (tirar ao promover) -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Organize seus orçamentos e monte suas ordens de serviço num só lugar. Fale o pedido, mande o link, o cliente aceita e vira OS até a entrega.">
+<meta property="og:title" content="Oravio — Seu negócio sob controle.">
+<meta property="og:description" content="Orçamentos, link com aceite e PIX, e ordem de serviço do aceite à entrega. Tudo num só lugar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Oravio">
+<meta property="og:image" content="https://oravio.com.br/og-oravio.jpg?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="img/icone-oravio.svg">
-<meta name="claude:search" content="Prévia do topo da landing do Oravio, app de orçamentos. Uma mulher sorrindo mostra o celular com o app aberto; à esquerda o título Seu negócio sob controle entre colchetes, à direita um cartão Falou, mandou, FECHOU! com três pontos que acendem. Fundo claro com faixa diagonal verde, o nome oravio gigante e discreto. Abaixo, o título Organize seus orçamentos, monte suas ordens de serviço, e o orçamento aberto no computador. O + do círculo Conhecer abre uma caixa com Orçamentos e Ordem de serviço. Hero de landing page.">
+<link rel="preload" href="fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/tela-inicio.webp" as="image">
 <link rel="preload" href="img/foto.webp" as="image">
 <style>
 @font-face{font-family:"Sora";src:url(fonts/Sora-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
@@ -55,8 +69,10 @@ a{color:inherit;text-decoration:none}
 .faixa{position:absolute;inset:-40px;z-index:-4;pointer-events:none;--z:-10;
   background:linear-gradient(165deg,#d4f1e6 0%,#a9ecd3 38%,#7fe4c3 70%,rgba(92,234,193,.75) 100%);
   clip-path:polygon(21% 0,35.5% 0,100% 84%,100% 100%,66% 100%)}
-.faixa::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 60%);background-size:300% 100%;animation:brilhar 9s ease-in-out 2.5s infinite}
-@keyframes brilhar{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+/* o brilho anda por transform (só o compositor trabalha); animar background-position
+   repintava a faixa inteira a cada quadro, caro em Android simples */
+.faixa::after{content:"";position:absolute;top:0;bottom:0;left:0;width:300%;background:linear-gradient(110deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 60%);transform:translateX(-80%);animation:brilhar 9s ease-in-out 2.5s infinite}
+@keyframes brilhar{0%{transform:translateX(-80%)}60%,100%{transform:translateX(80%)}}
 .brilho{position:absolute;z-index:-3;pointer-events:none;width:58vw;height:58vw;left:50%;top:52%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0))}
 
 /* nome ao fundo: quase névoa */
@@ -68,6 +84,9 @@ a{color:inherit;text-decoration:none}
 @keyframes correr{to{translate:-50% 0}}
 
 /* título entre colchetes */
+/* letter-spacing negativo também encolhe o espaço entre palavras ("Seunegócio"):
+   word-spacing devolve o espaço sem soltar as letras */
+.titulo,.s2-titulo,.s3-titulo{word-spacing:.09em}
 .titulo{position:absolute;left:var(--margem);top:var(--titulo-y,14%);padding:.22em .85em .3em;font-size:min(5vw,9.6svh);line-height:.98;letter-spacing:-.045em;--z:5}
 .titulo .l1{display:block;font-weight:300;color:var(--texto-1)}
 .titulo .l2{display:block;font-weight:600;color:var(--acao)}
@@ -90,9 +109,9 @@ a{color:inherit;text-decoration:none}
 @keyframes acender{0%{background:#dfe6e2;scale:1}55%{background:var(--cor);scale:1.25}100%{background:var(--cor);scale:1}}
 
 /* palco da foto: posição e tamanho vêm do script (px) */
-.palco{position:absolute;left:var(--palco-x,30%);top:var(--palco-y,10%);width:var(--palco-w,40%);aspect-ratio:820/1050;user-select:none;--z:3}
+.palco{position:absolute;left:var(--palco-x,30%);top:var(--palco-y,10%);width:var(--palco-w,40%);aspect-ratio:717/1033;user-select:none;--z:3}
 .moca{position:absolute;inset:0;transform-origin:50% 88%;opacity:0;animation:vir-do-fundo 1600ms var(--olhar) 100ms forwards;
-  -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 96%);mask-image:linear-gradient(to bottom,#000 78%,transparent 96%)}
+  -webkit-mask-image:linear-gradient(to bottom,#000 var(--some-a,90%),transparent var(--some-b,99%));mask-image:linear-gradient(to bottom,#000 var(--some-a,90%),transparent var(--some-b,99%))}
 @keyframes vir-do-fundo{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
 .moca img.foto{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .tela{position:absolute;left:0;top:0;width:300px;height:605px;transform-origin:0 0;overflow:hidden;border-radius:32px;background:#f4f7f5}
@@ -151,14 +170,21 @@ a{color:inherit;text-decoration:none}
 @media (max-width:899px){
   .menu{height:72px;grid-template-columns:auto 1fr}
   .menu nav{display:none}
-  .btn{height:42px;padding:0 18px;font-size:14px}
+  .btn{height:44px;padding:0 18px;font-size:14px}
+}
+/* topo empilhado: celular, e também tela em pé (tablet, janela estreita e alta), onde a
+   composição de computador encolhia a moça e abria um buraco entre o título e a foto.
+   A mesma condição está no script (EMPILHADO). */
+@media (max-width:899px),(max-aspect-ratio:1/1){
   .heroi{height:auto;min-height:0;padding:96px 0 0}
-  .titulo{position:relative;left:auto;top:auto;margin:0 auto;width:max-content;font-size:clamp(36px,10.5vw,58px)}
+  .titulo{position:relative;left:auto;top:auto;margin:0 auto;width:max-content;font-size:clamp(36px,min(10.5vw,12svh),58px)}
   .fechou{position:relative;right:auto;top:auto;margin:18px auto 0;width:min(300px,82vw);padding:16px 20px;border-radius:14px}
   .fechou p{font-size:18px}.fechou .pontos{font-size:18px}
   .cena{position:relative;height:var(--cena-h,520px);margin-top:-10px}
   .palco{left:50%;top:auto;bottom:var(--palco-b,0);margin-left:calc(var(--palco-w) / -2)}
-  .faixa{clip-path:polygon(0 30%,30% 30%,100% 82%,100% 100%,55% 100%)}
+  /* a faixa entra pela borda esquerda em diagonal (antes começava num corte reto
+     horizontal atrás do cartão) e sai pelo pé à direita, onde a da seção 2 começa */
+  .faixa{clip-path:polygon(0 34%,100% 84%,100% 100%,55% 100%,0 72%)}
   .nome{bottom:auto;top:66%;font-size:34vw}
   .espiada{position:relative;left:auto;bottom:auto;transform:none;width:auto;margin:-20px 14px 0}
   .descer{display:none}
@@ -201,12 +227,14 @@ a{color:inherit;text-decoration:none}
 .monitor .quadro img + img,.celular .tela-c img + img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .quadro img:not(.atual),.tela-c img:not(.atual){opacity:0;translate:5% 0}
 .quadro img.saiu,.tela-c img.saiu{translate:-5% 0}
-.celular{position:absolute;z-index:2;right:-3%;bottom:13%;width:21%;padding:clamp(5px,.55vw,8px);border-radius:clamp(26px,3vw,44px);background:#fff;
-  box-shadow:inset 0 0 0 1px rgba(9,72,54,.1),0 40px 70px -30px rgba(9,72,54,.5)}
-.celular .tela-c{position:relative;overflow:hidden;aspect-ratio:600/1230;border-radius:clamp(21px,2.45vw,36px);background:#f4f7f5}
-.celular .tela-c img{display:block;width:100%;height:auto;transition:opacity .9s var(--sai) .12s,translate 1.1s var(--sai) .12s}
-.celular .tela-c img + img{height:auto;bottom:auto}
-.celular .tela-c::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(244,247,245,0),#f4f7f5)}
+/* o celular: a moldura real (img/s2/aparelho.webp, de fonte-das-imagens/aparelho_s2.py) por
+   cima e a tela do app por baixo, no recorte exato dela. O de antes era um retângulo branco
+   com a tela dentro e parecia wireframe ao lado da moça, que segura um aparelho de verdade. */
+.celular{position:absolute;z-index:2;right:-3%;bottom:9%;width:21%;aspect-ratio:821/1516;border-radius:12%/6.5%;
+  box-shadow:0 40px 70px -30px rgba(9,72,54,.5),0 12px 24px -16px rgba(20,32,27,.35)}
+.celular::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(img/s2/aparelho.webp) 0 0/100% 100% no-repeat}
+.celular .tela-c{position:absolute;left:5.968%;top:2.045%;width:86.358%;height:95.844%;overflow:hidden;border-radius:6.77%/3.3%;background:#f4f7f5}
+.celular .tela-c img,.celular .tela-c img + img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .9s var(--sai) .12s,translate 1.1s var(--sai) .12s}
 .s2.anima .celular{opacity:0;scale:.86;translate:0 50px}
 .s2.anima.visivel .celular{opacity:1;scale:1;translate:0 0;transition:opacity 1s var(--sai) .8s,scale 1.4s var(--olhar) .8s,translate 1.4s var(--olhar) .8s}
 /* entrada: como a moça do topo */
@@ -220,10 +248,15 @@ a{color:inherit;text-decoration:none}
   .s2::before{clip-path:polygon(55% 0,100% 0,100% 8%,30% 100%,8% 100%)}
   .s2-titulo{max-width:none;font-size:clamp(30px,8.6vw,44px)}
   .s2-titulo .l3{font-size:.5em}
-  /* no celular a tela fica maior e cortada nas bordas, mostrando a parte do orçamento */
-  .telas{width:170%;margin:28px 0 0 -42%}
-  .telas::after{height:24%}
-  .celular{right:19%;bottom:10%;width:25%}
+  /* no celular a tela do computador fica maior e cortada: uma janela de proporção fixa em
+     que cada captura escolhe o próprio foco (--foco, no HTML). Um corte só para as cinco
+     deixava lascas da lista à esquerda e cortava o faturamento da Início. */
+  .s2{padding-bottom:150px}
+  .telas{width:auto;margin:28px 0 0}
+  .telas::after{height:22%}
+  .monitor .quadro{aspect-ratio:1.15}
+  .monitor .quadro img,.monitor .quadro img + img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--foco,50%) top}
+  .celular{right:-2%;bottom:-24%;width:34%}
 }
 @media (prefers-reduced-motion:reduce){
   .s2.anima .s2-titulo,.s2.anima .monitor,.s2.anima .celular{opacity:1;scale:1;translate:0 0;transition:none}
@@ -268,6 +301,12 @@ a{color:inherit;text-decoration:none}
   .recursos{gap:8px}
   .recursos li{font-size:14px;padding:8px 13px 8px 10px}
 }
+/* celular: centralizado com quebra livre, as linhas saíam de tamanhos tortos (2, 1, 1, 1, 2...).
+   Duas colunas iguais deixam a lista arrumada; o nome que não cabe quebra dentro da pílula. */
+@media (max-width:560px){
+  .recursos{display:grid;grid-template-columns:1fr 1fr;max-width:420px}
+  .recursos li{white-space:normal;line-height:1.2;border-radius:16px;padding:10px 12px 10px 10px;min-height:44px;text-align:start}
+}
 @media (prefers-reduced-motion:reduce){
   .s3.anima .s3-cab,.s3.anima .s3-cta,.s3.anima .recursos li{opacity:1;translate:0 0;transition:none}
 }
@@ -276,14 +315,14 @@ a{color:inherit;text-decoration:none}
 <body>
 
 <header class="menu surge" style="--d:350ms">
-  <a class="logo" href="#" aria-label="Oravio"><img class="icone" src="img/icone-oravio.svg" alt=""><img src="img/oravio-logotipo-claro.svg" alt="oravio"></a>
+  <a class="logo" href="#heroi" aria-label="Oravio, início"><img class="icone" src="img/icone-oravio.svg" alt="" width="40" height="40"><img src="img/oravio-logotipo-claro.svg" alt="oravio" width="147" height="36"></a>
   <nav aria-label="Seções">
-    <a href="#" aria-current="page">Início</a>
+    <a href="#heroi" aria-current="page">Início</a>
     <a href="#conhecer">Como funciona</a>
-    <a href="#conhecer">Recursos</a>
-    <a href="#precos">Planos</a>
+    <a href="#recursos">Recursos</a>
+    <a href="/planos.html">Planos</a>
   </nav>
-  <div class="acoes"><a class="btn" href="#criar">Criar minha conta</a></div>
+  <div class="acoes"><a class="btn" href="https://app.oravio.com.br/cadastro">Criar minha conta</a></div>
 </header>
 
 <main>
@@ -302,8 +341,8 @@ a{color:inherit;text-decoration:none}
   <div class="cena" id="cena">
     <div class="palco prof" id="palco">
       <div class="moca">
-        <div class="tela" id="tela" aria-hidden="true"><img src="img/tela-inicio.webp" alt=""></div>
-        <img class="foto" src="img/foto.webp" alt="Mulher sorrindo mostrando o Oravio aberto no celular" fetchpriority="high">
+        <div class="tela" id="tela" aria-hidden="true"><img src="img/tela-inicio.webp" alt="" width="600" height="1210" fetchpriority="high"></div>
+        <img class="foto" src="img/foto.webp" alt="Mulher sorrindo mostrando o Oravio aberto no celular" width="717" height="1033" fetchpriority="high">
       </div>
       <div class="conhecer" id="conhecer-caixa">
         <button class="corpo" type="button" id="botao-mais" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-mais" aria-label="Conhecer o Oravio">
@@ -332,8 +371,9 @@ a{color:inherit;text-decoration:none}
 <section class="s2" id="conhecer" aria-labelledby="titulo-s2">
   <h2 class="s2-titulo" id="titulo-s2"><span class="l1">Organize seus orçamentos,</span><span class="l2">monte suas ordens de serviço.</span><span class="l3">Tudo num só lugar.</span></h2>
   <div class="telas" id="orcamentos">
-    <div class="monitor"><div class="quadro"><img class="atual" src="img/s2/orcamento-desktop-inteiro.webp" alt="Orçamento da Clínica Sorriso Vivo aberto no computador" decoding="async"><img src="img/s2/tela-pdf.webp" alt="PDF do orçamento com a marca da empresa e o PIX" decoding="async"><img src="img/s2/tela-orcamento-aceito.webp" alt="Orçamento de Fernanda Lopes aceito, com o botão Abrir OS" decoding="async"><img src="img/s2/tela-os.webp" alt="Ordem de serviço em serviço desde 17/12" decoding="async"><img src="img/s2/tela-inicio-desktop.webp" alt="Início com o faturamento de dezembro" decoding="async"></div></div>
-    <div class="celular" aria-hidden="true"><div class="tela-c"><img class="atual" src="img/s2/cel-pronto.webp" alt="" decoding="async"><img src="img/s2/cel-link.webp" alt="" decoding="async"><img src="img/s2/cel-aceito-cliente.webp" alt="" decoding="async"><img src="img/s2/cel-aceito-app.webp" alt="" decoding="async"><img src="img/s2/cel-inicio.webp" alt="" decoding="async"></div></div>
+    <div class="monitor"><div class="quadro"><img class="atual" src="img/s2/orcamento-desktop-inteiro.webp" style="--foco:93%" alt="Orçamento da Clínica Sorriso Vivo aberto no computador" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-pdf.webp" style="--foco:47%" alt="PDF do orçamento com a marca da empresa e o PIX" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-orcamento-aceito.webp" style="--foco:93%" alt="Orçamento de Fernanda Lopes aceito, com o botão Abrir OS" width="1960" height="1225" loading="lazy" decoding="async"><img src="img/s2/tela-os.webp" style="--foco:90%" alt="Ordem de serviço em serviço desde 17/12" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-inicio-desktop.webp" style="--foco:50%" alt="Início com o faturamento de dezembro" width="2000" height="1244" loading="lazy" decoding="async"></div></div>
+    <!-- as telas curtas (pronto, cliente aceitou) viraram telas inteiras: fonte-das-imagens/telas_curtas.py -->
+    <div class="celular" aria-hidden="true"><div class="tela-c"><img class="atual" src="img/s2/cel-pronto-tela.webp" alt="" width="600" height="1230" loading="lazy" decoding="async"><img src="img/s2/cel-link.webp" alt="" width="600" height="1230" loading="lazy" decoding="async"><img src="img/s2/cel-aceito-cliente-tela.webp" alt="" width="600" height="1230" loading="lazy" decoding="async"><img src="img/s2/cel-aceito-app.webp" alt="" width="600" height="1215" loading="lazy" decoding="async"><img src="img/s2/cel-inicio.webp" alt="" width="600" height="1215" loading="lazy" decoding="async"></div></div>
   </div>
 </section>
 
@@ -341,11 +381,11 @@ a{color:inherit;text-decoration:none}
   <div class="s3-cab">
     <h2 class="s3-titulo" id="titulo-s3"><span class="l1">Comece pelo Básico.</span><span class="l2">Migre se a demanda aumentar.</span></h2>
   </div>
-  <div class="s3-cta" id="criar">
-    <a class="btn" href="#criar">Criar minha conta</a>
-    <a class="ver-planos" href="#planos">Ver planos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="s3-cta">
+    <a class="btn" href="https://app.oravio.com.br/cadastro">Criar minha conta</a>
+    <a class="ver-planos" href="/planos.html">Ver planos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <ul class="recursos" aria-label="O que tem no Oravio"><li style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Orçamento por voz</li><li style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></svg>Leitura de print</li><li style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>PDF com a sua marca</li><li style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>Link com aceite e PIX</li><li style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>OS do aceite à entrega</li><li style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos de entrada</li><li style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>Etiqueta da OS</li><li style="--k:7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/></svg>Caderno de fiado</li><li style="--k:8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg>Calculadora de preço</li><li style="--k:9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Catálogo de itens</li><li style="--k:10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Lembretes</li><li style="--k:11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Fechar o mês</li></ul>
+  <ul class="recursos" id="recursos" aria-label="O que tem no Oravio"><li style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Orçamento por voz</li><li style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></svg>Leitura de print</li><li style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>PDF com a sua marca</li><li style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>Link com aceite e PIX</li><li style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>OS do aceite à entrega</li><li style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos de entrada</li><li style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>Etiqueta da OS</li><li style="--k:7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/></svg>Caderno de fiado</li><li style="--k:8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg>Calculadora de preço</li><li style="--k:9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Catálogo de itens</li><li style="--k:10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Lembretes</li><li style="--k:11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Fechar o mês</li></ul>
   <div class="nome" aria-hidden="true"><div class="nome-trilho"><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span></div></div>
 </section>
 </main>
@@ -358,14 +398,15 @@ a{color:inherit;text-decoration:none}
    - cabeca: y do alto da cabeça; base: y do pé do celular
    - centroCelular: x do meio do celular
    - circulo: centro e diâmetro do círculo Conhecer
-   A foto sai de fotos-cruas/ por trabalho/build_foto.py e a tela por trabalho/tela.py.
+   A foto (21/12, celular de frente com a tela verde) sai de fonte-das-imagens/foto_nova.py,
+   que recorta o fundo, abre a tela e imprime estes números; a tela do app, de tela.py.
    ========================================================= */
 const FOTO = {
-  tamanho: [820, 1050],
-  tela: [[209,353],[488,353],[488,916],[209,916]],
-  cabeca: 42, base: 925, centroCelular: 348,
-  circulo: { centro: [672, 528], diametro: 290 },
-  circuloCelular: { centro: [610, 600], diametro: 240 }
+  tamanho: [717, 1033],
+  tela: [[163.7,337.3],[433.7,339.7],[432.7,896.8],[160.3,895.5]],
+  cabeca: 16, base: 907, centroCelular: 297.6,
+  circulo: { centro: [608, 515], diametro: 270 },
+  circuloCelular: { centro: [556, 584], diametro: 236 }
 };
 /* Composição (fração da tela), tirada do esboço do Gustavo no Figma */
 const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .44, tituloY: .135, cardY: .2 };
@@ -374,6 +415,8 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
   const root = document.documentElement, heroi = document.getElementById('heroi');
   const cena = document.getElementById('cena'), palco = document.getElementById('palco'), tela = document.getElementById('tela');
   const [W0,H0] = FOTO.tamanho, q = FOTO.tela;
+  // a mesma condição do CSS do topo empilhado
+  const EMPILHADO = matchMedia('(max-width:899px),(max-aspect-ratio:1/1)');
 
   function homografia(w,h,p){
     const [x0,y0]=p[0],[x1,y1]=p[1],[x2,y2]=p[2],[x3,y3]=p[3];
@@ -389,7 +432,7 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
   function montar(){
     const W = root.clientWidth, Vh = window.innerHeight;
     let k;
-    if (W >= 900){
+    if (!EMPILHADO.matches){
       const Hh = Math.max(Vh, 680);
       const util = FOTO.base - FOTO.cabeca;
       k = Math.min((COMPOSICAO.peCelularY - COMPOSICAO.cabecaY)*Hh/util, COMPOSICAO.larguraMax*W/W0);
@@ -403,7 +446,9 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
       palco.style.setProperty('--palco-y', (pe - FOTO.base*k)+'px');
       circulo(FOTO.circulo);
     } else {
-      const largura = Math.min(W*1.2, 600);
+      // a foto nova é mais justa em volta dela (717 de largura contra 820 da antiga):
+      // 1,05 da tela mantém a moça do mesmo tamanho de antes
+      const largura = Math.min(W*1.05, 525);
       k = largura/W0;
       palco.style.setProperty('--palco-w', largura+'px');
       cena.style.setProperty('--cena-h', ((FOTO.base - FOTO.cabeca)*k + 30)+'px');
@@ -415,6 +460,21 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
     const bw = 300, bh = 300*((q[3][1]-q[0][1])+(q[2][1]-q[1][1]))/((q[1][0]-q[0][0])+(q[2][0]-q[3][0]));
     tela.style.height = bh+'px';
     tela.style.transform = 'matrix3d('+homografia(bw,bh,pts).join(',')+')';
+    esmaecer();
+  }
+  /* A moça some só no pé do topo, num trecho curto, onde ela "sai do quadro". Antes o
+     esmaecido ocupava os últimos 22% da foto (fixo), justo na altura do "oravio" do fundo:
+     as letras e a faixa verde apareciam através da blusa. Agora o trecho acaba onde a foto
+     é cortada (o pé dela ou o pé do topo, o que vier antes) e o nome passa sempre acima dele. */
+  function esmaecer(){
+    const h = heroi.getBoundingClientRect(), p = palco.getBoundingClientRect();
+    if (!p.height) return;
+    const fim = Math.min(p.bottom, h.bottom) - p.top;
+    const ini = fim - Math.max(36, p.height*.085);
+    palco.style.setProperty('--some-a', (ini/p.height*100).toFixed(2)+'%');
+    palco.style.setProperty('--some-b', (fim/p.height*100 - .5).toFixed(2)+'%');
+    if (!EMPILHADO.matches) heroi.style.setProperty('--nome-b', Math.max(h.height*.08, h.bottom - (p.top + ini) + 6)+'px');
+    else heroi.style.removeProperty('--nome-b');
   }
   montar();
   addEventListener('resize', montar);
@@ -466,25 +526,34 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
   // as telas passam juntas (computador e celular): a atual sai pra esquerda, a próxima entra
   const grupos = [...s2.querySelectorAll('.quadro, .tela-c')].map(g => [...g.querySelectorAll('img')]);
   const telas = s2.querySelector('.telas');
-  let i = 0, sobre = false, naTela = false;
-  function passar(){
-    const n = grupos[0].length, prox = (i + 1) % n;
+  const n = grupos[0].length, TELA_OS = 3, PASSO = 4200;
+  let i = 0, sobre = false, naTela = false, ultima = performance.now();
+  function mostrar(prox){
+    if (prox === i) return;
     grupos.forEach(imgs => imgs.forEach((im, k) => {
       im.classList.toggle('saiu', k === i);
       im.classList.toggle('atual', k === prox);
       if (k !== i && k !== prox) im.classList.remove('saiu');
     }));
-    i = prox;
+    i = prox; ultima = performance.now();
   }
+  const passar = () => mostrar((i + 1) % n);
   telas.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sobre = true; });
   telas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') sobre = false; });
   telas.addEventListener('click', passar);
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { naTela = es.some(e => e.isIntersecting); }, { threshold: .3 }).observe(telas);
-  if (!calmo) setInterval(() => { if (naTela && !sobre && !document.hidden) passar(); }, 4200);
+  // a troca sozinha conta 4,2 s desde a última troca (inclusive a feita com clique),
+  // e só corre com as telas à vista, sem o mouse em cima e com a aba aberta
+  if (!calmo) setInterval(() => {
+    if (!naTela || sobre || document.hidden) { ultima = performance.now(); return; }
+    if (performance.now() - ultima >= PASSO) passar();
+  }, 250);
 
+  // o + do topo: Orçamentos chega no orçamento aberto, Ordem de serviço já na tela da OS
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href="#orcamentos"], a[href="#os"]'); if (!a) return;
     e.preventDefault();
+    mostrar(a.getAttribute('href') === '#os' ? TELA_OS : 0);
     s2.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' });
   });
 }
