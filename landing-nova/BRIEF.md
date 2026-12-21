@@ -92,7 +92,8 @@ Use como referência de composição, texto e movimento. O refino fica com você
 
 ### 3. Fecho
 
-- Título: "Comece pelo Básico." (300) / "Migre se a demanda aumentar." (600 verde).
+- Título: "Do pedido ao recebido," (300) / "tudo sob controle." (600 verde). Mudou em 21/12: o anterior
+  citava o plano Básico sem mostrar os planos; este fecha o ciclo com o topo ("sob controle").
 - Botão "Criar minha conta" e um link discreto "Ver planos" (hoje aponta para `#planos`, vazio;
   ligar ao `planos.html`).
 - **12 recursos em pílulas** (ícone + nome, sem explicação), entrando em sequência. Todos conferidos
