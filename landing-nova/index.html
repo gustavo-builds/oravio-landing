@@ -109,7 +109,7 @@ a{color:inherit;text-decoration:none}
 @keyframes acender{0%{background:#dfe6e2;scale:1}55%{background:var(--cor);scale:1.25}100%{background:var(--cor);scale:1}}
 
 /* palco da foto: posição e tamanho vêm do script (px) */
-.palco{position:absolute;left:var(--palco-x,30%);top:var(--palco-y,10%);width:var(--palco-w,40%);aspect-ratio:717/1033;user-select:none;--z:3}
+.palco{position:absolute;left:var(--palco-x,30%);top:var(--palco-y,10%);width:var(--palco-w,40%);aspect-ratio:678/938;user-select:none;--z:3}
 .moca{position:absolute;inset:0;transform-origin:50% 88%;opacity:0;animation:vir-do-fundo 1600ms var(--olhar) 100ms forwards;
   -webkit-mask-image:linear-gradient(to bottom,#000 var(--some-a,90%),transparent var(--some-b,99%));mask-image:linear-gradient(to bottom,#000 var(--some-a,90%),transparent var(--some-b,99%))}
 @keyframes vir-do-fundo{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
@@ -342,7 +342,7 @@ a{color:inherit;text-decoration:none}
     <div class="palco prof" id="palco">
       <div class="moca">
         <div class="tela" id="tela" aria-hidden="true"><img src="img/tela-inicio.webp" alt="" width="600" height="1210" fetchpriority="high"></div>
-        <img class="foto" src="img/foto.webp" alt="Mulher sorrindo mostrando o Oravio aberto no celular" width="717" height="1033" fetchpriority="high">
+        <img class="foto" src="img/foto.webp" alt="Mulher sorrindo mostrando o Oravio aberto no celular" width="678" height="938" fetchpriority="high">
       </div>
       <div class="conhecer" id="conhecer-caixa">
         <button class="corpo" type="button" id="botao-mais" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-mais" aria-label="Conhecer o Oravio">
@@ -398,15 +398,16 @@ a{color:inherit;text-decoration:none}
    - cabeca: y do alto da cabeça; base: y do pé do celular
    - centroCelular: x do meio do celular
    - circulo: centro e diâmetro do círculo Conhecer
-   A foto (21/12, celular de frente com a tela verde) sai de fonte-das-imagens/foto_nova.py,
-   que recorta o fundo, abre a tela e imprime estes números; a tela do app, de tela.py.
+   A foto (21/12, celular de frente com a tela verde; o PNG já recortado pelo Gustavo) sai de
+   fonte-das-imagens/foto_nova.py, que abre a tela, iguala a linha preta em 6 px nos 4 lados e
+   imprime estes números; a tela do app, de tela.py.
    ========================================================= */
 const FOTO = {
-  tamanho: [717, 1033],
-  tela: [[163.7,337.3],[433.7,339.7],[432.7,896.8],[160.3,895.5]],
-  cabeca: 16, base: 907, centroCelular: 297.6,
-  circulo: { centro: [608, 515], diametro: 270 },
-  circuloCelular: { centro: [556, 584], diametro: 236 }
+  tamanho: [678, 938],
+  tela: [[152.5,347.6],[398.0,341.8],[397.9,848.6],[149.5,846.1]],
+  cabeca: 2, base: 857, centroCelular: 274.5,
+  circulo: { centro: [558, 508], diametro: 247 },
+  circuloCelular: { centro: [511, 571], diametro: 216 }
 };
 /* Composição (fração da tela), tirada do esboço do Gustavo no Figma */
 const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .44, tituloY: .135, cardY: .2 };
@@ -446,9 +447,9 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
       palco.style.setProperty('--palco-y', (pe - FOTO.base*k)+'px');
       circulo(FOTO.circulo);
     } else {
-      // a foto nova é mais justa em volta dela (717 de largura contra 820 da antiga):
-      // 1,05 da tela mantém a moça do mesmo tamanho de antes
-      const largura = Math.min(W*1.05, 525);
+      // a foto é justa em volta dela (678 de largura): 1,085 da tela deixa o celular com o
+      // mesmo tamanho da versão anterior (37% da largura da tela)
+      const largura = Math.min(W*1.085, 542);
       k = largura/W0;
       palco.style.setProperty('--palco-w', largura+'px');
       cena.style.setProperty('--cena-h', ((FOTO.base - FOTO.cabeca)*k + 30)+'px');

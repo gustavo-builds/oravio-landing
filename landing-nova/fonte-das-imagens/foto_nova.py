@@ -1,5 +1,6 @@
-# A moça nova (foto de 21/12/2026, celular de frente com a tela em verde puro).
-#  1. Recorta o fundo cinza liso (232): o fundo é o que toca a borda da foto e tem a cor
+# A moça nova (foto de 21/12/2026, celular de frente com a tela em verde puro; a versão final
+# tem fundo branco e blusa verde-sálvia, para o recorte separar bem cabelo e blusa).
+#  1. Recorta o fundo liso (a cor é medida no alto da foto): o fundo é o que toca a borda e tem a cor
 #     dele (distância de cor Lab); a borda fina, fio por fio no cabelo, sai de matting
 #     (pymatting: closed-form + foreground estimado, que tira o cinza misturado nos fios).
 # Precisa de numpy, scipy e pymatting (rodei num venv à parte).
@@ -14,9 +15,14 @@ from scipy import ndimage
 
 src = sys.argv[1]
 saida = sys.argv[2] if len(sys.argv) > 2 else "img/foto.webp"
-im = Image.open(src).convert("RGB")
+bruta = Image.open(src)
+im = bruta.convert("RGB")
 a = np.asarray(im).astype(np.float32)
 H, W, _ = a.shape
+# a foto pode já vir recortada (PNG com fundo transparente, feito pelo dono): aí o passo 1 não
+# roda, e só se arredonda a opacidade (o PNG de 21/12 vinha com 253 de 255 no corpo inteiro,
+# 1% de transparência que deixaria o fundo aparecer de leve através dela)
+ja_recortada = bruta.mode in ("RGBA", "LA") and (np.asarray(bruta.convert("RGBA"))[..., 3] == 0).mean() > 0.2
 
 
 def lab(rgb):
@@ -28,37 +34,48 @@ def lab(rgb):
     return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
 
 
-L = lab(a)
-fundo = lab(np.array([[[232.0, 232.0, 232.0]]]))[0, 0]
-d = np.linalg.norm(L - fundo, axis=-1)          # distância de cada pixel ao cinza do fundo
+if ja_recortada:
+    alpha = np.asarray(bruta.convert("RGBA"))[..., 3].astype(np.float32) / 255
+    alpha[alpha >= 245 / 255] = 1.0
+    alpha[alpha < 0.04] = 0
+    # fio solto encostado no topo do arquivo: as 10 primeiras linhas somem aos poucos
+    alpha[:10] *= (np.arange(10, dtype=np.float32) / 10)[:, None]
+    print("foto já recortada: usei a transparência dela")
+else:
+    L = lab(a)
+    # a cor do fundo vem da própria foto: a mediana da faixa de cima (ela não toca o topo)
+    cor_fundo = np.median(a[:30].reshape(-1, 3), axis=0)
+    print("fundo:", cor_fundo)
+    fundo = lab(cor_fundo[None, None, :])[0, 0]
+    d = np.linalg.norm(L - fundo, axis=-1)          # distância de cada pixel ao cinza do fundo
 
-# --- 1. fundo = parecido com o cinza E ligado à borda da foto
-PERTO = 3.0                                       # ΔE abaixo disso é fundo
-cand = d < PERTO
-rot, n = ndimage.label(cand)
-borda = set(np.unique(np.concatenate([rot[0], rot[-1], rot[:, 0], rot[:, -1]]))) - {0}
-eh_fundo = np.isin(rot, list(borda))
-dentro = ndimage.binary_fill_holes(~eh_fundo)
-# alpha fino por matting (o cabelo): trimap = certeza de dentro / certeza de fora / faixa de
-# dúvida em volta do contorno, mais larga no cabelo (acima do celular), onde há fios soltos
-from pymatting import estimate_alpha_cf, estimate_foreground_ml
-yy, xx = np.nonzero(dentro)
-m = 40
-cy0, cy1, cx0, cx1 = max(0, yy.min() - m), H, max(0, xx.min() - m), min(W, xx.max() + m)
-sub = (a[cy0:cy1, cx0:cx1] / 255.0).astype(np.float64)
-dsub = dentro[cy0:cy1, cx0:cx1]
-cabelo = np.zeros_like(dsub); cabelo[: max(0, 425 - cy0), :] = True   # acima do topo da tela verde
-certo_dentro = ndimage.binary_erosion(dsub, iterations=4)
-fora_perto = ndimage.binary_dilation(dsub, iterations=4)
-fora_cabelo = ndimage.binary_dilation(dsub, iterations=16)
-fora = ~np.where(cabelo, fora_cabelo, fora_perto)
-certo_dentro &= ~(cabelo & ~ndimage.binary_erosion(dsub, iterations=10))
-trimap = np.full(dsub.shape, 0.5); trimap[certo_dentro] = 1.0; trimap[fora] = 0.0
-alpha_sub = estimate_alpha_cf(sub, trimap)
-cor_sub = estimate_foreground_ml(sub, alpha_sub)               # tira o cinza misturado nos fios
-alpha = np.zeros((H, W), np.float32); alpha[cy0:cy1, cx0:cx1] = alpha_sub
-a = a.copy(); a[cy0:cy1, cx0:cx1] = np.clip(cor_sub * 255, 0, 255)
-alpha[alpha < 0.04] = 0
+    # --- 1. fundo = parecido com o cinza E ligado à borda da foto
+    PERTO = 3.0                                       # ΔE abaixo disso é fundo
+    cand = d < PERTO
+    rot, n = ndimage.label(cand)
+    borda = set(np.unique(np.concatenate([rot[0], rot[-1], rot[:, 0], rot[:, -1]]))) - {0}
+    eh_fundo = np.isin(rot, list(borda))
+    dentro = ndimage.binary_fill_holes(~eh_fundo)
+    # alpha fino por matting (o cabelo): trimap = certeza de dentro / certeza de fora / faixa de
+    # dúvida em volta do contorno, mais larga no cabelo (acima do celular), onde há fios soltos
+    from pymatting import estimate_alpha_cf, estimate_foreground_ml
+    yy, xx = np.nonzero(dentro)
+    m = 40
+    cy0, cy1, cx0, cx1 = max(0, yy.min() - m), H, max(0, xx.min() - m), min(W, xx.max() + m)
+    sub = (a[cy0:cy1, cx0:cx1] / 255.0).astype(np.float64)
+    dsub = dentro[cy0:cy1, cx0:cx1]
+    cabelo = np.zeros_like(dsub); cabelo[: max(0, 425 - cy0), :] = True   # acima do topo da tela verde
+    certo_dentro = ndimage.binary_erosion(dsub, iterations=4)
+    fora_perto = ndimage.binary_dilation(dsub, iterations=4)
+    fora_cabelo = ndimage.binary_dilation(dsub, iterations=16)
+    fora = ~np.where(cabelo, fora_cabelo, fora_perto)
+    certo_dentro &= ~(cabelo & ~ndimage.binary_erosion(dsub, iterations=10))
+    trimap = np.full(dsub.shape, 0.5); trimap[certo_dentro] = 1.0; trimap[fora] = 0.0
+    alpha_sub = estimate_alpha_cf(sub, trimap)
+    cor_sub = estimate_foreground_ml(sub, alpha_sub)               # tira o cinza misturado nos fios
+    alpha = np.zeros((H, W), np.float32); alpha[cy0:cy1, cx0:cx1] = alpha_sub
+    a = a.copy(); a[cy0:cy1, cx0:cx1] = np.clip(cor_sub * 255, 0, 255)
+    alpha[alpha < 0.04] = 0
 
 # --- 2. a tela verde (medida na foto ORIGINAL: o foreground estimado mexe nas bordas)
 orig = np.asarray(im).astype(np.float32)
@@ -70,7 +87,29 @@ rotv, nv = ndimage.label(tela)
 maior = np.argmax(np.bincount(rotv.ravel())[1:]) + 1
 tela = rotv == maior
 tela_suave = np.clip((verdice - 25) / 65, 0, 1) * ndimage.binary_dilation(tela, iterations=3)
-alpha = alpha * (1 - tela_suave)
+
+# a linha preta entre a tela e o aro com a MESMA espessura nos 4 lados (regra das artes com
+# aparelho). Na foto de 21/12 ela variava de 3 a 9 px. O contorno de fora da linha (onde o preto
+# encontra o metal) é o formato do aparelho; a tela nova é esse contorno recuado BORDA px, e o
+# que ficar entre os dois vira preto. A gota da câmera, no meio do topo, continua na foto.
+BORDA = 6
+escuro = orig.sum(2) < 200
+fora = tela | (escuro & ndimage.binary_dilation(tela, iterations=14))
+rot4, _ = ndimage.label(fora)
+fora = ndimage.binary_fill_holes(rot4 == np.bincount(rot4[tela]).argmax())
+dist = ndimage.distance_transform_edt(fora)
+abre = np.clip(dist - BORDA, 0, 1)                      # 0 na linha preta, 1 dentro (com 1 px de suavização)
+ys0 = np.nonzero(tela)[0].min(); xc = np.nonzero(tela)[1].mean()
+miolo, nm = ndimage.label((dist > BORDA) & ~tela & escuro)
+for i in range(1, nm + 1):
+    yy_, xx_ = np.nonzero(miolo == i)
+    if abs(xx_.mean() - xc) < 25 and yy_.mean() - ys0 < 40 and len(yy_) > 30:
+        abre = abre * (1 - ndimage.binary_dilation(miolo == i, iterations=1))   # a gota fica
+pinta = fora & (abre < 1) & (ndimage.binary_dilation(tela, iterations=2) | (verdice > 25))
+a = a.copy(); a[pinta] = 6                               # o verde que sobrou na linha vira preto
+tela_suave = np.maximum(abre, 0)
+alpha = np.maximum(alpha * (1 - tela_suave), np.where(pinta, 1 - abre, 0))
+tela = abre >= 0.5
 # o respingo verde no aro: o verde não passa o maior dos outros dois canais
 perto_tela = ndimage.binary_dilation(tela, iterations=8)
 g2 = np.where(perto_tela, np.minimum(g, np.maximum(r, b) + 4), g)
@@ -111,8 +150,9 @@ wt = (cantos[1][0] - cantos[0][0] + cantos[2][0] - cantos[3][0]) / 2
 ht = (cantos[3][1] - cantos[0][1] + cantos[2][1] - cantos[1][1]) / 2
 print("tela: proporção %.4f (as capturas do app: 600/1210 = 0,4959)" % (wt / ht))
 print("FOTO.cabeca:", int(yy.min() - y0), " FOTO.centroCelular:", round(float(sum(c[0] for c in cantos) / 4 - x0), 1))
-# pé do celular: descendo do meio da base da tela até sair do aro (escuro/metal)
-bx = int(round((cantos[2][0] + cantos[3][0]) / 2)); y = int(round((cantos[2][1] + cantos[3][1]) / 2)) + 1
-while orig[y, bx].mean() < 200: y += 1
-print("FOTO.base:", y - y0)
+# pé do celular: a base da tela mais a borda do aparelho. Na foto de fundo cinza a borda mediu
+# 10 px para 271 de tela (3,8%); procurar o fim do aro pela cor falha com a blusa verde-sálvia,
+# que é tão escura quanto o metal.
+base = (cantos[2][1] + cantos[3][1]) / 2 + 0.038 * wt
+print("FOTO.base:", round(float(base - y0)))
 print("corte na foto original: x", x0, "y", y0)
