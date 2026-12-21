@@ -146,9 +146,21 @@ Topo:
 
 - **Movimento que conta a história:** aviso "Camila aceitou" no celular do topo (o faturamento sobe o
   mesmo valor), barras e valor na seção 2, sublinhado sob "sob controle".
-- **Microinterações:** menu (o contorno do Início se desenrola em linha), botão, cartão FECHOU
+- **Microinterações:** menu (um traço só: o contorno do Início se desenrola e escorre por baixo
+  das palavras até a opção; a versão que deformava a forma cortava o texto e foi descartada), botão, cartão FECHOU
   (clicar repete o aceite), recursos (nome vira explicação e o ícone faz um gesto), "Ver planos",
-  logo, o **+** do Conhecer.
+  logo, e o **Conhecer**, em que o próprio círculo vira a caixa (o título sobe, o + vai para o
+  canto e vira ×).
 - **Rodapé:** Termos, Privacidade, Ajuda e Entrar, por cima do pé da seção 3.
 - Tudo respeita "reduzir movimento"; no toque não há apontar, então é toque.
 
+## Onde parou (21/12)
+
+- **Conferido:** Chrome e WebKit (no lugar do Safari) em 11 tamanhos, sem erro no console e sem
+  rolagem de lado. Ferramentas do borghei: botões 75/100, conversão 71%, velocidade 100/100. O que
+  elas ainda pedem (depoimentos, selos, "sem cartão", perguntas frequentes) depende de material
+  real ou contraria as regras de texto daqui.
+- **Falta:** testar num celular de verdade (e num iPhone); tema escuro (a página atual tem os dois).
+- **Em aberto com o Gustavo:** os gestos dos ícones dos 12 recursos.
+- Imagens que vieram no rascunho e não são mais usadas: `cel-aceito-app`, `cel-aceito-cliente`,
+  `cel-link`, `cel-pronto` e `tela-inicio-desktop` (em `img/s2/`). Não carregam na página.

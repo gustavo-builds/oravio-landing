@@ -760,51 +760,59 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 }
 </script>
 <script>
-/* Menu: em repouso o traço contorna a opção atual; com o mouse (ou o teclado) sobre uma opção, ele
-   se abre no alto, desenrola e vira uma linha embaixo dela. Saiu, volta a contornar o Início.
-   t = 0 é o contorno, t = 1 é a linha; os mesmos pontos vão de uma forma à outra. */
+/* Menu: um traço só. O caminho é a pílula em volta do Início seguida de uma reta por baixo das
+   outras opções, e o que se vê é um trecho dele, da cauda à ponta. Parado, o trecho é a volta
+   inteira; apontando outra opção, a volta se desenrola e escorre até ela, sem passar por cima de
+   nenhuma palavra; saindo, ela volta e se enrola no Início. Cada ponta tem a sua mola sem quique:
+   a da frente chega antes, e mudar de ideia no meio do caminho só muda o destino. */
 {
   const nav = document.querySelector('.menu nav'), atual = nav.querySelector('[aria-current]');
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), traco = document.createElementNS(svg.namespaceURI, 'path');
   svg.setAttribute('class', 'indicador'); svg.setAttribute('aria-hidden', 'true'); svg.append(traco); nav.append(svg); nav.classList.add('com-indicador');
   const parado = matchMedia('(prefers-reduced-motion: reduce)');
-  const caixa = (a, t) => ({ x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: a.offsetHeight, t });
-  function desenha(e){
-    const r = e.h/2 - .75, reta = Math.max(0, e.w - e.h), arco = Math.PI*r, total = 2*reta + 2*arco;
-    const esq = e.x + e.h/2, dir = e.x + e.w - e.h/2, meio = e.x + e.w/2, cy = e.y + e.h/2, cima = cy - r, baixo = cy + r;
-    let d = '';
-    for (let k = 0; k <= 120; k++){
-      const u = k/120; let p = u*total, x, y;
-      if (p <= reta/2) { x = meio - p; y = cima; }
-      else if ((p -= reta/2) <= arco) { x = esq - r*Math.sin(p/r); y = cy - r*Math.cos(p/r); }
-      else if ((p -= arco) <= reta) { x = esq + p; y = baixo; }
-      else if ((p -= reta) <= arco) { x = dir + r*Math.sin(p/r); y = cy + r*Math.cos(p/r); }
-      else { x = dir - (p - arco); y = cima; }
-      const lx = e.x + 16 + (e.w - 32)*u, ly = e.y + e.h - 1;
-      d += (k ? 'L' : 'M') + (x + (lx - x)*e.t).toFixed(2) + ' ' + (y + (ly - y)*e.t).toFixed(2);
-    }
-    traco.setAttribute('d', d);
+  const cauda = { x: 0, v: 0, w: 14 }, ponta = { x: 0, v: 0, w: 14 };
+  let volta = 0, dir = 0, em = atual, pedido = 0, antes = 0;
+  const destino = () => em === atual ? [0, volta]
+    : [volta + em.offsetLeft + 16 - dir, volta + em.offsetLeft + em.offsetWidth - 16 - dir];
+  function desenha(){
+    const tam = Math.max(2, ponta.x - cauda.x);
+    traco.style.strokeDasharray = tam.toFixed(2) + ' 9999';
+    traco.style.strokeDashoffset = (-cauda.x).toFixed(2);
   }
-  let agora = caixa(atual, 0), pedido = 0;
-  function vai(alvo){
+  function mola(p, alvo, dt){
+    const d = p.x - alvo, e = Math.exp(-p.w*dt), k = (p.v + p.w*d)*dt;
+    p.x = alvo + (d + k)*e; p.v = (p.v - p.w*k)*e;
+    return Math.abs(p.x - alvo) < .2 && Math.abs(p.v) < 4;
+  }
+  const assenta = (a, b) => { cauda.x = a; ponta.x = b; cauda.v = ponta.v = 0; desenha(); };
+  function vai(el){
+    em = el;
     cancelAnimationFrame(pedido);
-    if (parado.matches) { agora = alvo; return desenha(agora); }
-    const de = agora, t0 = performance.now();
+    const [a, b] = destino(), adiante = a + b > cauda.x + ponta.x;   // para a direita, quem puxa é a ponta
+    if (parado.matches) return assenta(a, b);
+    ponta.w = adiante ? 20 : 14.5; cauda.w = adiante ? 14.5 : 20;
+    antes = performance.now();
     pedido = requestAnimationFrame(function passo(t){
-      const q = Math.min(1, Math.max(0, (t - t0)/520)), f = 1 - Math.pow(1 - q, 4);
-      agora = {}; for (const k in alvo) agora[k] = de[k] + (alvo[k] - de[k])*f;
-      desenha(agora); if (q < 1) pedido = requestAnimationFrame(passo);
+      const dt = Math.min(.034, Math.max(0, (t - antes)/1000)); antes = t;
+      const c = mola(cauda, a, dt), p = mola(ponta, b, dt);
+      if (c && p) return assenta(a, b);
+      desenha(); pedido = requestAnimationFrame(passo);
     });
   }
-  const descansa = () => vai(caixa(atual, 0));
+  function mede(){
+    const x = atual.offsetLeft, y = atual.offsetTop, w = atual.offsetWidth, h = atual.offsetHeight;
+    const r = h/2 - .75, esq = x + h/2, cima = y + h/2 - r, baixo = y + h/2 + r;
+    dir = x + w - h/2; volta = 2*(dir - esq) + 2*Math.PI*r;
+    traco.setAttribute('d', `M${dir} ${baixo}A${r} ${r} 0 0 0 ${dir} ${cima}H${esq}A${r} ${r} 0 0 0 ${esq} ${baixo}H${nav.offsetWidth}`);
+    cancelAnimationFrame(pedido); assenta(...destino());
+  }
   nav.querySelectorAll('a').forEach(a => {
-    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') vai(caixa(a, 1)); });
-    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) vai(caixa(a, 1)); });
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') vai(a); });
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) vai(a); });
   });
-  nav.addEventListener('pointerleave', descansa);
-  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) descansa(); });
-  const recoloca = () => { cancelAnimationFrame(pedido); agora = caixa(atual, 0); desenha(agora); };
-  recoloca(); document.fonts.ready.then(recoloca); addEventListener('resize', recoloca);
+  nav.addEventListener('pointerleave', () => vai(atual));
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) vai(atual); });
+  mede(); document.fonts.ready.then(mede); addEventListener('resize', mede);
 }
 </script>
 <script>
