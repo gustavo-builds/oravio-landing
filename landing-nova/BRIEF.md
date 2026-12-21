@@ -76,7 +76,8 @@ Use como referência de composição, texto e movimento. O refino fica com você
 - **Mudou em 21/12 (composição do Gustavo, vale esta):** título no meio; computador grande com
   quatro telas passando (orçamento, PDF, aceito, OS); por cima no canto, um painel do mesmo
   acabamento, parado, com o faturamento e o gráfico. Sem moldura de celular. Os dois esmaecem
-  juntos no pé. **Na tela estreita** aparecem só as capturas do celular (5 passos), sem computador nem painel.
+  juntos no pé. **Na tela estreita** aparecem só as capturas do celular (4 passos: orçamentos, serviços, OS aberta e Início), sem
+  computador nem painel. Orçamentos, serviços e OS são prints do celular do Gustavo (nome do Samuel: ele liberou).
   O texto abaixo descreve a versão anterior.
 - Um **computador** (moldura clara) com telas claras do app e, por cima no canto inferior
   direito, um **celular** branco. Pé do computador esmaece no fundo.

@@ -238,7 +238,7 @@ a{color:inherit;text-decoration:none}
 /* a tela estreita: as capturas do celular, com o mesmo acabamento do painel */
 .celular{display:none;width:clamp(220px,min(72vw,(100svh - 290px)*.49),340px);padding:8px;border-radius:32px;background:rgba(255,255,255,.92);
   box-shadow:inset 0 0 0 1px rgba(9,72,54,.14),0 40px 70px -30px rgba(9,72,54,.5),0 12px 24px -16px rgba(20,32,27,.3)}
-.celular .tela-c{position:relative;aspect-ratio:600/1222;overflow:hidden;border-radius:24px;background:#f4f7f5}
+.celular .tela-c{position:relative;aspect-ratio:600/1205;overflow:hidden;border-radius:24px;background:#f4f7f5}
 .celular .tela-c img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .9s var(--sai),translate 1.1s var(--sai)}
 .tela-c img:not(.atual){opacity:0;translate:5% 0}
 .tela-c img.saiu{translate:-5% 0}
@@ -374,7 +374,7 @@ a{color:inherit;text-decoration:none}
   <div class="telas" id="orcamentos">
     <div class="monitor"><div class="quadro"><img class="atual" src="img/s2/orcamento-desktop-inteiro.webp" alt="Orçamento da Clínica Sorriso Vivo aberto no computador" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-pdf.webp" alt="PDF do orçamento com a marca da empresa e o PIX" width="2000" height="1244" loading="lazy" decoding="async"><img src="img/s2/tela-orcamento-aceito.webp" alt="Orçamento de Fernanda Lopes aceito, com o botão Abrir OS" width="1960" height="1225" loading="lazy" decoding="async"><img src="img/s2/tela-os.webp" alt="Ordem de serviço em serviço desde 17/12" width="2000" height="1244" loading="lazy" decoding="async"></div></div>
     <div class="painel"><img src="img/s2/painel-faturamento.webp" alt="Faturamento de dezembro no app, com o gráfico dos últimos meses e a ação do dia" width="738" height="816" loading="lazy" decoding="async"></div>
-    <div class="celular"><div class="tela-c"><img src="img/s2/cel-pronto-tela.webp" alt="Orçamento de Camila Duarte pronto para mandar" width="600" height="1230" loading="lazy" decoding="async"><img class="atual" src="img/s2/cel-link.webp" alt="O que o cliente recebe pelo link, com o PIX" width="600" height="1230" loading="lazy" decoding="async"><img src="img/s2/cel-aceito-cliente-tela.webp" alt="O cliente aceitando o orçamento pelo link" width="600" height="1230" loading="lazy" decoding="async"><img src="img/s2/cel-aceito-app.webp" alt="O orçamento aceito no app, com o botão Abrir OS" width="600" height="1215" loading="lazy" decoding="async"><img src="img/s2/cel-inicio.webp" alt="Início do app no celular, com o faturamento de dezembro" width="600" height="1215" loading="lazy" decoding="async"></div></div>
+    <div class="celular"><div class="tela-c"><img class="atual" src="img/s2/cel-orcamentos.webp" alt="Lista de orçamentos no celular: Camila Duarte aceito, Jussara Freitas pendente" width="600" height="1181" loading="lazy" decoding="async"><img src="img/s2/cel-lista.webp" alt="Lista de serviços no celular, com as ordens em andamento" width="600" height="1207" loading="lazy" decoding="async"><img src="img/s2/cel-os.webp" alt="Ordem de serviço aberta no celular, com o botão Marcar como pronto" width="600" height="1190" loading="lazy" decoding="async"><img src="img/s2/cel-inicio.webp" alt="Início do app no celular, com o faturamento de dezembro" width="600" height="1215" loading="lazy" decoding="async"></div></div>
   </div>
 </section>
 
@@ -526,13 +526,13 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
     olho.observe(s2);
   }
   // as telas passam: a atual sai pra esquerda, a próxima entra pela direita. Computador e
-  // celular têm capturas diferentes (4 e 5), então cada um guarda o próprio passo.
+  // celular têm capturas diferentes (4 de cada), então cada um guarda o próprio passo.
   const estreita = matchMedia('(max-width:899px)');
-  const conjunto = sel => { const imgs = [...s2.querySelectorAll(sel)]; return { imgs, i: Math.max(0, imgs.findIndex(im => im.classList.contains('atual'))) }; };
-  const mesa = conjunto('.quadro img'), mao = conjunto('.tela-c img');
+  const conjunto = (sel, os) => { const imgs = [...s2.querySelectorAll(sel)]; return { imgs, os, i: Math.max(0, imgs.findIndex(im => im.classList.contains('atual'))) }; };
+  const mesa = conjunto('.quadro img', 3), mao = conjunto('.tela-c img', 2);   // o número é o passo da OS em cada um
   const visivel = () => estreita.matches ? mao : mesa;
   const telas = s2.querySelector('.telas');
-  const TELA_OS = 3, PASSO = 4200;   // 3 é a OS no computador e, no celular, o aceito com Abrir OS
+  const PASSO = 4200;
   let sobre = false, naTela = false, ultima = performance.now();
   function mostrar(prox){
     const g = visivel();
@@ -560,7 +560,7 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href="#orcamentos"], a[href="#os"]'); if (!a) return;
     e.preventDefault();
-    mostrar(a.getAttribute('href') === '#os' ? TELA_OS : 0);
+    mostrar(a.getAttribute('href') === '#os' ? visivel().os : 0);
     s2.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' });
   });
 }
