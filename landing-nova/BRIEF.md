@@ -141,3 +141,14 @@ Fecho:
 Topo:
 - Animação da mão para frente e para trás (mão fantasma).
 - Espiada do computador no pé do topo.
+
+## Acrescentado em 21/12 (pedido do Gustavo)
+
+- **Movimento que conta a história:** aviso "Camila aceitou" no celular do topo (o faturamento sobe o
+  mesmo valor), barras e valor na seção 2, sublinhado sob "sob controle".
+- **Microinterações:** menu (o contorno do Início se desenrola em linha), botão, cartão FECHOU
+  (clicar repete o aceite), recursos (nome vira explicação e o ícone faz um gesto), "Ver planos",
+  logo, o **+** do Conhecer.
+- **Rodapé:** Termos, Privacidade, Ajuda e Entrar, por cima do pé da seção 3.
+- Tudo respeita "reduzir movimento"; no toque não há apontar, então é toque.
+
