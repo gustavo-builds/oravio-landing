@@ -33,6 +33,7 @@
 - [Política de privacidade](https://app.oravio.com.br/privacidade)
 - [Termos de uso](https://app.oravio.com.br/termos)
 - Guia: como montar e mandar orçamento de oficina pelo WhatsApp: https://oravio.com.br/orcamento-oficina-whatsapp.html
+- Guia: app de orçamento por voz, como funciona e quanto custa: https://oravio.com.br/app-orcamento-por-voz.html
 - Guia: o que olhar ao escolher um app de orçamento para oficina mecânica: https://oravio.com.br/app-orcamento-oficina-mecanica.html
 - Guia: o que olhar ao escolher um app de orçamento para assistência técnica: https://oravio.com.br/app-orcamento-assistencia-tecnica.html
 - Guia: o que olhar ao escolher um app de orçamento para eletricista: https://oravio.com.br/app-orcamento-eletricista.html
