@@ -176,7 +176,7 @@ a{color:inherit;text-decoration:none}
 .dito{margin-top:8px;font-weight:500}
 .dito span{opacity:0;transition:opacity .2s}
 .heroi[data-passo] .dito span{opacity:1}
-.heroi[data-passo="0"] .dito span{transition:opacity .3s ease-out calc(.35s + var(--n)*.17s)}
+.heroi[data-passo="0"] .dito span{transition:opacity .3s ease-out calc(.5s + var(--n)*.31s)}
 .heroi:is([data-passo="1"],[data-passo="2"]) .fala{opacity:0;transform:translateY(-10px) scale(.98);transition:opacity .22s,transform .3s var(--sai)}
 .folha{transform:translateY(14px) scale(.97);transform-origin:50% 0;background:#f1f5f3}
 .heroi:is([data-passo="1"],[data-passo="2"]) .folha{opacity:1;transform:none;transition:opacity .3s .12s,transform .6s var(--sai) .12s}
@@ -188,12 +188,12 @@ a{color:inherit;text-decoration:none}
 .selo-o .env{background:#eaf0ec;color:var(--texto-2)}
 .selo-o .ace{background:var(--mic);color:#0a2e22;transform:scale(1.5) rotate(-6deg)}
 .selo-o svg{width:13px;height:13px}
-.heroi[data-passo="1"] .env{opacity:1;transition:opacity .3s 1.3s}
+.heroi[data-passo="1"] .env{opacity:1;transition:opacity .4s 2.3s}
 .heroi[data-passo="2"] .ace{opacity:1;transform:none;transition:opacity .12s,transform .38s var(--sai)}
 .folha-it{display:flex;justify-content:space-between;gap:12px;padding:5px 0;color:var(--texto-2);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .folha-it span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .folha-it span:last-child,.folha-tot{font-variant-numeric:tabular-nums;white-space:nowrap}
-.heroi:is([data-passo="1"],[data-passo="2"]) .folha-it{opacity:1;transform:none;transition:opacity .4s calc(.2s + var(--n)*.14s),transform .6s var(--sai) calc(.2s + var(--n)*.14s)}
+.heroi:is([data-passo="1"],[data-passo="2"]) .folha-it{opacity:1;transform:none;transition:opacity .5s calc(.35s + var(--n)*.38s),transform .8s var(--sai) calc(.35s + var(--n)*.38s)}
 .folha-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:9px;border-top:1px solid #e0e8e3;color:var(--texto-2)}
 .folha-tot b{font-size:1.42em;font-weight:600;letter-spacing:-.03em;color:var(--acao)}
 @media (min-width:900px) and (max-height:719px){.folha-it{padding:3px 0}}
@@ -968,7 +968,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   const zera = () => conta(document.querySelector('.valor .v-int'), document.querySelector('.valor .v-cent'), 34999.9, 35928, 1300);
   const heroi = document.getElementById('heroi'), aviso = document.querySelector('.tela .aviso');
   // quanto cada batida fica em cena; -1 é o intervalo, com a cena apagada
-  const DURA = { '-1': 600, 0: 3000, 1: 2500, 2: 5200 }, VOLTAS = 3;
+  const DURA = { '-1': 800, 0: 5200, 1: 4400, 2: 7000 }, VOLTAS = 3;
   let hora = 0, voltas = 0;
   const vai = n => {
     clearTimeout(hora);
@@ -976,7 +976,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     document.dispatchEvent(new CustomEvent('oravio:passo', { detail: n }));
     if (n === 2){
       voltas++; aviso.classList.add('chegou');
-      hora = setTimeout(() => { sobe(); if (voltas < VOLTAS) hora = setTimeout(vai, DURA[2], -1); }, 450);
+      hora = setTimeout(() => { sobe(); if (voltas < VOLTAS) hora = setTimeout(vai, DURA[2], -1); }, 700);
       return;                                  // na última volta a cena descansa no "FECHOU!"
     }
     aviso.classList.remove('chegou'); zera();
@@ -997,7 +997,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     if (!L) return;
     onda.width = Math.round(L * dpr); onda.height = Math.round(A * dpr);
     tinta.scale(dpr, dpr); tinta.lineCap = 'round'; tinta.strokeStyle = getComputedStyle(onda).color;
-    const grossa = A > 30 ? 3.5 : 2.5, vao = grossa * 2, anda = L / 2.9, t0 = performance.now();   // a fala (3 s) enche a fita
+    const grossa = A > 30 ? 3.5 : 2.5, vao = grossa * 2, anda = L / 5, t0 = performance.now();   // a fala (5 s) enche a fita
     tinta.lineWidth = grossa;
     (function quadro(agora){
       const s = Math.max(0, (agora - t0) / 1000), andou = s * anda;
@@ -1006,11 +1006,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
         const x = L - grossa - (andou - k * vao);            // a barra k nasceu na borda direita quando a fita andou k vãos
         if (x < grossa / 2) break;
         const nasce = suave((L - x) / (vao * 5));            // cresce ao entrar, em vez de surgir pronta
-        const alto = voz(k * vao / anda) * nasce * (A - grossa) / 2;
+        const alto = voz(k * vao / anda * .58) * nasce * (A - grossa) / 2;
         tinta.globalAlpha = Math.min(1, (L - x) / (vao * 2), x / (vao * 3)) * (.35 + .65 * suave(alto / 4));
         tinta.beginPath(); tinta.moveTo(x, A / 2 - alto); tinta.lineTo(x, A / 2 + alto + .01); tinta.stroke();
       }
-      if (s < 3.5) fita = requestAnimationFrame(quadro);     // passa um pouco da batida, para sumir ainda andando
+      if (s < 5.7) fita = requestAnimationFrame(quadro);     // passa um pouco da batida, para sumir ainda andando
     })(t0);
   };
   document.addEventListener('oravio:passo', e => { if (e.detail === 0) grava(); });
