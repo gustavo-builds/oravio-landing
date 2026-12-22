@@ -157,30 +157,27 @@ a{color:inherit;text-decoration:none}
   transition:left .45s var(--sai),width .45s var(--sai),transform .5s var(--sai)}
 .heroi[data-passo] .risco{transform:scaleX(1)}
 .fechou:not(.com-risco) b::after{content:"";position:absolute;left:0;right:0;bottom:-.08em;height:.12em;border-radius:9px;background:var(--claro)}
-.fechou .pontos{display:flex;gap:.45em;justify-content:flex-end;margin-top:.7em;font-size:clamp(17px,1.45vw,28px)}
-.fechou .pontos i{width:1.05em;height:1.05em;border-radius:50%;background:#dfe6e2;transition:background-color .35s,scale .5s var(--sai)}
-.fechou .pontos i:nth-child(1){--cor:var(--tingido)}
-.fechou .pontos i:nth-child(2){--cor:var(--claro)}
-.fechou .pontos i:nth-child(3){--cor:var(--mic)}
-.heroi[data-passo] .pontos i:nth-child(1),.heroi:is([data-passo="1"],[data-passo="2"]) .pontos i:nth-child(2),.heroi[data-passo="2"] .pontos i:nth-child(3){background:var(--cor)}
-.heroi[data-passo="0"] .pontos i:nth-child(1),.heroi[data-passo="1"] .pontos i:nth-child(2),.heroi[data-passo="2"] .pontos i:nth-child(3){scale:1.22}
 
-.historia{position:absolute;left:0;right:0;top:calc(100% + 14px);display:grid;gap:10px;font-size:clamp(14px,.95vw,18px);line-height:1.4}
-.fala,.folha{opacity:0;transition:opacity .3s,transform .3s var(--sai)}
-.fala{transform:translateY(10px) scale(.96);transform-origin:100% 0;padding:14px 16px;border-radius:18px 4px 18px 18px;background:var(--acao);color:#fff}
+/* áudio e orçamento moram na mesma casa, dentro do cartão: um vira o outro. A casa já nasce do tamanho
+   do maior, então nada pula */
+.historia{display:grid;margin-top:14px;font-size:clamp(14px,.95vw,18px);line-height:1.4}
+.fala,.folha{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,1.1vw,18px) clamp(14px,1.2vw,20px);border-radius:14px;opacity:0;transition:opacity .3s,transform .3s var(--sai)}
+.fala{transform:translateY(10px) scale(.96);transform-origin:50% 100%;background:var(--tingido);color:#17392d}
 .heroi[data-passo] .fala{opacity:1;transform:none;transition:opacity .35s,transform .6s var(--sai)}
-.fala-som{display:flex;align-items:center;gap:10px;color:var(--claro)}
+.fala-som{display:flex;align-items:center;gap:10px;color:var(--acao)}
 .fala-som svg{width:18px;height:18px;flex:none}
 .onda{flex:1;display:flex;align-items:center;justify-content:space-between;height:24px}
 .onda i{width:3px;height:100%;border-radius:3px;background:currentColor;transform:scaleY(calc(var(--a)*.45))}
 .heroi[data-passo="0"] .onda i{animation:voz .5s ease-in-out calc(var(--n)*-137ms) infinite alternate}
 @keyframes voz{from{transform:scaleY(.14)}to{transform:scaleY(var(--a))}}
-.dito{margin-top:8px}
+.no-pro{padding:2px 9px;border-radius:99px;background:#fff;font-size:.86em;font-weight:600;white-space:nowrap}
+.dito{margin-top:8px;font-weight:500}
 .dito span{opacity:0;transition:opacity .2s}
 .heroi[data-passo] .dito span{opacity:1}
 .heroi[data-passo="0"] .dito span{transition:opacity .3s ease-out calc(.35s + var(--n)*.17s)}
-.folha{transform:translateY(-14px) scale(.96);transform-origin:50% 0;padding:14px 16px;border-radius:16px;background:var(--superficie);box-shadow:0 24px 60px -34px rgba(9,72,54,.45)}
-.heroi:is([data-passo="1"],[data-passo="2"]) .folha{opacity:1;transform:none;transition:opacity .35s,transform .7s var(--sai)}
+.heroi:is([data-passo="1"],[data-passo="2"]) .fala{opacity:0;transform:translateY(-10px) scale(.98);transition:opacity .22s,transform .3s var(--sai)}
+.folha{transform:translateY(14px) scale(.97);transform-origin:50% 0;background:#f1f5f3}
+.heroi:is([data-passo="1"],[data-passo="2"]) .folha{opacity:1;transform:none;transition:opacity .3s .12s,transform .6s var(--sai) .12s}
 .folha-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .folha-cab b{font-weight:600}
 /* o selo: enviado e aceito ocupam a mesma casa */
@@ -197,7 +194,9 @@ a{color:inherit;text-decoration:none}
 .heroi:is([data-passo="1"],[data-passo="2"]) .folha-it{opacity:1;transform:none;transition:opacity .4s calc(.2s + var(--n)*.14s),transform .6s var(--sai) calc(.2s + var(--n)*.14s)}
 .folha-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:9px;border-top:1px solid #e0e8e3;color:var(--texto-2)}
 .folha-tot b{font-size:1.42em;font-weight:600;letter-spacing:-.03em;color:var(--acao)}
-@media (min-width:900px) and (max-height:719px){.historia{gap:8px}.folha-it{padding:3px 0}}
+@media (min-width:900px) and (max-height:719px){.folha-it{padding:3px 0}}
+
+@media (min-width:900px) and (min-aspect-ratio:1/1){.fala-som{flex-wrap:wrap;justify-content:space-between}.onda{order:3;flex:0 0 100%;height:clamp(44px,3.6vw,72px)}.onda i{width:4px}}
 
 /* os círculos atrás dela: a voz se espalhando. São a cor viva do topo e batem junto com a frase.
    Só transform e opacity */
@@ -249,13 +248,8 @@ a{color:inherit;text-decoration:none}
   .titulo{position:relative;left:auto;top:auto;margin:0 auto;width:max-content;font-size:clamp(36px,min(10.5vw,12svh),58px)}
   .fechou{position:relative;right:auto;top:auto;margin:18px auto 0;width:min(300px,82vw);padding:16px 20px;border-radius:14px}
   .fechou p{font-size:18px}
-  /* aqui a cena mora dentro do cartão, numa casa só: a fala sai e a folha entra no lugar */
-  .fechou .pontos{display:none}
-  .historia{position:static;margin-top:12px;gap:0}
-  .fala,.folha{grid-area:1/1;padding:12px 14px}
-  .folha{align-self:stretch;background:#f1f5f3;box-shadow:none;display:flex;flex-direction:column;justify-content:space-between}
+  /* no celular a folha mostra só o cliente e o total */
   .folha-it{display:none}.folha-tot{margin-top:0}
-  .heroi:is([data-passo="1"],[data-passo="2"]) .fala{opacity:0;transform:translateY(-8px)}
   .ondas{width:calc(var(--palco-w,100%)*1.24);left:50%;margin-left:calc(var(--palco-w,100%)*-.62);top:auto;bottom:calc(var(--palco-b,0px) + var(--palco-w,100%)*.089)}
   .fechou{z-index:auto}
   .cena{position:relative;height:var(--cena-h,520px);margin-top:-10px}
@@ -706,12 +700,11 @@ html{scroll-padding-top:32px}
 
   <div class="fechou prof surge" style="--d:800ms">
     <p><span class="pal" data-p="0">Falou,</span> <span class="pal" data-p="1">mandou,</span> <button type="button" class="pal" data-p="2" aria-label="Fechou! Ver o aceite de novo no celular"><b>FECHOU!</b></button></p>
-    <div class="pontos" aria-hidden="true"><i></i><i></i><i></i></div>
     <!-- a mesma história do link da Camila (cel-link.webp) e do aviso no celular: 498 + 71,60 + 58,50 + 300 = 928,10 -->
     <div class="historia" aria-hidden="true">
-      <div class="fala"><div class="fala-som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="onda"><i style="--n:0;--a:0.35"></i><i style="--n:1;--a:0.6"></i><i style="--n:2;--a:0.9"></i><i style="--n:3;--a:0.5"></i><i style="--n:4;--a:0.75"></i><i style="--n:5;--a:1"></i><i style="--n:6;--a:0.55"></i><i style="--n:7;--a:0.8"></i><i style="--n:8;--a:0.4"></i><i style="--n:9;--a:0.95"></i><i style="--n:10;--a:0.65"></i><i style="--n:11;--a:0.45"></i><i style="--n:12;--a:0.85"></i><i style="--n:13;--a:1"></i><i style="--n:14;--a:0.6"></i><i style="--n:15;--a:0.35"></i><i style="--n:16;--a:0.7"></i><i style="--n:17;--a:0.9"></i><i style="--n:18;--a:0.5"></i><i style="--n:19;--a:0.75"></i><i style="--n:20;--a:0.4"></i><i style="--n:21;--a:0.6"></i></span></div><div class="dito"><span style="--n:0">Dois</span> <span style="--n:1">ventiladores</span> <span style="--n:2">de</span> <span style="--n:3">teto</span> <span style="--n:4">instalados,</span> <span style="--n:5">quatro</span> <span style="--n:6">tomadas</span> <span style="--n:7">e</span> <span style="--n:8">quinze</span> <span style="--n:9">metros</span> <span style="--n:10">de</span> <span style="--n:11">cabo.</span></div></div>
+      <div class="fala"><div class="fala-som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="onda"><i style="--n:0;--a:0.35"></i><i style="--n:1;--a:0.6"></i><i style="--n:2;--a:0.9"></i><i style="--n:3;--a:0.5"></i><i style="--n:4;--a:0.75"></i><i style="--n:5;--a:1"></i><i style="--n:6;--a:0.55"></i><i style="--n:7;--a:0.8"></i><i style="--n:8;--a:0.4"></i><i style="--n:9;--a:0.95"></i><i style="--n:10;--a:0.65"></i><i style="--n:11;--a:0.45"></i><i style="--n:12;--a:0.85"></i><i style="--n:13;--a:1"></i><i style="--n:14;--a:0.6"></i><i style="--n:15;--a:0.35"></i><i style="--n:16;--a:0.7"></i><i style="--n:17;--a:0.9"></i><i style="--n:18;--a:0.5"></i><i style="--n:19;--a:0.75"></i><i style="--n:20;--a:0.4"></i><i style="--n:21;--a:0.6"></i></span><span class="no-pro">no Pro</span></div><div class="dito"><span style="--n:0">Dois</span> <span style="--n:1">ventiladores</span> <span style="--n:2">de</span> <span style="--n:3">teto</span> <span style="--n:4">instalados,</span> <span style="--n:5">quatro</span> <span style="--n:6">tomadas</span> <span style="--n:7">e</span> <span style="--n:8">quinze</span> <span style="--n:9">metros</span> <span style="--n:10">de</span> <span style="--n:11">cabo.</span></div></div>
       <div class="folha"><div class="folha-cab"><b>Camila Duarte</b><span class="selo-o"><span class="env">Enviado</span><span class="ace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>Aceito</span></span></div>
-        <div class="folha-it" style="--n:0"><span>Ventilador de teto (2)</span><span>498,00</span></div><div class="folha-it" style="--n:1"><span>Tomada 2P+T 20A (4)</span><span>71,60</span></div><div class="folha-it" style="--n:2"><span>Cabo flexível (15 m)</span><span>58,50</span></div><div class="folha-it" style="--n:3"><span>Instalação (2)</span><span>300,00</span></div>
+        <div class="folha-it" style="--n:0"><span>Ventilador (2)</span><span>498,00</span></div><div class="folha-it" style="--n:1"><span>Tomada 2P+T 20A (4)</span><span>71,60</span></div><div class="folha-it" style="--n:2"><span>Cabo flexível (15 m)</span><span>58,50</span></div><div class="folha-it" style="--n:3"><span>Instalação (2)</span><span>300,00</span></div>
         <div class="folha-tot"><span>Total</span><b>R$&nbsp;928,10</b></div></div>
     </div>
   </div>
