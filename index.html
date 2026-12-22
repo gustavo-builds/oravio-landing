@@ -171,10 +171,7 @@ a{color:inherit;text-decoration:none}
 .heroi[data-passo] .fala{opacity:1;transform:none;transition:opacity .35s,transform .6s var(--sai)}
 .fala-som{display:flex;align-items:center;gap:10px;color:var(--acao)}
 .fala-som svg{width:18px;height:18px;flex:none}
-.onda{flex:1;display:flex;align-items:center;justify-content:space-between;height:24px}
-.onda i{width:3px;height:100%;border-radius:3px;background:currentColor;transform:scaleY(calc(var(--a)*.45))}
-.heroi[data-passo="0"] .onda i{animation:voz .5s ease-in-out calc(var(--n)*-137ms) infinite alternate}
-@keyframes voz{from{transform:scaleY(.14)}to{transform:scaleY(var(--a))}}
+.onda{flex:1;min-width:0;width:0;height:24px}
 .no-pro{padding:2px 9px;border-radius:99px;background:#fff;font-size:.86em;font-weight:600;white-space:nowrap}
 .dito{margin-top:8px;font-weight:500}
 .dito span{opacity:0;transition:opacity .2s}
@@ -201,17 +198,7 @@ a{color:inherit;text-decoration:none}
 .folha-tot b{font-size:1.42em;font-weight:600;letter-spacing:-.03em;color:var(--acao)}
 @media (min-width:900px) and (max-height:719px){.folha-it{padding:3px 0}}
 
-@media (min-width:900px) and (min-aspect-ratio:1/1){.fala-som{flex-wrap:wrap;justify-content:space-between}.onda{order:3;flex:0 0 100%;height:clamp(44px,3.6vw,72px)}.onda i{width:4px}}
-
-/* os círculos atrás dela: a voz se espalhando. São a cor viva do topo e batem junto com a frase.
-   Só transform e opacity */
-.ondas{position:absolute;z-index:-1;aspect-ratio:1;pointer-events:none;width:calc(var(--palco-w,40%)*1.44);left:calc(var(--palco-x,30%) - var(--palco-w,40%)*.22);top:calc(var(--palco-y,10%) - var(--palco-w,40%)*.07)} /* fora do palco para passar por trás do título; sem translate, que é da .surge */
-.ondas i,.ondas b{position:absolute;inset:0;border-radius:50%}
-.ondas i{background:rgba(92,234,193,.2);animation:respira 7s ease-in-out infinite alternate}
-.ondas i:nth-child(2){inset:12%;background:rgba(92,234,193,.36);animation-duration:5.5s}
-.ondas i:nth-child(3){inset:25%;background:#6fe6c4;animation-duration:4.5s}
-@keyframes respira{from{transform:scale(.985)}to{transform:scale(1.025)}}
-.ondas b{inset:14%;border:2px solid #fff;opacity:0}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.fala-som{flex-wrap:wrap;justify-content:space-between}.onda{order:3;flex:0 0 100%;height:clamp(44px,3.6vw,72px)}}
 
 /* palco da foto: posição e tamanho vêm do script (px) */
 .palco{position:absolute;left:var(--palco-x,30%);top:var(--palco-y,10%);width:var(--palco-w,40%);aspect-ratio:678/938;user-select:none;--z:3}
@@ -255,7 +242,6 @@ a{color:inherit;text-decoration:none}
   .fechou p{font-size:18px}
   /* no celular a folha mostra só o cliente e o total */
   .folha-it{display:none}.folha-tot{margin-top:0}
-  .ondas{width:calc(var(--palco-w,100%)*1.24);left:50%;margin-left:calc(var(--palco-w,100%)*-.62);top:auto;bottom:calc(var(--palco-b,0px) + var(--palco-w,100%)*.089)}
   .fechou{z-index:auto}
   .cena{position:relative;height:var(--cena-h,520px);margin-top:-10px}
   .palco{left:50%;top:auto;bottom:var(--palco-b,0);margin-left:calc(var(--palco-w) / -2)}
@@ -269,7 +255,6 @@ a{color:inherit;text-decoration:none}
   .surge,.moca,.titulo::before,.titulo::after{animation:none;opacity:1;translate:0 0}
   .descer svg{animation:none;opacity:1}
   .anel .luz{animation:none;stroke-dashoffset:0}
-  .ondas i,.onda i{animation:none!important}
   .fechou *,.historia *{transition:none!important}
   .prof{transform:none;transition:none}
   html{scroll-behavior:auto}
@@ -714,7 +699,7 @@ html{scroll-padding-top:32px}
     <p><span class="pal" data-p="0">Falou,</span> <span class="pal" data-p="1">mandou,</span> <button type="button" class="pal" data-p="2" aria-label="Fechou! Ver o aceite de novo no celular"><b>FECHOU!</b></button></p>
     <!-- a mesma história do link da Camila (cel-link.webp) e do aviso no celular: 498 + 71,60 + 58,50 + 300 = 928,10 -->
     <div class="historia" aria-hidden="true">
-      <div class="fala"><div class="fala-som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="onda"><i style="--n:0;--a:0.35"></i><i style="--n:1;--a:0.6"></i><i style="--n:2;--a:0.9"></i><i style="--n:3;--a:0.5"></i><i style="--n:4;--a:0.75"></i><i style="--n:5;--a:1"></i><i style="--n:6;--a:0.55"></i><i style="--n:7;--a:0.8"></i><i style="--n:8;--a:0.4"></i><i style="--n:9;--a:0.95"></i><i style="--n:10;--a:0.65"></i><i style="--n:11;--a:0.45"></i><i style="--n:12;--a:0.85"></i><i style="--n:13;--a:1"></i><i style="--n:14;--a:0.6"></i><i style="--n:15;--a:0.35"></i><i style="--n:16;--a:0.7"></i><i style="--n:17;--a:0.9"></i><i style="--n:18;--a:0.5"></i><i style="--n:19;--a:0.75"></i><i style="--n:20;--a:0.4"></i><i style="--n:21;--a:0.6"></i></span><span class="no-pro">no Pro</span></div><div class="dito"><span style="--n:0">Dois</span> <span style="--n:1">ventiladores</span> <span style="--n:2">de</span> <span style="--n:3">teto</span> <span style="--n:4">instalados,</span> <span style="--n:5">quatro</span> <span style="--n:6">tomadas</span> <span style="--n:7">e</span> <span style="--n:8">quinze</span> <span style="--n:9">metros</span> <span style="--n:10">de</span> <span style="--n:11">cabo.</span></div></div>
+      <div class="fala"><div class="fala-som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><canvas class="onda"></canvas><span class="no-pro">no Pro</span></div><div class="dito"><span style="--n:0">Dois</span> <span style="--n:1">ventiladores</span> <span style="--n:2">de</span> <span style="--n:3">teto</span> <span style="--n:4">instalados,</span> <span style="--n:5">quatro</span> <span style="--n:6">tomadas</span> <span style="--n:7">e</span> <span style="--n:8">quinze</span> <span style="--n:9">metros</span> <span style="--n:10">de</span> <span style="--n:11">cabo.</span></div></div>
       <div class="folha"><div class="folha-cab"><b>Camila Duarte</b><span class="selo-o"><span class="env">Enviado</span><span class="ace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>Aceito</span></span></div>
         <div class="folha-it" style="--n:0"><span>Ventilador (2)</span><span>498,00</span></div><div class="folha-it" style="--n:1"><span>Tomada 2P+T 20A (4)</span><span>71,60</span></div><div class="folha-it" style="--n:2"><span>Cabo flexível (15 m)</span><span>58,50</span></div><div class="folha-it" style="--n:3"><span>Instalação (2)</span><span>300,00</span></div>
         <div class="folha-tot"><span>Total</span><b>R$&nbsp;928,10</b></div></div>
@@ -722,7 +707,6 @@ html{scroll-padding-top:32px}
   </div>
 
   <div class="cena" id="cena">
-    <div class="ondas surge" style="--d:0ms" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
     <div class="palco prof" id="palco">
       <div class="moca">
         <div class="tela" id="tela" aria-hidden="true"><img src="inicio/img/tela-inicio.webp" alt="" width="600" height="1210" fetchpriority="high"><svg class="valor" viewBox="0 0 600 1210" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="vf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a4c3a"/><stop offset="1" stop-color="#094a36"/></linearGradient></defs><rect x="46" y="352" width="340" height="66" fill="url(#vf)"/><text x="50" y="405" font-size="40" fill="#fff" textLength="44" lengthAdjust="spacingAndGlyphs">R$</text><text x="103" y="405" font-size="62" fill="#fff" textLength="261" lengthAdjust="spacingAndGlyphs" style="font-variant-numeric:tabular-nums"><tspan class="v-int">35.928</tspan><tspan class="v-cent" fill="#97c4b4">,00</tspan></text></svg><div class="aviso"><img src="inicio/img/icone-oravio.svg" alt="" width="30" height="30"><span><b>Camila aceitou</b><small>Pelo link &middot; agora</small></span><em>R$&nbsp;928,10</em></div></div>
@@ -983,10 +967,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   const sobe = conta(document.querySelector('.valor .v-int'), document.querySelector('.valor .v-cent'), 34999.9, 35928, 1300);
   const zera = () => conta(document.querySelector('.valor .v-int'), document.querySelector('.valor .v-cent'), 34999.9, 35928, 1300);
   const heroi = document.getElementById('heroi'), aviso = document.querySelector('.tela .aviso');
-  const aros = [...document.querySelectorAll('.ondas b')];
-  const bate = forca => aros.forEach((b, k) => b.animate(
-    [{ transform: 'scale(.7)', opacity: forca }, { transform: 'scale(1.5)', opacity: 0 }],
-    { duration: 1500, delay: k * 220, easing: 'cubic-bezier(.23,1,.32,1)' }));
   // quanto cada batida fica em cena; -1 é o intervalo, com a cena apagada
   const DURA = { '-1': 600, 0: 3000, 1: 2500, 2: 5200 }, VOLTAS = 3;
   let hora = 0, voltas = 0;
@@ -995,15 +975,45 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     if (n < 0) delete heroi.dataset.passo; else heroi.dataset.passo = n;
     document.dispatchEvent(new CustomEvent('oravio:passo', { detail: n }));
     if (n === 2){
-      voltas++; bate(.95); aviso.classList.add('chegou');
+      voltas++; aviso.classList.add('chegou');
       hora = setTimeout(() => { sobe(); if (voltas < VOLTAS) hora = setTimeout(vai, DURA[2], -1); }, 450);
       return;                                  // na última volta a cena descansa no "FECHOU!"
     }
     aviso.classList.remove('chegou'); zera();
-    if (n >= 0) bate(.6);
     hora = setTimeout(vai, DURA[n], n + 1);
   };
   aviso.classList.add('espera'); zera(); delete heroi.dataset.passo;
+
+  // a onda do áudio, como num gravador: a voz entra pela direita e a fita desliza para a esquerda, sem
+  // parar. Cada barra guarda a altura que a voz tinha quando ela entrou; quem ainda não ouviu nada é ponto
+  const onda = document.querySelector('.onda'), tinta = onda.getContext('2d');
+  const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  // volume da fala em cada instante: frases largas, com as sílabas por cima. Muda devagar, então as vizinhas combinam
+  const voz = s => s < 0 ? 0 : suave(s / .3) * (.16 + .84 * (.62 + .38 * Math.sin(s * 11.5)) * (.6 + .4 * Math.sin(s * 4.1 + .6)) * (.88 + .12 * Math.sin(s * 23 + 1)));
+  let fita = 0;
+  const grava = () => {
+    cancelAnimationFrame(fita);
+    const L = onda.clientWidth, A = onda.clientHeight, dpr = Math.min(3, devicePixelRatio || 1);
+    if (!L) return;
+    onda.width = Math.round(L * dpr); onda.height = Math.round(A * dpr);
+    tinta.scale(dpr, dpr); tinta.lineCap = 'round'; tinta.strokeStyle = getComputedStyle(onda).color;
+    const grossa = A > 30 ? 3.5 : 2.5, vao = grossa * 2, anda = L / 2.9, t0 = performance.now();   // a fala (3 s) enche a fita
+    tinta.lineWidth = grossa;
+    (function quadro(agora){
+      const s = Math.max(0, (agora - t0) / 1000), andou = s * anda;
+      tinta.clearRect(0, 0, L, A);
+      for (let k = Math.floor(andou / vao); ; k--){
+        const x = L - grossa - (andou - k * vao);            // a barra k nasceu na borda direita quando a fita andou k vãos
+        if (x < grossa / 2) break;
+        const nasce = suave((L - x) / (vao * 5));            // cresce ao entrar, em vez de surgir pronta
+        const alto = voz(k * vao / anda) * nasce * (A - grossa) / 2;
+        tinta.globalAlpha = Math.min(1, (L - x) / (vao * 2), x / (vao * 3)) * (.35 + .65 * suave(alto / 4));
+        tinta.beginPath(); tinta.moveTo(x, A / 2 - alto); tinta.lineTo(x, A / 2 + alto + .01); tinta.stroke();
+      }
+      if (s < 3.5) fita = requestAnimationFrame(quadro);     // passa um pouco da batida, para sumir ainda andando
+    })(t0);
+  };
+  document.addEventListener('oravio:passo', e => { if (e.detail === 0) grava(); });
   // fora da vista (ou em outra aba) a cena para pronta; na volta, recomeça se ainda houver volta
   let vendo = false;
   const olha = () => {
