@@ -72,6 +72,7 @@
   --fundo:#eceeed; --superficie:#ffffff;
   --texto-1:#14201b; --texto-2:#495650; --texto-3:#7d8c85;
   --acao:#094836; --icone:#128765; --mic:#18b98a; --claro:#5ceac1; --tingido:#ccebe2;
+  --horizonte:#abe6d1; --branco:#ffffff; --folha:clamp(28px,3.4vw,56px); /* canto de cima de cada faixa da página */
   --margem:clamp(20px,5.5vw,128px);
   --sai:cubic-bezier(.23,1,.32,1);      /* easeOravio (motion-presets.ts) */
   --olhar:cubic-bezier(.33,1,.68,1);    /* easeAssinatura */
@@ -116,19 +117,13 @@ a{color:inherit;text-decoration:none}
 /* ---------- herói ---------- */
 .heroi{position:relative;overflow:hidden;isolation:isolate;height:var(--heroi-h,100svh);min-height:680px}
 
-/* faixa diagonal: o único verde forte do fundo */
-.faixa{position:absolute;inset:-40px;z-index:-4;pointer-events:none;--z:-10;
-  background:linear-gradient(165deg,#d4f1e6 0%,#a9ecd3 38%,#7fe4c3 70%,rgba(92,234,193,.75) 100%);
-  clip-path:polygon(21% 0,35.5% 0,100% 84%,100% 100%,66% 100%)}
-/* o brilho anda por transform (só o compositor trabalha); animar background-position
-   repintava a faixa inteira a cada quadro, caro em Android simples */
-.faixa::after{content:"";position:absolute;top:0;bottom:0;left:0;width:300%;background:linear-gradient(110deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 60%);transform:translateX(-80%);animation:brilhar 9s ease-in-out 2.5s infinite}
-@keyframes brilhar{0%{transform:translateX(-80%)}60%,100%{transform:translateX(80%)}}
-.brilho{position:absolute;z-index:-3;pointer-events:none;width:58vw;height:58vw;left:50%;top:52%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0))}
+/* fundo do topo: a névoa abre em menta até o pé, e a seção 2 começa nessa mesma cor (--horizonte)
+   e clareia até o branco. As duas são uma luz só, sem emenda */
+.heroi{background:linear-gradient(180deg,var(--fundo) 0%,#e7efeb 30%,#cdebdf 68%,var(--horizonte) 100%)}
 
 /* nome ao fundo: quase névoa */
 .nome{position:absolute;left:0;right:0;bottom:var(--nome-b,8%);z-index:-2;pointer-events:none;user-select:none;text-align:center;--z:-6;
-  font-family:"Sora",sans-serif;font-size:min(25vw,48svh);font-weight:600;letter-spacing:-.05em;line-height:.8;white-space:nowrap;color:rgba(255,255,255,.62);overflow-x:clip}
+  font-family:"Sora",sans-serif;font-size:min(25vw,48svh);font-weight:600;letter-spacing:-.05em;line-height:.8;white-space:nowrap;color:rgba(255,255,255,.4);overflow-x:clip}
 /* o nome corre devagar, em carrossel sem fim: duas metades iguais, anda meia trilha e recomeça */
 .nome-trilho{display:flex;width:max-content;animation:correr 90s linear infinite}
 .nome-trilho span{padding-right:.32em}
@@ -213,9 +208,6 @@ a{color:inherit;text-decoration:none}
   .fechou p{font-size:18px}.fechou .pontos{font-size:18px}
   .cena{position:relative;height:var(--cena-h,520px);margin-top:-10px}
   .palco{left:50%;top:auto;bottom:var(--palco-b,0);margin-left:calc(var(--palco-w) / -2)}
-  /* a faixa entra pela borda esquerda em diagonal (antes começava num corte reto
-     horizontal atrás do cartão) e sai pelo pé à direita, onde a da seção 2 começa */
-  .faixa{clip-path:polygon(0 34%,100% 84%,100% 100%,55% 100%,0 72%)}
   .nome{bottom:auto;top:66%;font-size:34vw}
   .descer{display:none}
   .prof{transform:none}
@@ -224,8 +216,7 @@ a{color:inherit;text-decoration:none}
 /* menos movimento: tudo já no lugar */
 @media (prefers-reduced-motion:reduce){
   .surge,.moca,.titulo::before,.titulo::after{animation:none;opacity:1;translate:0 0}
-  .faixa::after,.descer svg{animation:none;opacity:0}
-  .descer svg{opacity:1}
+  .descer svg{animation:none;opacity:1}
   .anel .luz{animation:none;stroke-dashoffset:0}
   .fechou .pontos i{animation:none;background:var(--cor)}
   .fechou b::after{animation:none;transform:none}
@@ -238,12 +229,8 @@ a{color:inherit;text-decoration:none}
    o painel mostra o resultado (fica parado). Os dois somem juntos no pé.
    Na tela estreita saem os dois e entram as capturas do celular, uma por vez, numa tela só.
    Entra como a moça do topo: esmaecida, crescendo do fundo.
-   O fundo do topo segue: a faixa entra onde a do topo termina e desce para a esquerda. */
-.s2{position:relative;isolation:isolate;overflow:hidden;background:var(--fundo);padding:clamp(40px,6svh,80px) var(--margem) clamp(12px,2svh,28px)}
-.s2::before{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;
-  background:linear-gradient(200deg,#7fe4c3 0%,#a9ecd3 40%,#d4f1e6 75%,rgba(212,241,230,0) 100%);
-  clip-path:polygon(65% 0,100% 0,100% 12%,24% 100%,4% 100%)}
-.s2::after{content:"";position:absolute;z-index:-3;width:62vw;height:62vw;left:50%;top:58%;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0))}
+   O fundo do topo segue: começa no --horizonte, onde o topo termina, e clareia até o branco. */
+.s2{position:relative;margin-top:-1px;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,var(--horizonte) 0%,#cdebdf 26%,#edf7f3 62%,var(--branco) 92%);padding:clamp(40px,6svh,80px) var(--margem) clamp(12px,2svh,28px)}
 .s2 .nome{top:auto;bottom:-.08em;z-index:-2}
 .s2-titulo{margin:0 auto;text-align:center;font-size:clamp(34px,3.9vw,68px);line-height:1.02;letter-spacing:-.045em}
 .s2-titulo .l1{display:block;font-weight:300;color:var(--texto-1)}
@@ -291,7 +278,6 @@ a{color:inherit;text-decoration:none}
 .pt button:focus-visible{outline:2px solid var(--acao);outline-offset:2px;border-radius:6px}
 @media (hover:hover) and (pointer:fine){.pt button:hover::before{background:rgba(9,72,54,.3)}}
 @media (max-width:899px){
-  .s2::before{clip-path:polygon(55% 0,100% 0,100% 8%,30% 100%,8% 100%)}
   .s2-titulo{max-width:none;font-size:clamp(30px,8.6vw,44px)}
   .s2-titulo .l3{font-size:.5em}
   .s2{padding:64px 16px 72px}
@@ -305,22 +291,18 @@ a{color:inherit;text-decoration:none}
   .pt i{transition:none}
   .nome-trilho{animation:none}
 }
-/* ===== rodapé: por cima do pé da seção 3, sem faixa nem corte ===== */
-.rodape{position:relative;z-index:1;margin-top:-84px;height:84px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;column-gap:28px;padding:0 16px env(safe-area-inset-bottom);font-size:14px;font-weight:500;color:var(--texto-1)}
+/* ===== rodapé: por cima do pé da seção 3, dentro do bloco em pinho ===== */
+.rodape{position:relative;z-index:1;margin-top:-84px;height:84px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;column-gap:28px;padding:0 16px env(safe-area-inset-bottom);font-size:14px;font-weight:500;color:#d9f7ea}
 .rodape a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
 @media (max-width:560px){.rodape{margin-top:-104px;height:104px;column-gap:22px}.rodape-nome{flex-basis:100%;text-align:center}}
 /* ===== seção 3 (fecho): do pedido ao recebido, tudo sob controle =====
-   Mesmo fio: fundo claro contínuo (a faixa entra onde a da seção 2 termina, no pé à esquerda),
+   Bloco forte em pinho, com o rodapé dentro: é onde a página termina.
    título em dois pesos, entrada vinda do fundo. Sem preço na página: os valores ficam na página de planos. */
-.s3{position:relative;isolation:isolate;overflow:hidden;background:var(--fundo);padding:clamp(56px,9svh,110px) var(--margem) clamp(110px,15svh,190px);text-align:center}
-.s3::before{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;
-  background:linear-gradient(170deg,rgba(212,241,230,0) 0%,#d4f1e6 22%,#a9ecd3 58%,#7fe4c3 100%);
-  clip-path:polygon(4% 0,24% 0,100% 78%,100% 100%,74% 100%)}
-.s3::after{content:"";position:absolute;z-index:-3;width:60vw;height:60vw;left:50%;top:50%;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0))}
-.s3 .nome{top:auto;bottom:-.08em;z-index:-2}
+.s3{position:relative;isolation:isolate;overflow:hidden;background:var(--acao);border-radius:var(--folha) var(--folha) 0 0;padding:clamp(56px,9svh,110px) var(--margem) clamp(110px,15svh,190px);text-align:center}
+.s3 .nome{top:auto;bottom:-.08em;z-index:-2;color:rgba(255,255,255,.045)}
 .s3-titulo{margin:0 auto;font-size:clamp(34px,4.4vw,76px);line-height:1.02;letter-spacing:-.045em}
-.s3-titulo .l1{display:block;font-weight:300;color:var(--texto-1)}
-.s3-titulo .l2{display:block;font-weight:600;color:var(--acao)}
+.s3-titulo .l1{display:block;font-weight:300;color:#d9f7ea}
+.s3-titulo .l2{display:block;font-weight:600;color:#fff}
 /* momento 3: o mesmo sublinhado do "FECHOU!" do topo */
 .s3-titulo .marca{position:relative;font-weight:inherit}
 .s3-titulo .marca::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:.085em;border-radius:9px;background:var(--claro);transform-origin:left}
@@ -335,7 +317,10 @@ a{color:inherit;text-decoration:none}
 a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
 @media (hover:hover){a:hover .traco::after{transform:scaleX(1);transform-origin:left}}
 .ver-planos:hover svg{translate:3px 0}
-.s3{padding-top:clamp(48px,8svh,96px)}
+.s3{padding-top:clamp(64px,11svh,128px)}
+/* no escuro, a ação é menta com tinta escura (brandbook, seção 3) */
+.s3-cta .btn{background:var(--claro);color:#0a2e22}.s3-cta .btn:hover{background:#7ff0cf}
+.s3-cta .ver-planos{color:#fff}.s3 :focus-visible,.rodape :focus-visible{outline-color:var(--claro)}
 /* entrada: como as outras, esmaecida e crescendo do fundo */
 .s3.anima .s3-cab,.s3.anima .s3-cta{opacity:0}
 .s3.anima .s3-cab{translate:0 18px}
@@ -344,8 +329,10 @@ a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
 .s3.anima.visivel .s3-cta{opacity:1;translate:0 0;transition:opacity .8s var(--sai) .35s,translate 1s var(--sai) .35s}
 /* os recursos do app, em pílulas como as do app: ícone + poucas palavras, sem explicação */
 .recursos{list-style:none;margin:clamp(40px,6svh,64px) auto 0;padding:0;max-width:880px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.recursos li{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(9,72,54,.08);font-size:15px;font-weight:500;color:var(--texto-1);white-space:nowrap}
-.recursos svg{width:22px;height:22px;flex:none;color:var(--icone);overflow:visible}
+.recursos li{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:15px;font-weight:500;color:#fff;white-space:nowrap}
+.recursos svg{width:22px;height:22px;flex:none;color:var(--claro);overflow:visible;transition:color .25s}
+.recursos li:is(.aberto,:focus-visible) svg{color:var(--icone)}
+@media (hover:hover){.recursos li:hover svg{color:var(--icone)}}
 /* o nome dá lugar à explicação; os dois ocupam a mesma casa, então nada muda de lugar */
 .recursos .txt{display:grid;text-align:start}
 .recursos .txt>span{grid-area:1/1;align-self:center;transition:translate .4s var(--sai),opacity .25s}
@@ -446,7 +433,6 @@ a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
 .s3.anima.visivel .recursos li{opacity:1;translate:0 0;transition:opacity .6s var(--sai) calc(.55s + var(--k) * 45ms),translate .8s var(--sai) calc(.55s + var(--k) * 45ms),background .25s}
 @media (max-width:899px){
   .s3{padding:56px 16px 150px}
-  .s3::before{clip-path:polygon(8% 0,30% 0,100% 70%,100% 100%,70% 100%)}
   .s3-titulo{font-size:clamp(32px,9vw,46px)}
   .recursos{gap:8px}
   .recursos li{font-size:14px;padding:8px 13px 8px 10px}
@@ -471,7 +457,15 @@ a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
 .sec-titulo .l2{display:block;font-weight:600;color:var(--acao)}
 .sec-sub{margin:1em auto 0;max-width:34em;text-align:center;font-size:clamp(15px,1.15vw,19px);line-height:1.5;color:var(--texto-2)}
 .card{background:var(--superficie);border-radius:clamp(20px,2vw,30px);box-shadow:inset 0 0 0 1px rgba(9,72,54,.07),0 30px 60px -46px rgba(9,72,54,.38);overflow:hidden}
-.sec::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1100px,90vw);aspect-ratio:2/1;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,rgba(204,235,226,.55),rgba(204,235,226,0))}
+/* ritmo do fundo: uma faixa inteira por seção, branco e névoa se alternando. Cada faixa entra por
+   cima da anterior com os cantos de cima redondos (--folha): é isso que marca a divisão. O respiro
+   extra no pé é o pedaço que a faixa seguinte cobre. No branco, o cartão é névoa; na névoa, é branco */
+.sec{padding-block:clamp(64px,10svh,128px) calc(clamp(64px,10svh,128px) + var(--folha));background:var(--branco)}
+#recursos,#perguntas{background:var(--fundo)}
+#recursos,#oficios,#perguntas,.s3{margin-top:calc(var(--folha)*-1)}
+#recursos,#oficios,#perguntas{border-radius:var(--folha) var(--folha) 0 0}
+#como-funciona{padding-top:clamp(48px,8svh,104px)}
+#como-funciona .card,#oficios .card{background:#f1f5f3;box-shadow:none}
 /* entrada ao rolar (só com JS; sem JS tudo já aparece) */
 .rev-ok .rev{opacity:0;translate:0 22px;transition:opacity .7s var(--sai),translate .8s var(--sai);transition-delay:calc(var(--k,0)*70ms)}
 .rev-ok .rev.on{opacity:1;translate:0 0}
@@ -617,7 +611,7 @@ html{scroll-padding-top:32px}
 
 .menu{position:fixed;height:64px;transform:translateY(16px);transition:transform .35s var(--sai)}
 .menu.rolou{transform:none}
-.menu::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fundo);box-shadow:0 1px 0 rgba(9,72,54,.1);opacity:0;transition:opacity .25s}
+.menu::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--branco);box-shadow:0 1px 0 rgba(9,72,54,.1);opacity:0;transition:opacity .25s}
 .menu.rolou::before{opacity:1}
 .menu .acoes{display:grid;align-items:center;justify-items:end}
 .menu .acoes>*{grid-area:1/1;transition:opacity .22s,translate .35s var(--sai),visibility .22s}
@@ -648,8 +642,6 @@ html{scroll-padding-top:32px}
 
 <main>
 <section class="heroi" id="heroi" aria-labelledby="titulo-heroi">
-  <div class="faixa prof" aria-hidden="true"></div>
-  <div class="brilho" aria-hidden="true"></div>
   <div class="nome prof surge" style="--d:0ms" aria-hidden="true"><div class="nome-trilho"><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span><span>oravio</span></div></div>
 
   <h1 class="titulo prof surge" style="--d:150ms" id="titulo-heroi"><span class="l1">Seu negócio</span><span class="l2">sob<br>controle.</span></h1>
@@ -800,7 +792,7 @@ const COMPOSICAO = { celularX: .49, cabecaY: .10, peCelularY: .89, larguraMax: .
   }
   /* A moça some só no pé do topo, num trecho curto, onde ela "sai do quadro". Antes o
      esmaecido ocupava os últimos 22% da foto (fixo), justo na altura do "oravio" do fundo:
-     as letras e a faixa verde apareciam através da blusa. Agora o trecho acaba onde a foto
+     as letras do fundo apareciam através da blusa. Agora o trecho acaba onde a foto
      é cortada (o pé dela ou o pé do topo, o que vier antes) e o nome passa sempre acima dele. */
   function esmaecer(){
     const h = heroi.getBoundingClientRect(), p = palco.getBoundingClientRect();
