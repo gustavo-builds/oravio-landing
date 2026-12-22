@@ -1,5 +1,5 @@
 /* AS PÁGINAS INTERNAS NO VISUAL DA HOME (21/12/2026).
-   Os valores e as peças (topo, título em colchetes, faixa, cartões, perguntas, fecho) são os do
+   Os valores e as peças (topo, título em colchetes, fundo por seção, cartões, perguntas, fecho) são os do
    <style> da index.html. Mudou lá, muda aqui no mesmo dia. Como a home, só tem o tema claro. */
 @font-face{font-family:"Sora";src:url(inicio/fonts/Sora-oravio.woff2) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:"Plus Jakarta Sans";src:url(inicio/fonts/PlusJakartaSans-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -10,6 +10,7 @@
   --fundo:#eceeed; --superficie:#ffffff;
   --texto-1:#14201b; --texto-2:#495650;
   --acao:#094836; --icone:#128765; --mic:#18b98a; --claro:#5ceac1; --tingido:#ccebe2;
+  --horizonte:#abe6d1; --branco:#ffffff; --folha:clamp(28px,3.4vw,56px);
   --linha:rgba(9,72,54,.1);
   --margem:clamp(20px,5.5vw,128px);
   --vao:clamp(12px,1.4vw,22px);
@@ -31,7 +32,7 @@ a{color:inherit;text-decoration:none}
 /* ---------- topo: o da home ---------- */
 .menu{position:fixed;z-index:30;top:0;left:0;right:0;height:64px;padding:0 var(--margem);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;transform:translateY(16px);transition:transform .35s var(--sai)}
 .menu.rolou{transform:none}
-.menu::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fundo);box-shadow:0 1px 0 var(--linha);opacity:0;transition:opacity .25s}
+.menu::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--branco);box-shadow:0 1px 0 var(--linha);opacity:0;transition:opacity .25s}
 .menu.rolou::before{opacity:1}
 .menu .logo{display:flex;align-items:center;gap:clamp(11px,.9vw,15px);min-height:44px;width:max-content}
 .menu .logo img{height:clamp(24px,1.8vw,32px);width:auto;display:block}
@@ -62,10 +63,8 @@ a{color:inherit;text-decoration:none}
 a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
 @media (hover:hover){a:hover .traco::after{transform:scaleX(1);transform-origin:left}.segue:hover svg{translate:3px 0}}
 
-/* ---------- capa da página: título em colchetes sobre a faixa ---------- */
-.capa{position:relative;isolation:isolate;overflow:hidden;padding:clamp(124px,19svh,176px) var(--margem) clamp(32px,6svh,64px)}
-.capa::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(165deg,#d4f1e6 0%,#a9ecd3 45%,#7fe4c3 100%);clip-path:polygon(56% 0,72% 0,100% 46%,100% 96%)}
-.capa::after{content:"";position:absolute;z-index:-1;inset:12% 34% 0 -6%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,0))}
+/* ---------- capa da página: título em colchetes; a névoa abre em menta até o pé ---------- */
+.capa{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,var(--fundo) 0%,#e7efeb 30%,#cdebdf 72%,var(--horizonte) 100%);padding:clamp(124px,19svh,176px) var(--margem) clamp(32px,6svh,64px)}
 .titulo,.sec-titulo{word-spacing:.09em;text-wrap:balance}
 /* --l: a linha mais larga do título já quebrado, para o colchete abraçar o texto */
 .titulo{position:relative;width:fit-content;max-width:min(100%,var(--l,100%));padding:.28em .8em .36em;font-size:clamp(33px,4.1vw,64px);line-height:1.02;letter-spacing:-.045em}
@@ -93,8 +92,14 @@ a:focus-visible .traco::after{transform:scaleX(1);transform-origin:left}
 @keyframes do-fundo{from{opacity:0;scale:.92;translate:0 40px}}
 
 /* ---------- seções e cartões ---------- */
-.sec{position:relative;isolation:isolate;padding:clamp(36px,6svh,76px) var(--margem)}
-.sec::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1100px,90vw);aspect-ratio:2/1;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,rgba(204,235,226,.55),rgba(204,235,226,0))}
+/* o ritmo da home: uma faixa por seção. A primeira começa na cor em que a capa termina e clareia até
+   o branco; as outras alternam névoa e branco e entram por cima da anterior com os cantos redondos.
+   No branco o cartão é névoa; na névoa é branco. Os planos ficam brancos, por cima da menta */
+.sec{position:relative;isolation:isolate;padding:clamp(52px,8svh,104px) var(--margem) calc(clamp(52px,8svh,104px) + var(--folha));background:var(--branco)}
+.capa+.sec{margin-top:-1px;background:linear-gradient(180deg,var(--horizonte) 0,#cdebdf 130px,#edf7f3 320px,var(--branco) 480px);padding-top:clamp(28px,5svh,60px)}
+main>.sec:nth-of-type(odd){background:var(--fundo)}
+.sec+.sec{margin-top:calc(var(--folha)*-1);border-radius:var(--folha) var(--folha) 0 0}
+main>.sec:nth-of-type(even):not(.planos-sec) .card:not(.ultimo){background:#f1f5f3;box-shadow:none}
 .sec-titulo{text-align:center;font-size:clamp(29px,3.2vw,52px);line-height:1.05;letter-spacing:-.04em}
 .sec-sub{margin:1em auto 0;max-width:38em;text-align:center;text-wrap:balance;font-size:clamp(15px,1.15vw,18px);line-height:1.55;color:var(--texto-2)}
 .card{background:var(--superficie);border-radius:var(--canto);box-shadow:inset 0 0 0 1px rgba(9,72,54,.07),0 30px 60px -46px rgba(9,72,54,.38)}
@@ -125,7 +130,7 @@ a.peca{height:100%;transition:translate .35s var(--sai)}
 @media (hover:hover){.atalhos a:hover{background:var(--tingido)}}
 
 /* ---------- planos ---------- */
-.planos-sec{padding-top:0}
+.capa+.planos-sec{padding-top:0}
 .planos{margin-top:0}
 .plano{display:flex;flex-direction:column;padding:clamp(22px,2.1vw,34px)}
 .plano-nome{font-size:clamp(20px,1.6vw,25px);font-weight:600;letter-spacing:-.03em;color:var(--acao)}
@@ -178,15 +183,20 @@ a.peca{height:100%;transition:translate .35s var(--sai)}
 .faq-lista summary:focus-visible{outline-offset:-2px}
 
 /* ---------- fecho e rodapé, num fundo só ---------- */
-.fim{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(12px,3svh,40px)}
-.fim::before{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;background:linear-gradient(170deg,#d4f1e6 0%,#a9ecd3 50%,#7fe4c3 100%);clip-path:polygon(0 4%,0 34%,64% 100%,100% 100%,100% 88%)}
-.fim .nome{position:absolute;z-index:-2;left:50%;bottom:-.08em;translate:-50% 0;pointer-events:none;user-select:none;font-family:"Sora",sans-serif;font-size:min(34vw,560px);font-weight:600;letter-spacing:-.05em;line-height:.8;color:rgba(255,255,255,.5)}
+.fim{position:relative;isolation:isolate;overflow:hidden;margin-top:calc(var(--folha)*-1);border-radius:var(--folha) var(--folha) 0 0;background:var(--acao);color:#d9f7ea}
+/* no escuro, a ação é menta com tinta escura */
+.fim .l1{color:#d9f7ea}.fim .l2,.fim .segue,.fim .rodape h3{color:#fff}
+.fim .btn{background:var(--claro);color:#0a2e22}
+.fim .btn.claro{background:rgba(255,255,255,.12);color:#fff}
+.fim .sec-sub{color:rgba(255,255,255,.82)}.fim .txt a{color:#fff}.fim :focus-visible{outline-color:var(--claro)}
+@media (hover:hover){.fim .btn:hover{background:#7ff0cf}.fim .btn.claro:hover{background:rgba(255,255,255,.2)}}
+.fim .nome{position:absolute;z-index:-2;left:50%;bottom:-.08em;translate:-50% 0;pointer-events:none;user-select:none;font-family:"Sora",sans-serif;font-size:min(34vw,560px);font-weight:600;letter-spacing:-.05em;line-height:.8;color:rgba(255,255,255,.045)}
 .fecho{padding:clamp(56px,10svh,116px) var(--margem) clamp(48px,8svh,96px);text-align:center}
 .fecho .sec-titulo{font-size:clamp(32px,4.2vw,70px)}
 .fecho .acoes-fim{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 22px;margin-top:clamp(22px,3.6svh,34px)}
-.fecho .depois{margin:20px auto 0;max-width:44em;text-wrap:balance;font-size:15px;line-height:1.6;color:var(--texto-2)}
+.fecho .depois{margin:20px auto 0;max-width:44em;text-wrap:balance;font-size:15px;line-height:1.6;color:rgba(255,255,255,.82)}
 .rodape{padding:0 var(--margem) calc(22px + env(safe-area-inset-bottom))}
-.rodape .in{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:24px var(--vao);padding-top:clamp(28px,4svh,44px);border-top:1px solid rgba(9,72,54,.14)}
+.rodape .in{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:24px var(--vao);padding-top:clamp(28px,4svh,44px);border-top:1px solid rgba(255,255,255,.18)}
 .rodape-nome{display:flex;align-items:center;gap:10px;height:max-content;font-size:14px;font-weight:500}
 .rodape-nome .icone{flex:none;display:block}
 .rodape h3{margin-bottom:4px;font-size:14px;font-weight:600;color:var(--acao)}
@@ -208,7 +218,6 @@ a.peca{height:100%;transition:translate .35s var(--sai)}
   .menu{height:60px;grid-template-columns:auto 1fr;transform:translateY(6px)}
   .menu nav{display:none}
   .capa{padding-top:104px}
-  .capa::before{clip-path:polygon(48% 0,78% 0,100% 24%,100% 74%)}
   .titulo{font-size:clamp(30px,8.4vw,46px);padding-inline:.62em}
   .com-tela .in{grid-template-columns:minmax(0,1fr);gap:0}
   .com-tela .capa-txt{padding-bottom:28px}
@@ -217,7 +226,6 @@ a.peca{height:100%;transition:translate .35s var(--sai)}
   .g3{grid-template-columns:minmax(0,1fr)}
   .faq{grid-template-columns:minmax(0,1fr)}
   .faq .sec-titulo{text-align:center}
-  .fim::before{clip-path:polygon(0 6%,0 26%,40% 100%,100% 100%,100% 80%)}
   .rodape .in{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rodape-nome{grid-column:1/-1}
   .rodape .col a{min-height:44px}
